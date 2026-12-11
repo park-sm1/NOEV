@@ -1,0 +1,68 @@
+name: noev
+description: NOEV — 반려동물의 모든 순간을 위한 하나의 서비스
+publish_to: 'none'
+version: 0.4.0+4
+
+environment:
+  sdk: '>=3.5.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # 저장
+  shared_preferences: ^2.5.0      # 기기 내 상태 저장
+  path_provider: ^2.1.5           # 사진 저장 폴더
+
+  # 위치와 지도
+  geolocator: ^14.0.0             # 위치 권한과 좌표
+  http: ^1.6.0                    # 카카오 로컬 API 호출
+  flutter_map: ^8.2.0             # 지도 화면 (바탕: OpenStreetMap)
+  latlong2: ^0.9.1                # 지도 좌표
+
+  # 사진
+  image_picker: ^1.1.2            # 카메라·앨범
+
+  # 알림
+  flutter_local_notifications: ^21.0.0
+  timezone: ^0.11.0               # 예약 알림에 필요
+
+  # 외부 연결
+  url_launcher: ^6.3.1            # 전화·지도·판매처
+  share_plus: ^10.1.4             # 진료 준비 카드 공유
+
+  intl: ^0.20.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  flutter_launcher_icons: ^0.14.1   # 앱 아이콘 생성
+
+# 아이콘을 바꾼 뒤 아래를 실행하세요:
+#   dart run flutter_launcher_icons
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/icon/icon.png"
+  adaptive_icon_background: "#0E6157"
+  adaptive_icon_foreground: "assets/icon/icon_fg.png"
+  remove_alpha_ios: true
+
+flutter:
+  uses-material-design: true
+  fonts:
+    - family: SongMyung
+      fonts:
+        - asset: assets/fonts/SongMyung-Regular.ttf
+    - family: PlexKR
+      fonts:
+        - asset: assets/fonts/IBMPlexSansKR-Light.ttf
+          weight: 300
+        - asset: assets/fonts/IBMPlexSansKR-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/IBMPlexSansKR-Medium.ttf
+          weight: 500
+    - family: PlexMono
+      fonts:
+        - asset: assets/fonts/IBMPlexMono-Regular.ttf

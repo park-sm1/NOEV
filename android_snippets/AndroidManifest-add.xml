@@ -1,0 +1,34 @@
+<!-- android/app/src/main/AndroidManifest.xml 의 <manifest> 바로 아래에 붙입니다 -->
+
+<!-- 위치: 근처 병원 찾기 -->
+<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+
+<!-- 인터넷: 카카오 지도 API -->
+<uses-permission android:name="android.permission.INTERNET"/>
+
+<!-- 카메라: 사진 첨부 -->
+<uses-permission android:name="android.permission.CAMERA"/>
+
+<!-- 알림: Android 13 이상 -->
+<uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+
+<!-- 예약 알림이 재부팅 후에도 유지되게 -->
+<uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+<uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
+
+<!-- 전화 걸기와 지도 앱 열기 (Android 11 이상 필수) -->
+<queries>
+  <intent>
+    <action android:name="android.intent.action.VIEW"/>
+    <data android:scheme="https"/>
+  </intent>
+  <intent>
+    <action android:name="android.intent.action.DIAL"/>
+    <data android:scheme="tel"/>
+  </intent>
+  <intent>
+    <action android:name="android.intent.action.VIEW"/>
+    <data android:scheme="geo"/>
+  </intent>
+</queries>

@@ -1,0 +1,434 @@
+import 'package:flutter/material.dart';
+import '../main.dart';
+import '../models.dart';
+import '../theme.dart';
+import '../data/breeds.dart';
+import '../logic/cards.dart';
+import '../widgets/breed_picker.dart';
+
+/// 온보딩 4단계.
+/// 필수는 종 하나뿐이고 품종과 나이는 건너뛸 수 있다.
+/// "모름"은 회색 작은 글씨가 아니라 다른 선택지와 같은 크기로 둔다.
+/// 모르는 게 부끄러운 일이 되면 사용자는 거짓으로 답하고 데이터가 오염된다.
+class OnboardingScreen extends StatefulWidget {
+  const OnboardingScreen({super.key});
+  @override
+  State<OnboardingScreen> createState() => _OnboardingScreenState();
+}
+
+class _OnboardingScreenState extends State<OnboardingScreen> {
+  int step = 0;
+  Species? species;
+  String name = '';
+  String? breedName;
+  BreedConfidence conf = BreedConfidence.unknown;
+  String? freeText;
+  BirthPrecision prec = BirthPrecision.unknown;
+  DateTime? birth;
+  int estAge = 1;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: T.appBg,
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(18, 8, 18, 32),
+          child: switch (step) {
+            0 => _intro(),
+            1 => _speciesStep(),
+            2 => _nameStep(),
+            3 => _breedStep(),
+            _ => _ageStep(),
+          },
+        ),
+      ),
+    );
+  }
+
+  Widget _back(int to) => Align(
+        alignment: Alignment.centerLeft,
+        child: IconButton(
+          padding: EdgeInsets.zero,
+          alignment: Alignment.centerLeft,
+          icon: const Icon(Icons.arrow_back, color: T.soft, size: 20),
+          onPressed: () => setState(() => step = to),
+        ),
+      );
+
+  Widget _stepLabel(String s) => Padding(
+        padding: const EdgeInsets.only(bottom: 16),
+        child: Text(s, style: T.label),
+      );
+
+  // ---------- 0. 시작 ----------
+  Widget _intro() => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const SizedBox(height: 60),
+          Center(
+            child: Column(children: [
+              const ProgressRing(value: 1, size: 76),
+              const SizedBox(height: 18),
+              const Text('NOEV',
+                  style: TextStyle(
+                      fontFamily: T.mono,
+                      fontSize: 26,
+                      letterSpacing: 4,
+                      color: T.deep)),
+              const SizedBox(height: 8),
+              Text('반려동물의 모든 순간을 위한 하나의 서비스', style: T.sub),
+            ]),
+          ),
+          const SizedBox(height: 44),
+          const Text('진료실에서 말문이\n막히는 일, 이제 없도록.', style: T.h1),
+          const SizedBox(height: 14),
+          Text('품종에 맞는 케어를 미리 알려드리고, 매일의 기록을 병원에 보여줄 한 장으로 정리해 드려요.',
+              style: T.sub),
+          const SizedBox(height: 26),
+          const NCard(
+            dashed: true,
+            child: Text('NOEV는 질병을 진단하거나 치료하지 않아요. 기록을 정리하고, 수의사에게 무엇을 물어볼지 함께 준비해요.',
+                style: T.sub),
+          ),
+          const SizedBox(height: 24),
+          NButton('시작하기', onTap: () => setState(() => step = 1)),
+          const SizedBox(height: 12),
+          const Center(
+            child: Text('계속하면 이용약관과 개인정보처리방침에 동의하는 것으로 봅니다.',
+                style: T.fine, textAlign: TextAlign.center),
+          ),
+        ],
+      );
+
+  // ---------- 1. 종 ----------
+  Widget _speciesStep() {
+    Widget opt(Species sp, String label) {
+      final on = species == sp;
+      final count = kBreeds.where((b) => b.species == sp).length;
+      return Padding(
+        padding: const EdgeInsets.only(bottom: T.cardGap),
+        child: NCard(
+          selected: on,
+          onTap: () => setState(() {
+            species = sp;
+            breedName = null;
+          }),
+          child: Row(children: [
+            _tick(on),
+            const SizedBox(width: 10),
+            Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(label,
+                  style: const TextStyle(
+                      fontFamily: T.body, fontSize: 15.5, color: T.ink)),
+              Text('$count종 지원', style: T.sub),
+            ]),
+          ]),
+        ),
+      );
+    }
+
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      const SizedBox(height: 14),
+      _stepLabel('1 / 4'),
+      const Text('어떤 아이와\n함께 지내세요?', style: T.h1),
+      const SizedBox(height: 9),
+      Text('나중에 여러 마리를 추가할 수 있어요', style: T.sub),
+      const SizedBox(height: 22),
+      opt(Species.cat, '고양이'),
+      opt(Species.dog, '강아지'),
+      const SizedBox(height: 9),
+      const NCard(
+        dashed: true,
+        child: Text('두 종을 함께 키우세요? 먼저 한 아이만 등록하고 끝나면 바로 추가할 수 있어요.',
+            style: T.sub),
+      ),
+      const SizedBox(height: 22),
+      NButton('다음',
+          onTap: species == null ? null : () => setState(() => step = 2)),
+    ]);
+  }
+
+  // ---------- 2. 이름 ----------
+  Widget _nameStep() => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _back(1),
+          _stepLabel('2 / 4'),
+          const Text('이름을 알려주세요', style: T.h1),
+          const SizedBox(height: 9),
+          Text('앱에서 부를 이름이에요', style: T.sub),
+          const SizedBox(height: 20),
+          TextField(
+            autofocus: true,
+            decoration: _fieldDeco('예: 나비'),
+            style: T.bodyM,
+            onChanged: (v) => setState(() => name = v),
+          ),
+          const SizedBox(height: 20),
+          NButton('다음',
+              onTap: name.trim().isEmpty ? null : () => setState(() => step = 3)),
+        ],
+      );
+
+  // ---------- 3. 품종 ----------
+  Widget _breedStep() {
+    Widget escape(String label, VoidCallback tap) => Padding(
+          padding: const EdgeInsets.only(bottom: T.cardGap),
+          child: NCard(
+            onTap: tap,
+            child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(label,
+                      style: const TextStyle(
+                          fontFamily: T.body, fontSize: 14, color: T.ink)),
+                  const Icon(Icons.chevron_right, size: 18, color: T.faint),
+                ]),
+          ),
+        );
+
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      _back(2),
+      _stepLabel('3 / 4'),
+      const Text('품종을 알고 계세요?', style: T.h1),
+      const SizedBox(height: 9),
+      Text('알려주시면 그 품종이 주의할 것을 미리 챙겨드려요', style: T.sub),
+      const SizedBox(height: 18),
+      SizedBox(
+        height: 300,
+        child: BreedPicker(
+          species: species!,
+          onPick: (b) => setState(() {
+            breedName = b.name;
+            conf = b.isMix ? BreedConfidence.mix : BreedConfidence.sure;
+            freeText = null;
+            step = 4;
+          }),
+        ),
+      ),
+      const Divider(color: T.rule, height: 28),
+      escape('잘 모르겠어요', () => setState(() {
+            breedName = null;
+            conf = BreedConfidence.unknown;
+            step = 4;
+          })),
+      escape('목록에 없어요', _freeTextSheet),
+      const SizedBox(height: 4),
+      const Text('몰라도 괜찮아요. 나중에 언제든 채울 수 있고, 그동안도 앱은 그대로 쓸 수 있어요.',
+          style: T.fine),
+    ]);
+  }
+
+  void _freeTextSheet() {
+    final c = TextEditingController();
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: T.appBg,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(16))),
+      builder: (ctx) => Padding(
+        padding: EdgeInsets.fromLTRB(
+            18, 20, 18, MediaQuery.of(ctx).viewInsets.bottom + 20),
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          const Text('품종 이름을 알려주세요', style: T.h2),
+          const SizedBox(height: 8),
+          Text('목록에 없는 품종도 저장해 둘게요. 안내는 종 공통 정보로 제공해요.', style: T.sub),
+          const SizedBox(height: 16),
+          TextField(
+              controller: c,
+              autofocus: true,
+              decoration: _fieldDeco('품종 이름'),
+              style: T.bodyM),
+          const SizedBox(height: 14),
+          NButton('저장', onTap: () {
+            if (c.text.trim().isEmpty) return;
+            setState(() {
+              freeText = c.text.trim();
+              breedName = null;
+              conf = BreedConfidence.unknown;
+              step = 4;
+            });
+            Navigator.pop(ctx);
+          }),
+        ]),
+      ),
+    );
+  }
+
+  // ---------- 4. 나이 ----------
+  Widget _ageStep() {
+    Widget opt(BirthPrecision p, String label, String tag) {
+      final on = prec == p;
+      return Padding(
+        padding: const EdgeInsets.only(bottom: T.cardGap),
+        child: NCard(
+          selected: on,
+          onTap: () => setState(() => prec = p),
+          child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(label,
+                    style: const TextStyle(
+                        fontFamily: T.body, fontSize: 14, color: T.ink)),
+                Text(tag,
+                    style: T.label.copyWith(color: on ? T.teal : T.faint)),
+              ]),
+        ),
+      );
+    }
+
+    final ready = prec == BirthPrecision.unknown ||
+        prec == BirthPrecision.estimate ||
+        birth != null;
+
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      _back(3),
+      _stepLabel('4 / 4'),
+      const Text('나이는 어떻게\n알고 계세요?', style: T.h1),
+      const SizedBox(height: 9),
+      Text('접종과 검진 시기를 계산하는 데 써요', style: T.sub),
+      const SizedBox(height: 20),
+      opt(BirthPrecision.day, '생년월일을 알아요', '정확'),
+      opt(BirthPrecision.month, '연도와 월만 알아요', '대략'),
+      opt(BirthPrecision.estimate, '대략 몇 살인지만 알아요', '추정'),
+      opt(BirthPrecision.unknown, '모르겠어요', '건너뛰기'),
+      if (prec == BirthPrecision.day || prec == BirthPrecision.month)
+        Padding(
+          padding: const EdgeInsets.only(top: 6),
+          child: NButton(
+            birth == null
+                ? '날짜 고르기'
+                : '${birth!.year}.${birth!.month}.${birth!.day}',
+            secondary: true,
+            onTap: _pickDate,
+          ),
+        ),
+      if (prec == BirthPrecision.estimate)
+        Padding(
+          padding: const EdgeInsets.only(top: 6),
+          child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+            _stepBtn('−', () => setState(() => estAge = (estAge - 1).clamp(0, 25))),
+            SizedBox(
+                width: 120,
+                child: Text('약 $estAge세',
+                    textAlign: TextAlign.center, style: T.numStyle)),
+            _stepBtn('＋', () => setState(() => estAge = (estAge + 1).clamp(0, 25))),
+          ]),
+        ),
+      if (prec == BirthPrecision.estimate || prec == BirthPrecision.month)
+        const Padding(
+          padding: EdgeInsets.only(top: 16),
+          child: InfoBox(
+            child: Text(
+                '추정 나이로 저장돼요. 화면에 "약 O세"로 표시되고, 병원에서 말할 때 헷갈리지 않도록 추정 표시가 유지돼요.',
+                style: TextStyle(
+                    fontFamily: T.body,
+                    fontWeight: FontWeight.w300,
+                    fontSize: 12.5,
+                    height: 1.65,
+                    color: T.deep)),
+          ),
+        ),
+      if (prec == BirthPrecision.unknown)
+        const Padding(
+          padding: EdgeInsets.only(top: 16),
+          child: InfoBox(
+            child: Text('나이를 몰라도 괜찮아요. 접종 시기 계산만 빠지고 나머지 기능은 그대로 쓸 수 있어요.',
+                style: TextStyle(
+                    fontFamily: T.body,
+                    fontWeight: FontWeight.w300,
+                    fontSize: 12.5,
+                    height: 1.65,
+                    color: T.deep)),
+          ),
+        ),
+      const SizedBox(height: 20),
+      NButton('시작하기', onTap: ready ? _finish : null),
+    ]);
+  }
+
+  Widget _stepBtn(String s, VoidCallback tap) => InkWell(
+        onTap: tap,
+        borderRadius: BorderRadius.circular(21),
+        child: Container(
+          width: 42,
+          height: 42,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: T.card,
+            shape: BoxShape.circle,
+            border: Border.all(color: T.rule2),
+          ),
+          child: Text(s, style: const TextStyle(fontSize: 19, color: T.teal)),
+        ),
+      );
+
+  Future<void> _pickDate() async {
+    final now = DateTime.now();
+    final d = await showDatePicker(
+      context: context,
+      initialDate: DateTime(now.year - 2, now.month),
+      firstDate: DateTime(now.year - 30),
+      lastDate: now,
+    );
+    if (d != null) setState(() => birth = d);
+  }
+
+  void _finish() {
+    DateTime? b;
+    if (prec == BirthPrecision.day || prec == BirthPrecision.month) {
+      b = birth;
+    } else if (prec == BirthPrecision.estimate) {
+      b = DateTime.now().subtract(Duration(days: (estAge * 365.25).round()));
+    }
+    final p = Pet(
+      id: store.uid(),
+      name: name.trim(),
+      species: species!,
+      breedName: breedName,
+      breedConfidence: conf,
+      breedFreeText: freeText,
+      birth: b,
+      birthPrecision: prec,
+    );
+    store.addPet(p);
+    // 더보기에서 push 로 열었다면 닫아준다.
+    // 최초 실행이라면 루트가 자동으로 AppShell 로 바뀐다.
+    if (Navigator.of(context).canPop()) Navigator.pop(context);
+  }
+}
+
+Widget _tick(bool on) => Container(
+      width: 20,
+      height: 20,
+      decoration: BoxDecoration(
+        color: on ? T.teal : Colors.transparent,
+        shape: BoxShape.circle,
+        border: Border.all(color: on ? T.teal : T.rule2, width: 1.5),
+      ),
+      child: on
+          ? const Icon(Icons.check, size: 13, color: Colors.white)
+          : null,
+    );
+
+InputDecoration _fieldDeco(String hint) => InputDecoration(
+      hintText: hint,
+      hintStyle: T.sub,
+      filled: true,
+      fillColor: T.card,
+      contentPadding: const EdgeInsets.symmetric(horizontal: 13, vertical: 14),
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(T.radiusBtn),
+        borderSide: const BorderSide(color: T.rule2),
+      ),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(T.radiusBtn),
+        borderSide: const BorderSide(color: T.rule2),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(T.radiusBtn),
+        borderSide: const BorderSide(color: T.teal, width: 1.5),
+      ),
+    );

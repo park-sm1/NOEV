@@ -1,0 +1,23 @@
+<!-- ios/Runner/Info.plist 의 마지막 </dict> 바로 위에 붙입니다 -->
+<!-- 설명 문구가 곧 사용자가 보는 권한 요청 이유입니다. 구체적으로 씁니다. -->
+
+<key>NSLocationWhenInUseUsageDescription</key>
+<string>근처 동물병원을 거리순으로 보여드리기 위해 위치를 사용합니다. 위치는 저장하지 않습니다.</string>
+
+<key>NSCameraUsageDescription</key>
+<string>증상이나 영수증을 기록에 남기기 위해 카메라를 사용합니다.</string>
+
+<key>NSPhotoLibraryUsageDescription</key>
+<string>기록에 첨부할 사진을 고르기 위해 앨범에 접근합니다.</string>
+
+<key>NSPhotoLibraryAddUsageDescription</key>
+<string>기록한 사진을 앨범에 저장하기 위해 사용합니다.</string>
+
+<!-- 전화와 지도 앱 열기 -->
+<key>LSApplicationQueriesSchemes</key>
+<array>
+  <string>tel</string>
+  <string>kakaomap</string>
+  <string>nmap</string>
+  <string>https</string>
+</array>

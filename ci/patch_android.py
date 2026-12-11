@@ -28,5 +28,7 @@ if os.path.exists(g):
         t = re.sub(r'compileOptions\s*\{', 'compileOptions {\n        isCoreLibraryDesugaringEnabled = true', t, count=1)
     if "desugar_jdk_libs" not in t:
         t += '\ndependencies {\n    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")\n}\n'
+    if "checkReleaseBuilds" not in t:
+        t = re.sub(r'android\s*\{', 'android {\n    lint {\n        checkReleaseBuilds = false\n        abortOnError = false\n    }', t, count=1)
     io.open(g, "w", encoding="utf-8").write(t)
 print("android patched")

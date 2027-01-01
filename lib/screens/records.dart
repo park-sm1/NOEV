@@ -84,8 +84,10 @@ class RecordsScreen extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.only(top: 56, bottom: 18),
                 child: Center(
-                    child: PetPose(Pose.sleep,
-                        height: 48, dog: p.species == Species.dog)),
+                    child: PetPose(
+                        p.species == Species.dog ? Pose.sit : Pose.sleep,
+                        height: p.species == Species.dog ? 72 : 48,
+                        dog: p.species == Species.dog)),
               ),
             if (items.isEmpty)
               const Padding(

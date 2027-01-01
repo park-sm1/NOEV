@@ -315,7 +315,7 @@ class PetLogic {
         score: 400 + gap.clamp(0, 120).toDouble(),
         title: lw == null ? '첫 체중을 재볼까요' : '체중을 다시 재볼까요',
         body: lw == null
-            ? '품종을 몰라도 체중 변화는 모든 아이에게 중요한 신호예요.'
+            ? '체중 변화는 아플 때 가장 먼저 눈에 띄는 신호 가운데 하나예요.'
             : '$gap일째 기록이 없어요. 체중 변화는 가장 먼저 나타나는 신호예요.',
         actionLabel: '기록하기',
         route: 'logWeight',

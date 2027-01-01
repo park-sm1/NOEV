@@ -59,7 +59,9 @@ class AppStore extends ChangeNotifier {
             .toList();
         notifyVaccine = j['notifyVaccine'] ?? true;
         notifyLog = j['notifyLog'] ?? true;
-        textScale = (j['textScale'] as num?)?.toDouble() ?? 1.0;
+        // 1.3배까지 키우면 좁은 휴대폰에서 한 화면에 들어오는 내용이 너무 적다.
+        textScale =
+            ((j['textScale'] as num?)?.toDouble() ?? 1.0).clamp(1.0, 1.2);
       } catch (_) {
         // 저장 형식이 바뀐 경우 초기화한다.
         pets = [];

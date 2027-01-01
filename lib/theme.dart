@@ -31,9 +31,9 @@ class T {
 
   // 타이포 스케일. 본문 16, 보조 15, 가장 작은 글자 14.
   static const h1 = TextStyle(
-      fontFamily: disp, fontSize: 28, height: 1.32, letterSpacing: -0.8, color: ink);
+      fontFamily: disp, fontSize: 26, height: 1.32, letterSpacing: -0.8, color: ink);
   static const h2 = TextStyle(
-      fontFamily: disp, fontSize: 24, height: 1.35, letterSpacing: -0.6, color: ink);
+      fontFamily: disp, fontSize: 22, height: 1.35, letterSpacing: -0.6, color: ink);
   static const h3 = TextStyle(
       fontFamily: disp, fontSize: 18, height: 1.4, letterSpacing: -0.3, color: ink);
   static const bodyM = TextStyle(
@@ -45,7 +45,7 @@ class T {
   static const label = TextStyle(
       fontFamily: body, fontWeight: FontWeight.w700, fontSize: 15, color: soft);
   static const numStyle = TextStyle(
-      fontFamily: disp, fontSize: 32, letterSpacing: -0.8, color: ink);
+      fontFamily: disp, fontSize: 29, letterSpacing: -0.8, color: ink);
   static const fine = TextStyle(
       fontFamily: body, fontSize: 14, height: 1.55, color: faint);
 

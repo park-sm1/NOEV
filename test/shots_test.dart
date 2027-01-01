@@ -139,7 +139,7 @@ void main() {
 
   testWidgets('좁고 글자가 큰 휴대폰', (t) async {
     seed();
-    store.textScale = 1.3;
+    store.textScale = 1.2;
     for (var i = 0; i < 4; i++) {
       shellTab.value = i;
       await shot(t, '1${i}_small_big', const NoevApp(), w: 340, h: 720);

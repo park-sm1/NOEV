@@ -79,7 +79,7 @@ class HomeScreen extends StatelessWidget {
 
             if (rest.isNotEmpty) ...[
               const SectionLabel('이어서 볼 것'),
-              for (final c in rest) _line(c.title.replaceAll('\n', ' '), null, () => run(context, c)),
+              for (final c in rest) _line(c.route == 'editPet' ? c.actionLabel : c.title, null, () => run(context, c)),
             ],
 
             SectionLabel('다가오는 일정',
@@ -118,7 +118,7 @@ class HomeScreen extends StatelessWidget {
               child: KoText(title,
                   style: const TextStyle(
                       fontFamily: T.body,
-                      fontSize: 16.5,
+                      fontSize: 16,
                       fontWeight: FontWeight.w500,
                       color: T.ink)),
             ),
@@ -231,7 +231,7 @@ class _FocusCard extends StatelessWidget {
           KoText(card.title,
               style: const TextStyle(
                   fontFamily: T.disp,
-                  fontSize: 25,
+                  fontSize: 23,
                   height: 1.32,
                   letterSpacing: -0.7,
                   color: T.onInk)),

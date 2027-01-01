@@ -63,9 +63,9 @@ class MoreScreen extends StatelessWidget {
                     Row(children: [
                       _scaleBtn('보통', 1.0),
                       const SizedBox(width: 8),
-                      _scaleBtn('크게', 1.15),
+                      _scaleBtn('크게', 1.1),
                       const SizedBox(width: 8),
-                      _scaleBtn('아주 크게', 1.3),
+                      _scaleBtn('아주 크게', 1.2),
                     ]),
                   ]),
             ),

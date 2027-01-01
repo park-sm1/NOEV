@@ -100,7 +100,7 @@ class ReportScreen extends StatelessWidget {
             NButton('진료실에서 크게 보기',
                 color: T.yellow,
                 fg: T.ink,
-                onTap: () => openPage(context, const _BigView())),
+                onTap: () => openPage(context, const BigView())),
 
             SectionLabel('물어볼 것${qs.isEmpty ? '' : ' ${qs.length}'}',
                 action: '추가', onAction: () => _addSheet(context)),
@@ -233,8 +233,8 @@ class ReportScreen extends StatelessWidget {
 }
 
 /// 진료실에서 건네는 화면. 팔 길이에서도 읽히도록 글자를 키우고 버튼을 없앤다.
-class _BigView extends StatelessWidget {
-  const _BigView();
+class BigView extends StatelessWidget {
+  const BigView({super.key});
 
   @override
   Widget build(BuildContext context) {

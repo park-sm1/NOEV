@@ -10,6 +10,7 @@ import 'package:noev/models.dart';
 import 'package:noev/screens/log_entry.dart';
 import 'package:noev/screens/medical_history.dart';
 import 'package:noev/screens/more.dart';
+import 'package:noev/screens/report.dart';
 import 'package:noev/screens/care.dart';
 import 'package:noev/screens/allergy.dart';
 import 'package:noev/screens/guide.dart';
@@ -157,6 +158,20 @@ void main() {
     final ctx = t.element(find.bySemanticsLabel('닫기').first);
     final page = ctx.findAncestorWidgetOfExactType<Scaffold>()!;
     await shot(t, '20_bigview', wrap(page), h: 1100);
+  });
+
+  // 홈페이지에 그대로 쓰는 사진
+  testWidgets('홈페이지용', (t) async {
+    seed();
+    shellTab.value = 0;
+    await shot(t, '40_today', const NoevApp());
+    shellTab.value = 1;
+    await shot(t, '41_records', const NoevApp());
+    store.addQuestion('긁는 게 접종과 관련이 있을까요?');
+    store.addQuestion('체중이 줄었는데 어떤 검사가 필요한가요?');
+    await shot(t, '42_bigview', wrap(const BigView()));
+    await shot(t, '43_guide',
+        wrap(const SubPage(title: '품종 가이드', child: GuideScreen())));
   });
 
   final subs = <String, Widget Function()>{

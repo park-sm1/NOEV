@@ -3,6 +3,7 @@ name: 안드로이드 APK 만들기
 on:
   push:
     branches: [main]
+    paths-ignore: ['docs/**', 'web-src/**', 'README.md']
   workflow_dispatch:
 
 permissions:

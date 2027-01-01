@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>NOEV 노에브, 동물병원 가기 전 1분 정리</title>
+<meta name="claude:search" content="강아지나 고양이가 아플 때 쓰는 웹앱. 증상을 고르고 묻는 대로 누르면 언제부터, 얼마나 자주, 무엇이 달라졌는지를 수의사에게 보여줄 한 장으로 정리한다. 이미지와 글로 저장하고, 날마다 경과를 누르고, 접종 일정과 품종별 질환, 정부 조사 진료비를 볼 수 있다. 밀크티 갈색과 망고색.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="description" content="강아지나 고양이가 아플 때, 묻는 대로 누르면 수의사에게 보여줄 한 장이 됩니다. 가입도 설치도 없습니다."><meta property="og:title" content="NOEV 노에브, 동물병원 가기 전 1분 정리"><meta property="og:description" content="강아지나 고양이가 아플 때, 묻는 대로 누르면 수의사에게 보여줄 한 장이 됩니다. 가입도 설치도 없습니다."><meta name="theme-color" content="#F0DEC8"><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiA+PHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSIxMTIiIGZpbGw9IiM0MDJBMUUiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMTIgMTE4KSBzY2FsZSgyLjIpIj48cGF0aCBkPSJNMCAzNCBMMSAxMyBDMS4zIDcgNyA2IDEwIDEwIEwxNyAyMSBMMjQgMjEgTDMxIDEwIEMzNCA2IDQwIDcgNDAgMTMgTDQwIDMwIEM0NyAyNCA1NCAyMiA2MiAyMiBDODggMjIgMTA2IDQwIDEwNiA2NiBMMTA2IDExMCBDMTA2IDExOSA5OSAxMjQgODkgMTI0IEM3OSAxMjQgNzIgMTE5IDcyIDExMCBMNzIgNzAgQzcyIDYwIDY1IDUzIDU1IDUzIEM0NCA1MyAzNSA2MCAzNSA3MSBMMzUgMTEwIEMzNSAxMTkgMjggMTI0IDE3LjUgMTI0IEM3IDEyNCAwIDExOSAwIDExMCBaIiBmaWxsPSIjRkZGOEVFIi8+PHBhdGggZD0iTTk1IDYxIEMxMTcgNTkgMTI3LjUgNDQgMTI1IDIyIiBmaWxsPSJub25lIiBzdHJva2U9IiNGRkY4RUUiIHN0cm9rZS13aWR0aD0iMTQuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGNpcmNsZSBjeD0iMTQiIGN5PSIzOSIgcj0iNiIgZmlsbD0iI0YzOUEwQiIvPjwvZz48L3N2Zz4="><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta property="og:image" content="og.png">
+<style>@font-face{font-family:"Wanted Sans";font-weight:400 1000;font-display:swap;src:url(ws.woff2) format("woff2")}
+:root{--bg:#FFFCF8;--ink:#402A1E;--soft:#6B5143;--faint:#7E6455;--line:#EBDDCD;--milk:#F0DEC8;--cream:#F9F0E5;--yel:#FFB02E;--yel2:#FFE9C2;--hot:#A8430A;--out:cubic-bezier(.23,1,.32,1)}
+*,*::before,*::after{box-sizing:border-box}html{-webkit-text-size-adjust:100%;color-scheme:light}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.65 "Wanted Sans","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;line-height:1.25;letter-spacing:-.03em;font-weight:900;text-wrap:balance}p,ul,ol,dl,dd{margin:0}ul,ol{padding:0;list-style:none}a{color:inherit}svg{display:block;overflow:visible}img{display:block;max-width:100%}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}[hidden]{display:none!important}
+:focus-visible{outline:3px solid #A85A00;outline-offset:3px;border-radius:8px}#qh:focus,#view:focus{outline:0}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:12px;z-index:99;background:#fff;padding:10px 16px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px;width:100%}.locked{overflow:hidden}
+.h2{font-size:clamp(33px,4.4vw,60px);letter-spacing:-.045em}.sub,.lead2{margin-top:18px;font-size:clamp(18px,1.5vw,20px);color:var(--soft);max-width:31em}.hint{font-size:16.5px;color:var(--faint);margin-top:12px}.mt{margin-top:60px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 28px;border:0;border-radius:16px;background:var(--ink);color:#fff;font-weight:800;font-size:18px;text-decoration:none;transition:transform .16s var(--out),background-color .16s ease}.btn:active,.opt:active{transform:scale(.97)}.btn.yel{background:var(--yel);color:var(--ink)}.btn.line{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.btn.lg{min-height:68px;padding:0 38px;font-size:21px}.btn:disabled{opacity:.5}
+.ghost{border:0;background:none;min-height:48px;min-width:72px;padding:0 8px;font-weight:700;color:var(--soft)}.tl{display:inline-flex;align-items:center;border:0;background:none;padding:0;min-height:32px;font-weight:700;font-size:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;cursor:pointer}.tl input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}.opt{border:0;min-height:54px;padding:10px 20px;border-radius:16px;background:#fff;font-weight:700;font-size:18px;line-height:1.35;text-align:left;box-shadow:inset 0 0 0 2px var(--line);transition:transform .14s var(--out),background-color .14s ease,box-shadow .14s ease}.opt[aria-pressed=true],.opt[data-on]{background:var(--ink);color:#fff;box-shadow:inset 0 0 0 2px var(--ink)}
+@media(hover:hover) and (pointer:fine){.opt:hover{box-shadow:inset 0 0 0 2px var(--ink)}.btn:hover{background:#5A3D2D}.btn.yel:hover{background:#FFC056}.btn.line:hover{background:var(--cream)}.tl:hover,.ghost:hover{color:var(--hot)}}
+.segs{display:inline-flex;background:var(--cream);border-radius:14px;padding:4px}.segs button{border:0;background:none;min-height:46px;padding:0 16px;border-radius:11px;font-weight:700;font-size:17px;white-space:nowrap}.segs [aria-pressed=true]{background:var(--ink);color:#fff}
+.inp{width:100%;min-height:58px;padding:14px 18px;border-radius:16px;border:2px solid var(--line);background:#fff;font-size:18px;font-weight:600}.inp::placeholder{color:#9A8474;font-weight:500}.inp:focus{outline:0;border-color:var(--ink)}.fld{display:block;font-weight:700;font-size:17px;margin-top:22px}.fld .inp,.fld .opts{margin-top:8px;font-weight:600}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.opts.sm .opt{min-height:48px;padding:8px 16px;font-size:16.5px}
+
+/* 머리 */
+.hdr{position:sticky;top:0;z-index:40;background:var(--bg);transition:background-color .25s ease}[data-v=home] .hdr{background:var(--milk)}[data-v=home].scrolled .hdr{background:var(--bg);box-shadow:0 1px 0 var(--line)}
+.hdr-in{display:flex;align-items:center;gap:30px;height:72px}.logo{color:var(--ink);display:block}.logo svg{height:33px;width:auto}.hdr nav{display:flex;gap:26px;margin-left:8px}.hdr nav a{font-weight:700;font-size:17px;text-decoration:none;padding:10px 0}.hdr nav a:hover,.hdr nav a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:8px}
+.me{margin-left:auto;font-weight:800;font-size:17px;text-decoration:none;min-height:46px;display:inline-flex;align-items:center;padding:0 18px;border-radius:13px;background:var(--ink);color:#fff;position:relative}.me i{width:12px;height:12px;border-radius:50%;background:var(--yel);margin-left:9px}
+@media(max-width:760px){.hdr nav{display:none}.hdr-in{height:64px}.logo svg{height:30px}}
+[data-v=ask] .hdr,[data-v=ask] .foot{display:none}
+
+/* 첫 화면 */
+.hero{background:var(--milk);overflow:clip}.hero-in{position:relative;display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:0 clamp(30px,5vw,84px);align-items:center;min-height:calc(100svh - 72px);padding-top:30px;padding-bottom:128px}
+.say{position:relative;justify-self:start;background:#fff;padding:clamp(28px,3.2vw,48px) clamp(30px,4vw,62px) clamp(32px,3.6vw,54px) clamp(28px,3.4vw,52px);border-radius:58px 76px 64px 84px/66px 58px 82px 60px;margin-bottom:70px}.say h1{font-size:clamp(48px,6.7vw,98px);letter-spacing:-.055em;line-height:1.08;position:relative;z-index:1;white-space:nowrap}
+.tailb{position:absolute;right:calc(100% - 96px);bottom:-22px;width:calc(96px + (100vw - min(100vw,1180px))/2 + 40px);height:86px}
+.start{position:relative;z-index:2}.lead{font-size:clamp(18px,1.55vw,21px);max-width:28em}.pick{margin-top:24px;background:var(--bg);border-radius:30px;padding:24px 24px 26px}.pick-h{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}.pick h2{font-size:25px}.free{margin-top:16px;font-size:16.5px;font-weight:600}
+.h-cat,.h-dog{position:absolute;bottom:0;color:var(--ink)}.h-cat{left:30px;width:112px}.h-dog{left:190px;width:136px}.h-cat .pose,.h-dog .pose{width:100%}.hero[data-sp=dog] .h-cat,.hero[data-sp=cat] .h-dog{opacity:.28}.h-cat,.h-dog{transition:opacity .3s ease,transform .45s var(--out)}.hero[data-sp=dog] .h-dog,.hero[data-sp=cat] .h-cat{transform:scale(1.14);transform-origin:50% 100%}
+.now{grid-column:1/-1;margin-bottom:26px}.now .check{margin:0}
+@media(max-width:900px){.hero-in{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:14px;padding-bottom:112px}.say{margin-bottom:34px;padding:22px 30px 26px 26px;border-radius:44px 58px 48px 62px/50px 46px 60px 46px}.say h1{font-size:clamp(40px,12.4vw,72px)}.tailb{right:calc(100% - 76px);width:120px;height:54px;bottom:-16px}.pick{margin:20px -8px 0;padding:20px 16px 22px;border-radius:26px}.pick h2{font-size:23px}.pick .opts{gap:8px}.pick .opt{min-height:52px;padding:8px 15px;font-size:17px}.h-cat{left:auto;right:128px;width:72px}.h-dog{left:auto;right:28px;width:88px}}
+
+/* 이어지는 한 줄 */
+.story{background:var(--milk);height:400vh;position:relative;border-top:5px solid var(--ink)}.stage{position:sticky;top:0;height:100svh;overflow:hidden}
+.cap{position:absolute;left:0;right:0;top:clamp(96px,14vh,150px);padding:0 24px;max-width:1180px;margin:0 auto;opacity:0}.cap h2{font-size:clamp(31px,4.8vw,64px);letter-spacing:-.045em}.cap p{margin-top:14px;font-size:clamp(17.5px,1.6vw,21px);max-width:27em}
+.trk{position:absolute;left:0;right:0;height:5px;background:var(--ink);top:66%}.dot{position:absolute;top:66%;width:26px;height:26px;margin:-10.5px 0 0 -13px;border-radius:50%;background:#fff;border:5px solid var(--ink)}.dot.v{background:var(--yel)}
+.ent{position:absolute;top:calc(66% + 30px);width:22vw;max-width:220px;text-align:center;font-weight:800;font-size:clamp(15px,1.5vw,21px);line-height:1.4}.ent time{display:block;font-weight:600;font-size:clamp(14.5px,1.2vw,17px);color:var(--soft)}
+.s-dog{position:absolute;top:66%;left:0;height:0;width:clamp(84px,10vw,146px)}.s-dog>div{position:absolute;left:0;bottom:-3px;width:100%}.s-dog svg{width:100%}.s-dog .x svg,.s-dog .z svg{width:92%}.s-dog .x,.s-dog .z{visibility:hidden}.cat{color:var(--ink)}.cat .leg{transform-box:fill-box;transform-origin:50% 0}
+.arc{position:absolute;inset:0;pointer-events:none}.arc path{fill:none;stroke:var(--yel);stroke-width:7;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}.arcl{position:absolute;transform:translate(-50%,-50%);background:var(--yel);font-weight:800;border-radius:99px;padding:8px 20px;font-size:clamp(15px,1.3vw,19px);white-space:nowrap}
+.rep{position:absolute;left:50%;top:clamp(220px,35vh,350px);width:min(500px,calc(100% - 40px));margin-left:calc(min(500px,100% - 40px)/-2);background:#fff;border-radius:30px;padding:28px 30px;box-shadow:0 34px 60px -30px rgba(64,42,30,.5)}.rep p{font-weight:600;font-size:17px;color:var(--soft)}.rep h3{font-size:clamp(25px,2.4vw,32px);margin:2px 0 14px}.rep .r{display:flex;gap:16px;padding:10px 0;border-top:2px solid var(--line);font-size:18px}.rep .r span{width:70px;color:var(--faint);flex:none}.askq{background:var(--yel);border-radius:16px;padding:13px 18px;margin-top:10px;font-weight:800}.ex{position:absolute;right:24px;bottom:16px;font-size:15px;color:var(--soft)}
+@media(max-height:700px){.rep{padding:18px 24px;top:200px}.rep .r{padding:6px 0;font-size:16px}.cap{top:84px}}
+
+/* 쓰는 때 */
+.use,.order,.next,.brd,.fee,.faq,.end{padding:clamp(88px,14vh,160px) 0}.uses{margin-top:clamp(44px,7vh,80px);display:grid;gap:56px}.uses article{max-width:25em}.uses h3{font-size:clamp(25px,2.5vw,33px);margin-top:26px;letter-spacing:-.04em}.uses p{margin-top:12px;color:var(--soft)}.u-art{height:128px;display:flex;align-items:flex-end;border-bottom:5px solid var(--ink);overflow:hidden}.u-art .pose{height:112px;width:auto;margin-bottom:-2px}.u-art .p-sleep{height:66px}
+@media(min-width:900px){.uses{grid-template-columns:repeat(3,1fr);gap:0 44px}.uses article:nth-child(2){margin-top:70px}.uses article:nth-child(3){margin-top:140px}}
+/* 문진 순서 */
+.order{background:var(--ink);color:#fff}.order .sub{color:#EAD9C8}.order-in{display:grid;gap:50px;align-items:center}@media(min-width:900px){.order-in{grid-template-columns:1fr 1fr;gap:80px}}
+.demo{color:var(--ink)}.dq{background:var(--bg);border-radius:30px;padding:32px 30px}.dq p{font-size:27px;font-weight:900;letter-spacing:-.03em;margin-bottom:20px}.dr{background:var(--yel);border-radius:22px;padding:20px 26px;margin:-14px 0 0 clamp(20px,8vw,110px);position:relative;display:flex;gap:20px;font-size:21px}.dr b{font-weight:900}
+/* 다음 날 */
+.days{display:flex;margin-top:clamp(60px,10vh,100px);border-top:5px solid var(--ink)}.days li{flex:1;position:relative;padding:28px 8px 0 0;font-size:clamp(16px,1.6vw,21px);line-height:1.4}.days li::before{content:"";position:absolute;left:0;top:-15.5px;width:26px;height:26px;border-radius:50%;background:#fff;border:5px solid var(--ink)}.days .bad::before{background:var(--hot)}.days .vet::before{background:var(--yel)}.days .ok::before{background:var(--ink)}.days span{display:block;color:var(--faint);font-weight:600}.days b{font-weight:800}
+@media(max-width:600px){.days{display:block;border-top:0;border-left:5px solid var(--ink);margin-left:11px}.days li{padding:0 0 26px 30px;display:flex;gap:14px;font-size:19px}.days li:last-child{padding-bottom:0}.days li::before{left:-15.5px;top:1px}}
+/* 품종 */
+.brd{background:var(--cream)}.brd-in{display:grid;gap:40px}@media(min-width:900px){.brd-in{grid-template-columns:.85fr 1.15fr;gap:70px;align-items:start}.stick{position:sticky;top:130px}}.bbox{background:var(--bg);border-radius:30px;padding:24px}.bbox .inp{margin-top:16px}.bbox .tl{margin-top:16px;display:flex}.blist{max-height:390px;overflow:auto;margin-top:10px;overscroll-behavior:contain}.blist button{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;min-height:58px;padding:8px 6px;border:0;border-bottom:2px solid var(--line);background:none;text-align:left}.blist b{font-weight:800;font-size:18.5px;flex:none}.blist small{font-size:16px;color:var(--faint);text-align:right}.blist button:hover{background:var(--cream)}.bn{font-size:31px;margin-top:12px}
+.risks{margin-top:16px}.risks li{border-top:2px solid var(--line)}.risks summary{cursor:pointer;list-style:none;padding:16px 40px 16px 0;position:relative}.risks summary::-webkit-details-marker{display:none}.risks summary b{display:block;font-size:20px;font-weight:800}.risks summary span{color:var(--soft);font-size:17px}.risks summary::after{content:"+";position:absolute;right:6px;top:12px;font-size:27px;font-weight:500;transition:transform .2s var(--out)}.risks [open]>summary::after{transform:rotate(45deg)}.risks .no summary{cursor:default;pointer-events:none}.risks .no summary::after{content:""}.risks dl{background:var(--cream);border-radius:18px;padding:18px 20px;margin-bottom:18px;font-size:17px}.risks dt{font-weight:800}.risks dd+dt{margin-top:10px}.askbox{background:var(--yel2);border-radius:20px;padding:18px 22px;margin-top:16px;font-weight:600}.askbox b{display:block;font-weight:900}
+/* 진료비 */
+.fsel{margin-top:34px}.rng{position:relative;margin-top:130px}.rng .bar{height:26px;border-radius:13px;background:var(--milk);overflow:hidden}.rng .fill{height:100%;background:var(--ink);transform-origin:0 50%;transition:transform .9s var(--out);border-radius:13px}.rng .av{position:absolute;left:0;top:-98px;width:100%;transition:transform .9s var(--out)}.rng .av div{width:max-content;transform:translateX(-50%);text-align:center;font-weight:800;font-size:19px}.rng .av svg{height:60px;width:auto;margin:4px auto 0}.mm{display:flex;justify-content:space-between;margin-top:14px;font-weight:800;font-size:clamp(19px,2vw,25px)}.mm span{display:block;font-size:16px;font-weight:600;color:var(--faint)}.mm div+div{text-align:right}.fx{font-size:clamp(24px,3vw,40px);font-weight:900;letter-spacing:-.035em;line-height:1.3;margin-top:38px}
+/* 질문 */
+.faq{background:var(--cream)}.faq-in{display:grid;gap:30px}@media(min-width:900px){.faq-in{grid-template-columns:.7fr 1.3fr}}.faq details{border-top:2px solid #E3D1BC}.faq summary{cursor:pointer;list-style:none;padding:21px 44px 21px 0;font-weight:800;font-size:20px;line-height:1.4;position:relative}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";position:absolute;right:6px;top:14px;font-size:28px;font-weight:500;transition:transform .2s var(--out)}.faq [open]>summary::after{transform:rotate(45deg)}.faq details p{padding:0 40px 24px 0;color:var(--soft)}
+.end{background:var(--milk);padding-bottom:0}.end .btn{margin-top:32px}.pals{display:flex;align-items:flex-end;justify-content:center;gap:clamp(14px,4vw,54px);margin-top:70px;border-bottom:5px solid var(--ink);overflow:hidden;padding-top:10px}.pals .pose{height:clamp(56px,10vw,132px);width:auto;margin-bottom:-2px}.pals .p-sleep{height:auto;width:clamp(84px,15vw,190px)}
+.foot{padding:50px 0 60px;font-size:16.5px;color:var(--soft)}.foot nav{display:flex;flex-wrap:wrap;gap:4px 24px;margin:22px 0;color:var(--ink);font-weight:700}.foot nav a{text-decoration:none;min-height:40px;display:inline-flex;align-items:center}.foot p{max-width:44em}.foot p+p{margin-top:8px}
+
+/* 정리하기 */
+.ask{max-width:760px;margin:0 auto;padding:14px 22px 140px;min-height:100svh;display:flex;flex-direction:column}.ask-top{display:flex;justify-content:space-between;align-items:center;font-weight:800}.ask-top .ghost:first-child{text-align:left;padding-left:0}.ask-top .ghost:last-child{text-align:right;padding-right:0}
+.path{position:relative;height:5px;background:var(--line);margin:78px 30px 0 16px;border-radius:3px}.path i{position:absolute;inset:0;background:var(--ink);transform-origin:0 50%;transition:transform .5s var(--out)}.path b{position:absolute;top:-6px;width:17px;height:17px;margin-left:-8px;border-radius:50%;background:var(--bg);border:4px solid var(--line);transition:border-color .3s ease}.path b.on{border-color:var(--ink);background:#fff}.walker{position:absolute;bottom:4px;width:66px;margin-left:-38px;transform:scaleX(-1);transition:left .55s var(--out)}.walker svg{width:100%;height:auto}
+.q{margin-top:clamp(34px,7vh,70px);animation:qin .34s var(--out)}.q.bk{animation-name:qbk}@keyframes qin{from{opacity:0;transform:translateX(34px)}}@keyframes qbk{from{opacity:0;transform:translateX(-34px)}}.q h1{font-size:clamp(31px,5.6vw,46px);letter-spacing:-.045em}.q>.hint{font-size:18px;margin-top:12px}.q>.opts,.q>.rows,.q>.inp{margin-top:30px}.q .opt{min-height:60px;font-size:19px;padding:12px 22px}.opts.red{flex-direction:column}.opts.red .opt{width:100%}.q .opts.sm .opt{min-height:50px;font-size:17px;padding:8px 16px}
+.date{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:14px;font-weight:700;background:var(--cream);border-radius:16px;padding:10px 12px 10px 20px;min-height:60px}.date input{border:0;background:#fff;border-radius:11px;min-height:44px;padding:0 12px;font-weight:700}.when{margin-top:22px}.rows{display:grid;gap:12px}.rowq{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:6px 0}.rowq b{font-size:20px;font-weight:800}.rowq .segs button{min-height:50px}
+.nextbar{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(transparent,var(--bg) 24%);padding:34px 22px calc(20px + env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:center;z-index:5}.nextbar .btn{flex:1;max-width:560px;min-height:64px;font-size:20px}.nextbar .ghost{flex:none}
+.ph-in{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}.th{position:relative}.th img{width:92px;height:92px;object-fit:cover;border-radius:16px}.th button{position:absolute;right:-8px;top:-8px;width:34px;height:34px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:20px;line-height:1}.addph{min-width:92px;height:92px;padding:0 20px;border-radius:16px;display:grid;place-items:center;font-weight:700;box-shadow:inset 0 0 0 2px var(--line);background:#fff;cursor:pointer}.addph input{position:absolute;opacity:0;width:1px;height:1px}
+.urgent{background:var(--ink);color:#fff;max-width:none;padding-left:max(22px,calc(50vw - 360px));padding-right:max(22px,calc(50vw - 360px))}.urgent .lead2,.urgent .ghost,.urgent .hint{color:#EAD9C8}.urgent .lead2 b{color:var(--yel)}.urgent .btn.line{color:#fff;box-shadow:inset 0 0 0 2px #fff}.acts{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 20px}@media(max-width:600px){.acts .btn{width:100%}}
+
+/* 한 장 */
+.cardpage{background:var(--milk);padding:36px 0 90px;min-height:80svh}.card-grid{display:grid;gap:40px}@media(min-width:960px){.card-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:64px;align-items:start}aside{position:sticky;top:110px}}
+.sheet{background:var(--bg);border-radius:32px;padding:clamp(24px,3.4vw,46px)}.sheet h1{font-size:clamp(30px,3.9vw,48px);letter-spacing:-.045em}.sheet header p{margin-top:8px;color:var(--soft);font-weight:600}.sheet header b{color:var(--ink);font-weight:900}
+.flag{background:var(--yel2);border-radius:18px;padding:14px 20px;font-weight:800;margin-top:20px}.flag span{display:block;font-weight:600}.flag.hot{background:var(--hot);color:#fff}
+.tline{display:flex;margin:64px 0 34px;border-top:5px solid var(--ink);position:relative}.tline li{flex:1;padding:22px 6px 0 0;position:relative;font-size:16px;line-height:1.35}.tline li::before{content:"";position:absolute;left:0;top:-14.5px;width:24px;height:24px;border-radius:50%;background:#fff;border:5px solid var(--ink)}.tline .v::before{background:var(--yel)}.tline .s::before{background:var(--hot)}.tline .n::before{background:var(--ink)}.tline time{display:block;color:var(--faint);font-weight:600}.tline b{font-weight:800}.tline .now{flex:0 0 78px;text-align:right;padding-right:0}.tline .now::before{display:none}.tline .now span{position:absolute;right:0;bottom:calc(100% - 3px);width:72px;transform:none}.tline .now svg{width:100%;height:auto}
+@media(max-width:560px){.tline li{font-size:14.5px}.tline .now{flex-basis:58px}.tline .now span{width:60px}}
+.facts{margin-top:22px}.facts>div{display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px;padding:13px 0;border-top:2px solid var(--line)}.facts dt{color:var(--faint);font-weight:600}.facts dd{font-weight:700}.facts.wide dd{font-weight:500}.pics{display:flex;gap:10px;margin-top:12px}.pics img{width:calc(33.3% - 7px);aspect-ratio:1;object-fit:cover;border-radius:16px}
+.qs{background:var(--yel);border-radius:24px;padding:22px 24px;margin-top:22px}.qs h2{font-size:20px}.qs li{display:flex;justify-content:space-between;gap:10px;align-items:start;font-weight:700;font-size:18.5px;line-height:1.5;padding-top:10px}.qs li button{border:0;background:none;width:40px;height:32px;font-size:22px;line-height:1;flex:none;opacity:.65}.qs form{display:flex;gap:8px;margin-top:16px}.qs .inp{min-height:48px;padding:8px 14px;font-size:17px;border-color:transparent}.mini{border:0;border-radius:13px;background:var(--ink);color:#fff;font-weight:700;padding:0 18px;white-space:nowrap}
+aside h2{font-size:clamp(27px,2.7vw,36px);letter-spacing:-.04em}.stack{display:grid;gap:10px;margin-top:24px}.tip{margin-top:30px}.tip h3{font-size:20px}.tip ul{margin-top:8px}.tip li{padding:5px 0 5px 20px;position:relative}.tip li::before{content:"";position:absolute;left:0;top:16px;width:8px;height:8px;border-radius:50%;background:var(--ink)}.tip p{margin:6px 0}.row2{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:26px}
+.big{position:fixed;inset:0;z-index:80;background:var(--bg);overflow:auto}.big-in{max-width:760px;margin:0 auto;padding:16px 24px 60px}.big .ghost{display:block;margin-left:auto}.big h1{font-size:clamp(38px,7vw,60px);letter-spacing:-.05em;margin:4px 0 18px}.bw{font-weight:700;font-size:21px;color:var(--soft)}.big dl{font-size:clamp(21px,3.4vw,27px);line-height:1.45}.big dt{font-size:18px;color:var(--faint);font-weight:600;margin-top:18px}.big dd{font-weight:800}.bq{background:var(--yel);border-radius:26px;padding:24px 26px;margin-top:32px}.bq h2{font-size:20px}.bq p{font-size:clamp(20px,3.2vw,25px);font-weight:800;line-height:1.45;margin-top:12px}.full{width:100%;border-radius:20px;margin-top:18px}.tall{min-height:50vh;margin-top:16px}.big form .btn{margin-top:26px;width:100%}.big .opts{margin-top:24px}
+
+/* 내 기록, 안내 */
+.page{padding-top:44px;padding-bottom:110px}.page>h1{font-size:clamp(38px,5.4vw,68px);letter-spacing:-.05em}.page h2{font-size:clamp(24px,2.3vw,30px)}.narrow{max-width:680px}.check{background:var(--yel2);border-radius:28px;padding:24px 26px;margin-top:24px}.check h2{font-size:clamp(25px,2.8vw,34px);margin:2px 0 16px}.check>.tl{margin:16px 22px 0 0}.check .flag{background:#fff}.me-grid{display:grid;gap:10px 70px;margin-top:20px}@media(min-width:900px){.me-grid{grid-template-columns:1fr 1fr}}.hd{display:flex;justify-content:space-between;align-items:center;margin-top:44px}.petrow,.eprow,.planrow{display:flex;align-items:center;gap:18px;padding:16px 0;border-bottom:2px solid var(--line);text-decoration:none}.petrow svg{width:64px;height:auto;flex:none}.petrow small,.eprow small,.planrow small{display:block;font-size:16.5px;color:var(--faint);font-weight:600}.petrow b,.planrow b,.eprow b{font-size:19px;font-weight:800}.eprow{display:block}.planrow{justify-content:space-between;flex-wrap:wrap}.planrow .tl{margin-left:18px;font-size:16.5px}.planrow.late small{color:var(--hot);font-weight:800}.planform{margin-top:10px}.planform .btn{margin-top:20px}.data{margin-top:70px;border-top:2px solid var(--line);padding-top:24px;color:var(--soft)}.empty{text-align:center;padding:70px 0 40px;font-size:20px}.empty svg{width:170px;margin:0 auto 26px}.empty .btn{margin-top:24px}.narrow .btn{margin-top:28px}
+.vlist{margin-top:26px}.vlist>div{padding:20px 0;border-top:2px solid var(--line)}.vlist h2{font-size:23px}.vlist em{font-style:normal;font-size:16px;font-weight:700;border-radius:9px;padding:3px 10px;margin-left:10px;background:var(--ink);color:#fff;vertical-align:3px;letter-spacing:0}.vlist em.opt{min-height:0;box-shadow:none;background:var(--milk);color:var(--ink)}.vlist p{color:var(--soft);margin-top:4px}.info .segs{margin-top:28px}.info .bbox{background:var(--cream);margin-top:30px}.info .bbox .segs{margin-top:0;background:var(--bg)}
+.ftab{margin-top:12px}.ftab>div{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:12px;padding:15px 0;border-top:2px solid var(--line);font-variant-numeric:tabular-nums}.ftab .fh{border:0;font-size:16px;color:var(--faint);font-weight:600;padding-bottom:8px}.ftab b{font-weight:800}@media(max-width:640px){.ftab .fh{display:none}.ftab>div{grid-template-columns:repeat(3,1fr)}.ftab b{grid-column:1/-1;font-size:19px}.ftab span{font-size:16.5px}.ftab span::before{content:attr(data-l);display:block;font-size:15px;color:var(--faint)}}
+.elist{margin-top:30px}.elist li{font-weight:800;font-size:clamp(20px,2.2vw,26px);line-height:1.4;padding:18px 0;border-top:2px solid var(--line);letter-spacing:-.02em}.elist small{display:block;font-weight:500;font-size:17px;color:var(--soft);letter-spacing:0}.lks{margin-top:26px}.lks a{display:block;padding:17px 0;border-top:2px solid var(--line);text-decoration:none}.lks b{font-size:20px;font-weight:800}.lks span{display:block;color:var(--soft)}.lks a:hover b{text-decoration:underline}.more{display:flex;flex-wrap:wrap;gap:10px;margin-top:80px}.more a{font-weight:700;text-decoration:none;background:var(--cream);border-radius:14px;padding:12px 20px}.more a:hover{background:var(--milk)}
+#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);background:var(--ink);color:#fff;border-radius:18px;padding:15px 24px;font-weight:700;font-size:17px;max-width:min(560px,calc(100% - 32px));width:max-content;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .25s var(--out);z-index:90}#toast.on{opacity:1;transform:translate(-50%,0)}[data-v=ask] #toast{bottom:110px}
+
+/* 움직임 */
+.pose .tl-{transform-box:fill-box}.pose .tlx{transform-origin:0 100%;transform-box:fill-box;animation:tail 3.1s ease-in-out infinite}.pose .eye,.cat .eye{transform-box:fill-box;transform-origin:center;animation:blink 6s infinite}@keyframes tail{50%{transform:rotate(9deg)}}@keyframes blink{0%,95%,100%{transform:none}97.5%{transform:scaleY(.1)}}.kick{transform-origin:78px 104px}.s-dog.scr .kick{animation:kick .17s linear infinite alternate}@keyframes kick{to{transform:rotate(7deg)}}
+.rv .r-line{display:block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em}.rv .r-line>span{display:block;transform:translateY(112%);transition:transform .85s var(--out);transition-delay:calc(var(--i)*.1s)}.rv .in .r-line>span{transform:none}.rv .r-up{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .9s var(--out);transition-delay:calc(var(--i,0)*.09s)}.rv .in.r-up{opacity:1;transform:none}.rv .pop>*{transform:translateY(106%);transition:transform .8s cubic-bezier(.3,1.3,.5,1);transition-delay:calc(var(--i,0)*.16s)}.rv .pop.in>*{transform:none}
+.rv .days li{opacity:0;transform:translateX(-18px);transition:opacity .45s ease,transform .6s var(--out)}.rv .days li:nth-child(2){transition-delay:.18s}.rv .days li:nth-child(3){transition-delay:.36s}.rv .days li:nth-child(4){transition-delay:.54s}.rv .days li:nth-child(5){transition-delay:.72s}.rv .days.in li{opacity:1;transform:none}.rv .rng:not(.in) .fill{transform:scaleX(0)!important}.rv .rng:not(.in) .av{transform:translateX(4%)!important}.rv .demo .dr{opacity:0;transform:translateY(-30px);transition:opacity .4s .55s ease,transform .6s .55s var(--out)}.rv .demo.in .dr{opacity:1;transform:none}
+@keyframes bub{0%{opacity:0;transform:scale(.72) rotate(-5deg)}60%{opacity:1}100%{transform:none}}@keyframes soft{from{opacity:0;transform:translateY(22px)}}.rv .say{transform-origin:0 100%;animation:bub .8s cubic-bezier(.3,1.35,.5,1) both}.rv .start{animation:soft .7s .25s var(--out) both}
+.calm *,.calm *::before,.calm *::after{animation:none!important;transition:none!important}.calm .story{height:auto;padding:80px 0}.calm .stage{position:static;height:auto}.calm .trk,.calm .dot,.calm .s-dog,.calm .arc,.calm .arcl,.calm .ent{display:none}.calm .cap{position:static;opacity:1;margin-bottom:28px}.calm .rep{position:static;margin:0 auto}
+@media print{.hdr,.foot,aside,.qs form,.qs li button{display:none}.cardpage{background:none}}
+.fee,.brd,.next,#home{overflow-x:clip}
+
+.nextbar.flow{position:static;background:none;padding:26px 0 0}.only-m{display:none}.demo .opt{display:inline-flex;align-items:center}
+@media(max-width:760px){.only-m{display:inline-flex;align-items:center;min-height:46px;margin-left:auto;font-weight:700;font-size:17px;text-decoration:none}.only-m+.me{margin-left:0}.hdr-in{gap:16px}}
+@media(max-width:600px){.pals .pose:nth-child(4){display:none}.pals{gap:12px}.pals .pose{height:60px}.pals .p-sleep{width:96px;height:auto}}
+.ask{overflow-x:clip}
+.onlycalm{display:none}.calm .onlycalm{display:flex;width:max-content;margin:0 auto 24px}.ask-top .ghost:only-child{text-align:left;padding-left:0}
+</style><script>try{var m=localStorage.getItem('noev-motion');if(m==='off'||(m!=='on'&&matchMedia('(prefers-reduced-motion:reduce)').matches))document.documentElement.classList.add('calm')}catch(e){}</script></head>
+<body data-v="home"><a class="skip" href="#view">본문으로</a>
+<header class="hdr"><div class="wrap hdr-in"><a class="logo" href="#" aria-label="NOEV 처음으로"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 2 470 124" aria-hidden="true"><path d="M0 34 L1 13 C1.3 7 7 6 10 10 L17 21 L24 21 L31 10 C34 6 40 7 40 13 L40 30 C47 24 54 22 62 22 C88 22 106 40 106 66 L106 110 C106 119 99 124 89 124 C79 124 72 119 72 110 L72 70 C72 60 65 53 55 53 C44 53 35 60 35 71 L35 110 C35 119 28 124 17.5 124 C7 124 0 119 0 110 Z" fill="currentColor"/><path d="M95 61 C117 59 127.5 44 125 22" fill="none" stroke="currentColor" stroke-width="14.5" stroke-linecap="round"/><circle cx="14" cy="39" r="6" fill="#FFB02E"/><path transform="translate(141 0)" fill-rule="evenodd" fill="currentColor" d="M52 22 C82 22 104 44 104 73 C104 102 82 124 52 124 C22 124 0 102 0 73 C0 44 22 22 52 22 Z M52 54 C41 54 34 62 34 73 C34 84 41 92 52 92 C63 92 70 84 70 73 C70 62 63 54 52 54 Z"/><path transform="translate(256 0)" fill-rule="evenodd" fill="currentColor" d="M52 22 C82 22 103 43 103 72 C103 79 99 83 92 83 L35 83 C38 92 46 96 56 96 C63 96 69 94 74 91 C80 87 87 88 91 94 C95 100 94 106 88 111 C79 119 67 124 53 124 C22 124 0 103 0 73 C0 44 22 22 52 22 Z M52 48 C43 48 37 53 35 62 L69 62 C67 53 61 48 52 48 Z"/><path transform="translate(363 0)" fill-rule="evenodd" fill="currentColor" d="M2 42 C-3 31 3 22 15 22 C23 22 29 26 32 34 L53 84 L74 34 C77 26 83 22 91 22 C103 22 109 31 104 42 L74 110 C70 119 63 124 53 124 C43 124 36 119 32 110 Z"/></svg></a>
+<nav aria-label="안내"><a href="#breed">품종</a><a href="#vaccine">예방접종</a><a href="#fees">진료비</a><a href="#emergency">급한 신호</a></nav><a class="only-m" href="#guide">알아보기</a>
+<a class="me" href="#me">내 기록<i id="me-n" hidden></i></a></div></header>
+
+<main>
+<div id="home">
+<section class="hero" data-sp="dog"><div class="wrap hero-in">
+  <div class="now" id="now" hidden></div>
+  <div class="say"><svg class="tailb" viewBox="0 0 220 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 86 C60 74 120 50 150 0 L220 20 C190 66 110 92 0 86Z" fill="#fff"/></svg><h1>언제부터<br>그랬어요?</h1></div>
+  <div class="start">
+    <p class="lead">동물병원에서 듣는 첫 질문, 막상 들으면 가물가물합니다. 가기 전에 1분만 눌러 보세요. 수의사에게 보여줄 한 장이 됩니다.</p>
+    <div class="pick"><div class="pick-h"><h2>무엇이 걱정되세요?</h2><div class="segs two-s" id="hero-sp" role="group" aria-label="종 고르기"><button type="button" data-a="hsp" data-v="dog">강아지</button><button type="button" data-a="hsp" data-v="cat">고양이</button></div></div>
+    <div class="opts" id="hero-sym"></div></div>
+    <p class="free">가입도 설치도 없어요. 적은 내용은 이 기기에만 남습니다.</p>
+  </div>
+  <div class="h-cat" aria-hidden="true"><svg viewBox="-4 4 126 120" class="pose p-sit" aria-hidden="true"><path class="tlx" d="M74 115 C98 121 116 112 112 92" fill="none" stroke="currentColor" stroke-width="14.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 34 L1 13 C1.3 7 7 6 10 10 L17 21 L24 21 L31 10 C34 6 40 7 40 13 L40 40 C64 50 86 78 86 106 C86 118 80 124 68 124 L14 124 C6 124 2 119 3 111 L7 72 C2 62 0 50 0 34 Z" fill="currentColor"/><circle class="eye" cx="14" cy="39" r="6" fill="#FFB02E"/></svg></div><div class="h-dog" aria-hidden="true"><svg viewBox="-24 4 146 120" class="pose p-dogsit" aria-hidden="true"><path class="tlx" d="M76 114 C94 117 106 108 108 95" fill="none" stroke="currentColor" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M1 57 C-9 58 -20 55 -20 45 C-20 37 -13 33 -5 32 L2 30 C3 14 13 6 26 6 C39 6 46 15 46 28 L46 42 C68 52 88 79 88 106 C88 118 82 124 70 124 L16 124 C8 124 4 119 5 111 L8 78 C6 70 3 64 1 57 Z" fill="currentColor"/><path class="ear" d="M33 11 C46 8 57 19 55 38 C54 50 44 52 40 43 C36 33 29 22 33 11 Z" fill="#8C6246"/><circle class="eye" cx="15" cy="27" r="6" fill="#FFB02E"/></svg></div>
+</div></section>
+
+<section class="story" id="story" aria-label="날짜가 한 장이 되는 과정"><div class="stage">
+  <div class="cap"><h2>11월 2일,<br>사료를 바꿨습니다.</h2><p>그때는 적어 둘 일이 아니었습니다.</p></div>
+  <div class="cap"><h2>사흘 뒤부터<br>긁기 시작합니다.</h2><p>한 번씩은 별일 아닌 것 같습니다.</p></div>
+  <div class="cap"><h2>날짜를 한 줄에 놓으면<br>순서가 보입니다.</h2><p>사료가 원인인지는 수의사가 판단합니다. 순서를 알려 줄 수 있는 사람은 보호자뿐입니다.</p></div>
+  <div class="cap"><h2>그래서 이&nbsp;한&nbsp;장입니다.</h2></div>
+  <div class="trk"></div><div class="dot v"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+  <div class="ent"><time>11월 2일</time>새 사료</div><div class="ent"><time>11월 5일</time>목을 긁음</div><div class="ent"><time>11월 9일</time>배를 핥음</div><div class="ent"><time>11월 14일</time>허리를 긁음</div>
+  <svg class="arc" aria-hidden="true"><path pathLength="1"/></svg><div class="arcl">바꾸고 3일 뒤부터</div>
+  <div class="s-dog"><div class="w"><svg viewBox="-10 0 150 126" class="cat" aria-hidden="true"><g class="tailg"><path d="M94 46 C108 42 114 32 116 22" fill="none" stroke="currentColor" stroke-width="15" stroke-linecap="round"/></g><path class="leg lb" d="M72 60 h34 v50 c0 9 -7 14 -17 14 s-17 -5 -17 -14z" fill="currentColor"/><path class="leg lf" d="M0 60 h35 v50 c0 9 -7 14 -17.5 14 S0 119 0 110z" fill="currentColor"/><path d="M1 57 C-9 58 -20 55 -20 45 C-20 37 -13 33 -5 32 L2 30 C3 14 13 6 26 6 C39 6 46 15 46 28 C50 24 56 22 62 22 C88 22 106 40 106 66 L106 92 L72 92 L72 70 C72 60 65 53 55 53 C44 53 35 60 35 71 L35 92 L0 92 L0 64 Z" fill="currentColor"/><path class="ear" d="M33 11 C46 8 57 19 55 38 C54 50 44 52 40 43 C36 33 29 22 33 11 Z" fill="#8C6246"/><circle class="eye" cx="15" cy="27" r="6" fill="#FFB02E"/></svg></div><div class="x"><svg viewBox="-24 4 146 120" class="pose p-dogscratch" aria-hidden="true"><path class="" d="M78 116 C94 118 104 110 106 98" fill="none" stroke="currentColor" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M1 57 C-9 58 -20 55 -20 45 C-20 37 -13 33 -5 32 L2 30 C3 14 13 6 26 6 C39 6 46 15 46 28 L46 42 C68 52 88 79 88 106 C88 118 82 124 70 124 L16 124 C8 124 4 119 5 111 L8 78 C6 70 3 64 1 57 Z" fill="currentColor"/><path class="ear" d="M33 11 C46 8 57 19 55 38 C54 50 44 52 40 43 C36 33 29 22 33 11 Z" fill="#8C6246"/><path class="kick" d="M78 104 C110 92 106 50 72 38" fill="none" stroke="currentColor" stroke-width="14.5" stroke-linecap="round" stroke-linejoin="round"/><circle class="eye" cx="15" cy="27" r="6" fill="#FFB02E"/></svg></div><div class="z"><svg viewBox="-24 4 146 120" class="pose p-dogsit" aria-hidden="true"><path class="tlx" d="M76 114 C94 117 106 108 108 95" fill="none" stroke="currentColor" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M1 57 C-9 58 -20 55 -20 45 C-20 37 -13 33 -5 32 L2 30 C3 14 13 6 26 6 C39 6 46 15 46 28 L46 42 C68 52 88 79 88 106 C88 118 82 124 70 124 L16 124 C8 124 4 119 5 111 L8 78 C6 70 3 64 1 57 Z" fill="currentColor"/><path class="ear" d="M33 11 C46 8 57 19 55 38 C54 50 44 52 40 43 C36 33 29 22 33 11 Z" fill="#8C6246"/><circle class="eye" cx="15" cy="27" r="6" fill="#FFB02E"/></svg></div></div>
+  <button type="button" class="btn motion onlycalm"></button>
+  <div class="rep"><p>콩이, 말티즈, 5살, 3.4kg</p><h3>12일 전부터 긁고 핥음</h3><div class="r"><span>바뀐 것</span><b>사료 변경 (11월 2일)</b></div><div class="r"><span>부위</span><b>목, 배, 등과 허리</b></div><div class="r"><span>변화</span><b>점점 심해짐</b></div><div class="askq">바꾼 사료와 관련이 있을까요?</div></div>
+  <p class="ex">예시로 만든 기록입니다</p>
+</div></section>
+
+<section class="use" id="use"><div class="wrap">
+  <h2 class="h2">이럴 때 켜세요.</h2>
+  <div class="uses">
+    <article><div class="u-art"><svg viewBox="-2 69 148 55" class="pose p-sleep" aria-hidden="true"><path d="M2 106 L3 84 C3 78 9 77 12 81 L19 92 L27 92 L34 81 C37 77 43 78 43 84 L44 90 C60 74 86 69 108 76 C134 84 148 104 141 118 C139 123 134 124 128 124 L14 124 C6 124 2 118 2 106 Z" fill="currentColor"/><path class="" d="M9 108 Q14 113 19 108" fill="none" stroke="#FFB02E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>대기실에서<br>이름이 불리기 전</h3><p>묻는 대로 누르기만 하면 됩니다. 진료실에서는 화면을 그대로 보여주세요.</p></article>
+    <article><div class="u-art"><svg viewBox="-24 2 158 122" class="pose p-dog" aria-hidden="true"><path d="M1 57 C-9 58 -20 55 -20 45 C-20 37 -13 33 -5 32 L2 30 C3 14 13 6 26 6 C39 6 46 15 46 28 C50 24 56 22 62 22 C88 22 106 40 106 66 L106 110 C106 119 99 124 89 124 C79 124 72 119 72 110 L72 70 C72 60 65 53 55 53 C44 53 35 60 35 71 L35 110 C35 119 28 124 17.5 124 C7 124 0 119 0 110 L0 64 Z" fill="currentColor"/><path class="ear" d="M33 11 C46 8 57 19 55 38 C54 50 44 52 40 43 C36 33 29 22 33 11 Z" fill="#8C6246"/><path d="M94 46 C108 42 114 32 116 22" fill="none" stroke="currentColor" stroke-width="15" stroke-linecap="round"/><circle cx="15" cy="27" r="6" fill="#FFB02E"/></svg></div><h3>다니던 병원이 아닌<br>낯선 병원에 갈 때</h3><p>지난 기록이 없는 곳에서도 약, 알레르기, 그동안의 일을 빠뜨리지 않습니다.</p></article>
+    <article><div class="u-art"><svg viewBox="-6 -3 170 127" class="pose p-stretch" aria-hidden="true"><path class="tlx" d="M139 46 C156 34 160 18 150 6" fill="none" stroke="currentColor" stroke-width="14.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 88 L31 66 C31 60 37 59 40 63 L47 74 L54 74 L61 63 C64 59 70 60 70 66 L71 76 C84 52 100 36 122 36 C140 36 150 48 150 66 L150 112 C150 120 145 124 137 124 C129 124 124 120 124 112 L124 84 C112 86 102 100 90 112 C82 120 74 124 62 124 L10 124 C2 124 -2 119 -2 114 C-2 108 3 104 10 104 L34 104 C31 99 30 94 30 88 Z" fill="currentColor"/><circle class="eye" cx="44" cy="92" r="6" fill="#FFB02E"/></svg></div><h3>내가 아닌 가족이<br>데려갈 때</h3><p>정리한 글을 카카오톡으로 보내면 누가 가도 같은 설명을 할 수 있습니다.</p></article>
+  </div></div></section>
+
+<section class="order" id="order"><div class="wrap order-in">
+  <div><h2 class="h2">수의사가 묻는<br>순서대로 묻습니다.</h2><p class="sub">언제부터, 얼마나 자주, 나아지는지 심해지는지, 평소와 무엇이 다른지. 진료의 첫 단계인 문진에서 확인하는 것들입니다. 모르는 건 넘어가도 됩니다.</p></div>
+  <div class="demo" aria-hidden="true"><div class="dq"><p>처음보다 어떤가요?</p><div class="opts"><span class="opt">나아지고 있어요</span><span class="opt">비슷해요</span><span class="opt" data-on>심해지고 있어요</span><span class="opt">나았다가 다시 그래요</span></div></div><div class="dr"><span>변화</span><b>점점 심해짐</b></div></div>
+</div></section>
+
+<section class="next" id="next"><div class="wrap"><h2 class="h2">그다음 날은<br>한 번만 누르면 됩니다.</h2><p class="sub">매일 쓰는 일기가 아닙니다. 아픈 동안만, 오늘은 어떤지 하나만 고르세요. 다 나으면 끝입니다.</p>
+  <ol class="days"><li><span>월</span><b>비슷해요</b></li><li class="bad"><span>화</span><b>심해졌어요</b></li><li class="vet"><span>수</span><b>병원 다녀옴</b></li><li><span>목</span><b>나아졌어요</b></li><li class="ok"><span>금</span><b>안 보여요</b></li></ol></div></section>
+
+<section class="brd" id="breeds"><div class="wrap brd-in"><div class="stick"><h2 class="h2">아프기 전에<br>알아둘 것.</h2><p class="sub">강아지 51종, 고양이 42종에서 자주 보고되는 질환과 병원에서 물어볼 질문을 찾아보세요.</p></div><div class="bbox"></div></div></section>
+
+<section class="fee" id="fee"><div class="wrap"><h2 class="h2">같은 진료도<br>병원마다 값이 다릅니다.</h2><div class="opts fsel" role="group" aria-label="진료 항목"></div>
+  <div class="rng"><div class="av"><div><span></span><i></i></div></div><div class="bar"><div class="fill"></div></div><div class="mm"><div><span>가장 낮은 곳</span><b></b></div><div><span>가장 높은 곳</span><b></b></div></div></div><p class="fx"></p>
+  <p class="hint">농림축산식품부 전국 동물병원 3,950곳 조사, 2025년 12월 발표. <a class="tl" href="#fees">21개 항목 모두 보기</a></p></div></section>
+
+<section class="faq" id="faq"><div class="wrap faq-in"><h2 class="h2">자주 묻는 질문</h2><div>
+  <details><summary>병원에 가야 하는지도 알려 주나요?</summary><p>아니요. 급한 신호가 있으면 바로 전화하라고 알려 드리지만, 괜찮다고 말해 드리지는 않습니다. 걱정되면 병원에 전화해 물어보세요.</p></details>
+  <details><summary>무슨 병인지 알 수 있나요?</summary><p>아니요. NOEV는 병명을 말하지 않습니다. 보호자가 본 것을 빠짐없이 전하도록 돕는 도구입니다.</p></details>
+  <details><summary>병원이 NOEV를 써야 하나요?</summary><p>아니요. 화면을 보여주거나, 이미지나 글로 보내면 됩니다. 어느 병원에서든 쓸 수 있습니다.</p></details>
+  <details><summary>기록은 어디에 남나요?</summary><p>지금 쓰는 기기의 브라우저 안에만 남습니다. 서버로 보내지 않습니다. 방문 기록을 지우거나 기기를 바꾸면 사라지니, 오래 두려면 내 기록에서 파일로 보관하세요.</p></details>
+  <details><summary>여러 마리를 키우는데요.</summary><p>아이마다 따로 남습니다. 같은 종이 둘 이상이면 시작할 때 어느 아이인지 묻습니다.</p></details>
+  <details><summary>수의사가 만든 질문인가요?</summary><p>수의사용 문진 안내와 미국동물병원협회, 미국수의사회 등의 보호자 안내를 바탕으로 골랐습니다. 아직 수의사 감수는 받지 않았습니다.</p></details>
+</div></div></section>
+
+<section class="end"><div class="wrap"><h2 class="h2">지금 걱정되는 게 있다면,<br>1분이면 됩니다.</h2><a class="btn yel lg" href="#top" data-top>정리 시작하기</a><div class="pals pop"><svg viewBox="-24 4 146 120" class="pose p-dogsit" aria-hidden="true"><path class="tlx" d="M76 114 C94 117 106 108 108 95" fill="none" stroke="currentColor" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M1 57 C-9 58 -20 55 -20 45 C-20 37 -13 33 -5 32 L2 30 C3 14 13 6 26 6 C39 6 46 15 46 28 L46 42 C68 52 88 79 88 106 C88 118 82 124 70 124 L16 124 C8 124 4 119 5 111 L8 78 C6 70 3 64 1 57 Z" fill="currentColor"/><path class="ear" d="M33 11 C46 8 57 19 55 38 C54 50 44 52 40 43 C36 33 29 22 33 11 Z" fill="#8C6246"/><circle class="eye" cx="15" cy="27" r="6" fill="#FFB02E"/></svg><svg viewBox="-4 4 126 120" class="pose p-sit" aria-hidden="true"><path class="tlx" d="M74 115 C98 121 116 112 112 92" fill="none" stroke="currentColor" stroke-width="14.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 34 L1 13 C1.3 7 7 6 10 10 L17 21 L24 21 L31 10 C34 6 40 7 40 13 L40 40 C64 50 86 78 86 106 C86 118 80 124 68 124 L14 124 C6 124 2 119 3 111 L7 72 C2 62 0 50 0 34 Z" fill="currentColor"/><circle class="eye" cx="14" cy="39" r="6" fill="#FFB02E"/></svg><svg viewBox="-24 2 158 122" class="pose p-dog" aria-hidden="true"><path d="M1 57 C-9 58 -20 55 -20 45 C-20 37 -13 33 -5 32 L2 30 C3 14 13 6 26 6 C39 6 46 15 46 28 C50 24 56 22 62 22 C88 22 106 40 106 66 L106 110 C106 119 99 124 89 124 C79 124 72 119 72 110 L72 70 C72 60 65 53 55 53 C44 53 35 60 35 71 L35 110 C35 119 28 124 17.5 124 C7 124 0 119 0 110 L0 64 Z" fill="currentColor"/><path class="ear" d="M33 11 C46 8 57 19 55 38 C54 50 44 52 40 43 C36 33 29 22 33 11 Z" fill="#8C6246"/><path d="M94 46 C108 42 114 32 116 22" fill="none" stroke="currentColor" stroke-width="15" stroke-linecap="round"/><circle cx="15" cy="27" r="6" fill="#FFB02E"/></svg><svg viewBox="-6 -3 170 127" class="pose p-stretch" aria-hidden="true"><path class="tlx" d="M139 46 C156 34 160 18 150 6" fill="none" stroke="currentColor" stroke-width="14.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 88 L31 66 C31 60 37 59 40 63 L47 74 L54 74 L61 63 C64 59 70 60 70 66 L71 76 C84 52 100 36 122 36 C140 36 150 48 150 66 L150 112 C150 120 145 124 137 124 C129 124 124 120 124 112 L124 84 C112 86 102 100 90 112 C82 120 74 124 62 124 L10 124 C2 124 -2 119 -2 114 C-2 108 3 104 10 104 L34 104 C31 99 30 94 30 88 Z" fill="currentColor"/><circle class="eye" cx="44" cy="92" r="6" fill="#FFB02E"/></svg><svg viewBox="-22 69 168 55" class="pose p-dogsleep p-sleep" aria-hidden="true"><path d="M-16 112 C-22 103 -15 97 -5 96 L2 94 C4 82 14 76 27 77 C39 78 46 86 47 96 C62 76 86 69 108 76 C134 84 148 104 141 118 C139 123 134 124 128 124 L-4 124 C-11 124 -14 119 -16 112 Z" fill="currentColor"/><path class="ear" d="M34 82 C47 81 56 92 53 107 C51 117 42 117 39 109 C36 99 30 92 34 82 Z" fill="#8C6246"/><path class="" d="M10 99 Q15 104 20 99" fill="none" stroke="#FFB02E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div></section>
+</div>
+<div id="view" tabindex="-1" hidden></div>
+</main>
+
+<footer class="foot"><div class="wrap"><a class="logo" href="#" aria-label="NOEV 처음으로"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 2 470 124" aria-hidden="true"><path d="M0 34 L1 13 C1.3 7 7 6 10 10 L17 21 L24 21 L31 10 C34 6 40 7 40 13 L40 30 C47 24 54 22 62 22 C88 22 106 40 106 66 L106 110 C106 119 99 124 89 124 C79 124 72 119 72 110 L72 70 C72 60 65 53 55 53 C44 53 35 60 35 71 L35 110 C35 119 28 124 17.5 124 C7 124 0 119 0 110 Z" fill="currentColor"/><path d="M95 61 C117 59 127.5 44 125 22" fill="none" stroke="currentColor" stroke-width="14.5" stroke-linecap="round"/><circle cx="14" cy="39" r="6" fill="#FFB02E"/><path transform="translate(141 0)" fill-rule="evenodd" fill="currentColor" d="M52 22 C82 22 104 44 104 73 C104 102 82 124 52 124 C22 124 0 102 0 73 C0 44 22 22 52 22 Z M52 54 C41 54 34 62 34 73 C34 84 41 92 52 92 C63 92 70 84 70 73 C70 62 63 54 52 54 Z"/><path transform="translate(256 0)" fill-rule="evenodd" fill="currentColor" d="M52 22 C82 22 103 43 103 72 C103 79 99 83 92 83 L35 83 C38 92 46 96 56 96 C63 96 69 94 74 91 C80 87 87 88 91 94 C95 100 94 106 88 111 C79 119 67 124 53 124 C22 124 0 103 0 73 C0 44 22 22 52 22 Z M52 48 C43 48 37 53 35 62 L69 62 C67 53 61 48 52 48 Z"/><path transform="translate(363 0)" fill-rule="evenodd" fill="currentColor" d="M2 42 C-3 31 3 22 15 22 C23 22 29 26 32 34 L53 84 L74 34 C77 26 83 22 91 22 C103 22 109 31 104 42 L74 110 C70 119 63 124 53 124 C43 124 36 119 32 110 Z"/></svg></a><nav aria-label="바닥 안내"><a href="#breed">품종</a><a href="#vaccine">예방접종</a><a href="#fees">진료비</a><a href="#emergency">급한 신호</a><a href="#links">공식 사이트</a><a href="#farewell">떠나보낸 뒤</a></nav><p>NOEV는 보호자가 본 것을 정리해 주는 도구입니다. 진단이나 치료를 하지 않으며 수의사의 진료를 대신하지 않습니다.</p><p>시험판입니다. 질문과 안내는 아직 수의사 감수를 받지 않았습니다. <button type="button" class="tl motion"></button></p></div></footer>
+<div id="big" class="big" role="dialog" aria-modal="true" aria-label="크게 보기" hidden></div><div id="toast" role="status"></div>
+
+<script>const MARKS={"dog": "<svg viewBox=\"-24 2 158 122\" class=\"pose p-dog\" aria-hidden=\"true\"><path d=\"M1 57 C-9 58 -20 55 -20 45 C-20 37 -13 33 -5 32 L2 30 C3 14 13 6 26 6 C39 6 46 15 46 28 C50 24 56 22 62 22 C88 22 106 40 106 66 L106 110 C106 119 99 124 89 124 C79 124 72 119 72 110 L72 70 C72 60 65 53 55 53 C44 53 35 60 35 71 L35 110 C35 119 28 124 17.5 124 C7 124 0 119 0 110 L0 64 Z\" fill=\"currentColor\"/><path class=\"ear\" d=\"M33 11 C46 8 57 19 55 38 C54 50 44 52 40 43 C36 33 29 22 33 11 Z\" fill=\"#8C6246\"/><path d=\"M94 46 C108 42 114 32 116 22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"15\" stroke-linecap=\"round\"/><circle cx=\"15\" cy=\"27\" r=\"6\" fill=\"#FFB02E\"/></svg>", "cat": "<svg viewBox=\"0 2 134 122\" class=\"pose p-stand\" aria-hidden=\"true\"><path d=\"M0 34 L1 13 C1.3 7 7 6 10 10 L17 21 L24 21 L31 10 C34 6 40 7 40 13 L40 30 C47 24 54 22 62 22 C88 22 106 40 106 66 L106 110 C106 119 99 124 89 124 C79 124 72 119 72 110 L72 70 C72 60 65 53 55 53 C44 53 35 60 35 71 L35 110 C35 119 28 124 17.5 124 C7 124 0 119 0 110 Z\" fill=\"currentColor\"/><path d=\"M95 61 C117 59 127.5 44 125 22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"14.5\" stroke-linecap=\"round\"/><circle cx=\"14\" cy=\"39\" r=\"6\" fill=\"#FFB02E\"/></svg>", "sit": "<svg viewBox=\"-4 4 126 120\" class=\"pose p-sit\" aria-hidden=\"true\"><path class=\"tlx\" d=\"M74 115 C98 121 116 112 112 92\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"14.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M0 34 L1 13 C1.3 7 7 6 10 10 L17 21 L24 21 L31 10 C34 6 40 7 40 13 L40 40 C64 50 86 78 86 106 C86 118 80 124 68 124 L14 124 C6 124 2 119 3 111 L7 72 C2 62 0 50 0 34 Z\" fill=\"currentColor\"/><circle class=\"eye\" cx=\"14\" cy=\"39\" r=\"6\" fill=\"#FFB02E\"/></svg>", "dogsit": "<svg viewBox=\"-24 4 146 120\" class=\"pose p-dogsit\" aria-hidden=\"true\"><path class=\"tlx\" d=\"M76 114 C94 117 106 108 108 95\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"15\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M1 57 C-9 58 -20 55 -20 45 C-20 37 -13 33 -5 32 L2 30 C3 14 13 6 26 6 C39 6 46 15 46 28 L46 42 C68 52 88 79 88 106 C88 118 82 124 70 124 L16 124 C8 124 4 119 5 111 L8 78 C6 70 3 64 1 57 Z\" fill=\"currentColor\"/><path class=\"ear\" d=\"M33 11 C46 8 57 19 55 38 C54 50 44 52 40 43 C36 33 29 22 33 11 Z\" fill=\"#8C6246\"/><circle class=\"eye\" cx=\"15\" cy=\"27\" r=\"6\" fill=\"#FFB02E\"/></svg>", "sleep": "<svg viewBox=\"-2 69 148 55\" class=\"pose p-sleep\" aria-hidden=\"true\"><path d=\"M2 106 L3 84 C3 78 9 77 12 81 L19 92 L27 92 L34 81 C37 77 43 78 43 84 L44 90 C60 74 86 69 108 76 C134 84 148 104 141 118 C139 123 134 124 128 124 L14 124 C6 124 2 118 2 106 Z\" fill=\"currentColor\"/><path class=\"\" d=\"M9 108 Q14 113 19 108\" fill=\"none\" stroke=\"#FFB02E\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"};
+const DATA = {
+cat:[
+{b:"코리안 숏헤어",g:"단모종",m:"단모",l:"13~17년",r:[["비만과 당뇨","실내 자유 급식이 겹치면 체중이 서서히 늘고 당뇨 위험으로 이어집니다."],["하부 요로기 질환","물을 적게 마시는 습성 탓에 배뇨 문제가 반복되기 쉽습니다."],["치주 질환","세 살 무렵부터 흔하지만 겉으로 잘 드러나지 않습니다."]],a:"소변 자세나 횟수가 달라졌을 때 바로 검사가 필요한 신호인지 물어보세요."},
+{b:"아메리칸 숏헤어",g:"단모종",m:"단모",l:"15~20년",r:[["심근증","초기에는 증상이 거의 없어 정기적인 심장 확인이 권장됩니다."],["비만","식욕이 좋고 활동량이 줄기 쉬워 체중 관리가 핵심입니다."],["치주 질환","치석이 빨리 생기는 편입니다."]],a:"심장 초음파를 언제부터 정기적으로 받는 게 좋은지 물어보세요."},
+{b:"브리티시 숏헤어",g:"단모종",m:"단모",l:"14~20년",r:[["심근증","이 품종에서 보고가 많고 조용히 진행됩니다."],["다낭성 신장 질환","유전적으로 신장에 물혹이 생길 수 있습니다."],["비만","체구가 크고 움직임이 적어 살이 잘 붙습니다."]],a:"심장과 신장 초기 검사를 몇 살에 받는 게 좋은지 물어보세요."},
+{b:"러시안 블루",g:"단모종",m:"단모",l:"15~20년",r:[["하부 요로기 질환","배뇨 문제와 결석이 보고됩니다."],["비만","식욕 조절이 잘 안 되는 개체가 있습니다."],["치주 질환","정기적인 구강 확인이 필요합니다."]],a:"결석 예방을 위해 사료와 물그릇을 어떻게 바꿔야 하는지 물어보세요."},
+{b:"아비시니안",g:"단모종",m:"단모",l:"12~16년",r:[["진행성 망막 위축","시야가 서서히 좁아져 초기에 알아채기 어렵습니다."],["신장 아밀로이드증","이 품종에서 보고되는 유전 질환입니다."],["치주 질환","어린 나이부터 치석이 생기는 경우가 많습니다."]],a:"눈 검사와 신장 수치 확인을 어떤 주기로 하는 게 좋은지 물어보세요."},
+{b:"샴",g:"단모종",m:"단모",l:"12~20년",r:[["천식과 기관지 질환","기침과 호흡 곤란이 반복될 수 있습니다."],["사시와 눈 문제","유전적으로 눈의 정렬 이상이 나타납니다."],["간 아밀로이드증","이 계열에서 보고되는 유전 질환입니다."]],a:"기침이 어느 정도일 때 천식 검사를 받아야 하는지 물어보세요."},
+{b:"오리엔탈 숏헤어",g:"단모종",m:"단모",l:"12~18년",r:[["심근증","샴 계열에서 함께 보고됩니다."],["간 아밀로이드증","유전적 소인이 알려져 있습니다."],["치주 질환","좁은 턱 구조로 치석이 잘 생깁니다."]],a:"심장과 간 수치를 함께 보는 정기 검진 주기를 물어보세요."},
+{b:"벵갈",g:"단모종",m:"단모",l:"12~16년",r:[["심근증","활동량이 많아도 심장 문제는 조용히 진행됩니다."],["진행성 망막 위축","어두운 곳에서 부딪히는 변화가 신호일 수 있습니다."],["슬개골 탈구","뒷다리를 순간적으로 드는 모습이 나타납니다."]],a:"활동량이 많은 품종에서 관절 검사가 언제 필요한지 물어보세요."},
+{b:"봄베이",g:"단모종",m:"단모",l:"12~16년",r:[["심근증","이 품종에서 보고 빈도가 있습니다."],["코와 얼굴 구조로 인한 호흡 문제","코가 짧아 더위에 약합니다."],["눈물 과다","눈 주변 자극이 잦습니다."]],a:"여름철 실내 온도를 어느 정도로 유지해야 하는지 물어보세요."},
+{b:"버미즈",g:"단모종",m:"단모",l:"14~18년",r:[["당뇨","이 품종에서 발생 보고가 높은 편입니다."],["두개안면 기형","자견 시기에 확인이 필요한 유전 항목입니다."],["치주 질환","구강 관리가 특히 중요합니다."]],a:"물을 많이 마시거나 소변량이 늘었다면 당뇨 검사를 물어보세요."},
+{b:"톤키니즈",g:"단모종",m:"단모",l:"14~18년",r:[["치주 질환","이 품종에서 특히 빠르게 진행됩니다."],["천식","기침이 만성화될 수 있습니다."],["심근증","정기 확인이 권장됩니다."]],a:"스케일링을 몇 살부터 어떤 주기로 하는 게 좋은지 물어보세요."},
+{b:"이집션 마우",g:"단모종",m:"단모",l:"12~15년",r:[["심근증","이 품종에서 보고되는 대표 질환입니다."],["천식","호흡기가 예민한 편입니다."]],a:"심장 초음파 시작 시기를 물어보세요."},
+{b:"코랫",g:"단모종",m:"단모",l:"15~20년",r:[["신경절지질증","유전 검사로 확인이 가능한 질환입니다."],["심근증","정기 확인이 권장됩니다."]],a:"번식 이력과 유전 검사 결과를 확인했는지 물어보세요."},
+{b:"싱가푸라",g:"단모종",m:"단모",l:"12~15년",r:[["다낭성 신장 질환","신장에 물혹이 생길 수 있습니다."],["출산 시 진통 약화","번식을 고려한다면 상담이 필요합니다."]],a:"신장 초음파를 몇 살에 받는 게 좋은지 물어보세요."},
+{b:"재패니즈 밥테일",g:"단모종",m:"단모",l:"12~18년",r:[["척추와 꼬리 구조 이상","짧은 꼬리와 관련한 확인이 필요합니다."],["비만","활동적이지만 체중 관리가 필요합니다."]],a:"꼬리와 척추 구조에 문제가 없는지 확인을 물어보세요."},
+{b:"맹크스",g:"단모종",m:"단모",l:"9~14년",r:[["맹크스 증후군","꼬리를 없게 만드는 유전자가 척추와 신경에도 영향을 줍니다."],["배변과 배뇨 장애","척추 신경 문제로 변비나 실수가 나타날 수 있습니다."],["관절 문제","뒷다리 구조 부담이 있습니다."]],a:"배변 습관에 이상이 있다면 척추 신경 검사를 물어보세요."},
+{b:"스코티시 폴드",g:"단모종",m:"단모",l:"11~15년",r:[["골연골 이형성증","접힌 귀를 만드는 유전자가 관절과 뼈에도 함께 영향을 줍니다."],["관절 통증과 운동 기피","높은 곳에 안 올라가는 변화가 첫 신호일 수 있습니다."],["다낭성 신장 질환","페르시안 계열 교배 이력으로 함께 보고됩니다."]],a:"점프를 덜 하거나 걷는 모습이 달라졌다면 관절 촬영이 필요한지 물어보세요."},
+{b:"먼치킨",g:"단모종",m:"단모",l:"12~15년",r:[["척추와 관절 부담","짧은 다리 구조로 허리에 하중이 몰립니다."],["체중 관리","조금만 살이 붙어도 관절 부담이 크게 늘어납니다."],["흉곽 기형","성장기에 확인이 필요합니다."]],a:"높은 곳에서 뛰어내리는 습관을 어디까지 제한해야 하는지 물어보세요."},
+{b:"아메리칸 컬",g:"단모종",m:"단모",l:"13~18년",r:[["외이염","귀 모양 때문에 통풍이 나쁘고 염증이 반복됩니다."],["치주 질환","정기 구강 확인이 필요합니다."]],a:"귀 청소를 어떤 주기로 어떻게 해야 하는지 물어보세요."},
+{b:"엑조틱 숏헤어",g:"단모종",m:"단모",l:"12~15년",r:[["다낭성 신장 질환","페르시안 계열의 대표 유전 질환입니다."],["단두종 호흡 문제","코가 짧아 호흡과 체온 조절이 불리합니다."],["눈물 과다와 각막 손상","눈이 돌출되어 자극이 잦습니다."]],a:"신장 초음파와 유전자 검사 시기를 물어보세요."},
+{b:"차트룩스",g:"단모종",m:"단모",l:"12~15년",r:[["슬개골 탈구","뒷다리 관절 문제가 보고됩니다."],["고관절 이형성","체구가 단단해 관절 부담이 있습니다."],["하부 요로기 질환","배뇨 관찰이 권장됩니다."]],a:"관절과 배뇨 상태를 함께 보는 검진이 필요한지 물어보세요."},
+{b:"스노슈",g:"단모종",m:"단모",l:"14~19년",r:[["사시와 눈 문제","샴 계열 특성으로 나타납니다."],["치주 질환","구강 관리가 필요합니다."]],a:"눈 정렬 이상이 시력에 영향을 주는지 물어보세요."},
+{b:"사바나",g:"단모종",m:"단모·대형",l:"12~20년",r:[["심근증","대형 품종에서 보고가 있습니다."],["마취 민감성","시술 전 반드시 알려야 하는 항목입니다."]],a:"마취가 필요한 처치 전에 주의할 점이 있는지 물어보세요."},
+{b:"페르시안",g:"장모종",m:"장모",l:"12~16년",r:[["다낭성 신장 질환","유전적으로 보고 빈도가 높아 조기 확인이 권장됩니다."],["단두종 호흡 문제","납작한 얼굴 구조 탓에 호흡과 체온 조절이 불리합니다."],["눈물 과다와 각막 손상","눈이 돌출되어 자극과 염증이 잦습니다."]],a:"신장 초음파나 유전자 검사를 몇 살에 받는 게 좋은지 물어보세요."},
+{b:"히말라얀",g:"장모종",m:"장모",l:"12~15년",r:[["다낭성 신장 질환","페르시안 계열의 유전 질환입니다."],["단두종 호흡 문제","더위에 특히 약합니다."],["눈물 과다","눈 주변 관리가 매일 필요합니다."]],a:"신장 검사 시기와 눈 관리 방법을 물어보세요."},
+{b:"메인쿤",g:"장모종",m:"장모·대형",l:"10~13년",r:[["심근증","대형 품종에서 보고가 많고 초기에는 증상이 거의 없습니다."],["고관절 이형성","체구가 크고 무거워 관절 부담이 큽니다."],["척수성 근위축","유전 검사로 확인이 가능한 항목입니다."]],a:"심장 초음파를 언제부터 정기적으로 받는 게 좋은지 물어보세요."},
+{b:"노르웨이 숲",g:"장모종",m:"장모·대형",l:"14~16년",r:[["당원병","유전 검사로 확인이 가능한 질환입니다."],["심근증","정기 심장 확인이 권장됩니다."],["고관절 이형성","체중이 늘면 부담이 커집니다."]],a:"유전 검사와 심장 검진을 함께 해야 하는지 물어보세요."},
+{b:"랙돌",g:"장모종",m:"장모·대형",l:"12~17년",r:[["심근증","이 품종의 대표 유전 질환입니다."],["요로 결석","배뇨 관찰이 중요합니다."],["비만","순한 성격으로 활동량이 적습니다."]],a:"심근증 유전 검사 결과를 확인했는지 물어보세요."},
+{b:"라가머핀",g:"장모종",m:"장모·대형",l:"12~16년",r:[["심근증","랙돌 계열에서 함께 보고됩니다."],["다낭성 신장 질환","신장 확인이 권장됩니다."],["비만","체중 관리가 필요합니다."]],a:"심장과 신장을 함께 보는 검진 주기를 물어보세요."},
+{b:"시베리안",g:"장모종",m:"장모",l:"12~15년",r:[["심근증","정기 확인이 권장됩니다."],["비만","털에 가려 체중 변화를 놓치기 쉽습니다."]],a:"털이 많아 체중 변화를 확인하는 방법을 물어보세요."},
+{b:"터키시 앙고라",g:"장모종",m:"장모",l:"12~18년",r:[["선천성 청각 장애","흰 털과 파란 눈 조합에서 보고됩니다."],["심근증","정기 확인이 권장됩니다."],["소뇌 이상","드물게 균형 문제가 나타납니다."]],a:"소리에 반응이 약하다면 청력 검사가 필요한지 물어보세요."},
+{b:"터키시 반",g:"장모종",m:"장모",l:"12~17년",r:[["선천성 청각 장애","흰 털 개체에서 보고됩니다."],["심근증","정기 확인이 권장됩니다."]],a:"청력과 심장을 함께 확인해야 하는지 물어보세요."},
+{b:"발리니즈",g:"장모종",m:"장모",l:"12~20년",r:[["진행성 망막 위축","시야가 서서히 좁아집니다."],["간 아밀로이드증","샴 계열의 유전 질환입니다."],["사시","눈 정렬 이상이 나타납니다."]],a:"눈 검사를 어떤 주기로 받아야 하는지 물어보세요."},
+{b:"셀커크 렉스",g:"장모종",m:"곱슬",l:"14~18년",r:[["다낭성 신장 질환","페르시안 계열 교배 이력으로 보고됩니다."],["심근증","정기 확인이 권장됩니다."],["피부와 귀 유분","곱슬 털 특성으로 관리가 필요합니다."]],a:"신장 초음파 시기와 피부 관리법을 물어보세요."},
+{b:"소말리",g:"장모종",m:"장모",l:"12~16년",r:[["진행성 망막 위축","아비시니안 계열의 유전 질환입니다."],["신장 아밀로이드증","신장 수치 확인이 권장됩니다."],["치주 질환","어린 나이부터 관리가 필요합니다."]],a:"눈과 신장 검사를 함께 받아야 하는지 물어보세요."},
+{b:"버만",g:"장모종",m:"장모",l:"13~16년",r:[["심근증","정기 확인이 권장됩니다."],["선천성 떨림","자묘 시기에 나타날 수 있습니다."],["비만","순한 성격으로 활동량이 적습니다."]],a:"심장 검진 시작 시기를 물어보세요."},
+{b:"스핑크스",g:"무모·특수",m:"무모",l:"9~15년",r:[["심근증","이 품종에서 보고 빈도가 높습니다."],["피부 유분과 피부염","털이 없어 피부에 기름이 쌓입니다."],["체온 조절 어려움","추위와 햇빛에 모두 약합니다."]],a:"목욕 주기와 심장 검진 시기를 함께 물어보세요."},
+{b:"데본 렉스",g:"무모·특수",m:"곱슬",l:"9~15년",r:[["데본 렉스 근병증","근육에 힘이 빠지는 유전 질환입니다."],["슬개골 탈구","뒷다리 관절 문제가 보고됩니다."],["피부와 귀 유분","곱슬 털 특성으로 귀지가 많습니다."]],a:"목을 들기 힘들어하거나 잘 지치면 근육 검사를 물어보세요."},
+{b:"코니시 렉스",g:"무모·특수",m:"곱슬",l:"11~15년",r:[["유전성 탈모","털이 얇아지거나 빠질 수 있습니다."],["슬개골 탈구","관절 확인이 권장됩니다."],["체온 조절 어려움","털이 얇아 추위에 약합니다."]],a:"실내 온도와 피부 관리 기준을 물어보세요."},
+{b:"라팜",g:"무모·특수",m:"곱슬",l:"12~15년",r:[["다낭성 신장 질환","신장 확인이 권장됩니다."],["피부 건조","곱슬 털 특성으로 관리가 필요합니다."]],a:"신장 검사와 피부 관리법을 물어보세요."},
+{b:"피터볼드",g:"무모·특수",m:"무모",l:"12~15년",r:[["피부 손상과 자극","털이 없어 상처와 햇빛에 약합니다."],["체온 조절 어려움","실내 온도 관리가 필요합니다."]],a:"피부 보습과 실내 온도 기준을 물어보세요."},
+{b:"믹스묘",g:"믹스",m:"믹스",l:"개체차 큼",r:[["체중과 치아 관리","품종 소인이 뚜렷하지 않아 기본 관리가 가장 중요합니다."],["하부 요로기 질환","고양이 전반에서 흔한 문제입니다."],["치주 질환","세 살 이후 정기 확인이 권장됩니다."]],a:"외모가 닮은 품종이 있다면 그 품종의 검진 항목을 참고해도 되는지 물어보세요."}
+],
+dog:[
+{b:"말티즈",g:"소형견",m:"소형·장모",l:"12~15년",r:[["슬개골 탈구","소형견에서 매우 흔하고 어릴 때부터 관찰이 필요합니다."],["기관 협착","흥분하거나 목줄을 당길 때 거위 소리 같은 기침이 납니다."],["문맥전신 단락","자견 시기 성장 부진과 함께 나타날 수 있습니다."]],a:"뒷다리를 순간적으로 들고 걷는 모습이 있었다면 슬개골 검사를 물어보세요."},
+{b:"푸들 (토이·미니)",g:"소형견",m:"소형·곱슬",l:"12~15년",r:[["슬개골 탈구","활동량이 많은 소형견에서 특히 자주 보고됩니다."],["진행성 망막 위축","어두운 곳에서 부딪히는 변화가 초기 신호일 수 있습니다."],["치주 질환","작은 턱에 치아가 밀집해 치석이 빨리 생깁니다."]],a:"스케일링을 몇 살부터 어떤 주기로 하는 게 좋은지 물어보세요."},
+{b:"포메라니안",g:"소형견",m:"소형·장모",l:"12~16년",r:[["기관 협착","목 부위 구조가 약해 기침이 만성화되기 쉽습니다."],["슬개골 탈구","체중이 가벼워도 발생 빈도가 높습니다."],["탈모 증후군","털이 회복되지 않는 형태로 나타날 수 있습니다."]],a:"목줄 대신 하네스를 써야 하는지, 기침이 언제 검사 대상인지 물어보세요."},
+{b:"치와와",g:"소형견",m:"초소형",l:"12~18년",r:[["수두증과 천문 미폐쇄","머리 정수리 뼈가 닫히지 않는 경우가 있습니다."],["슬개골 탈구","뒷다리 관절 문제가 흔합니다."],["치주 질환","치아가 밀집해 치석이 빨리 생깁니다."]],a:"정수리가 닫혔는지, 머리 충격을 얼마나 조심해야 하는지 물어보세요."},
+{b:"시츄",g:"소형견",m:"소형·단두",l:"10~16년",r:[["단두종 호흡 문제","코가 짧아 더위와 흥분에 약합니다."],["각막 손상","눈이 돌출되어 상처가 잘 생깁니다."],["디스크 질환","허리 부담이 있는 체형입니다."]],a:"여름철 산책 시간과 온도 기준을 물어보세요."},
+{b:"요크셔 테리어",g:"소형견",m:"초소형·장모",l:"12~16년",r:[["기관 협착","기침이 반복되기 쉽습니다."],["문맥전신 단락","이 품종에서 보고가 많은 유전 질환입니다."],["슬개골 탈구","관절 확인이 권장됩니다."]],a:"성장이 더디거나 밥 먹고 멍해지면 간 기능 검사를 물어보세요."},
+{b:"비숑 프리제",g:"소형견",m:"소형·곱슬",l:"12~15년",r:[["요로 결석","옥살산 결석이 자주 보고됩니다."],["아토피 피부염","가려움이 반복될 수 있습니다."],["슬개골 탈구","관절 확인이 권장됩니다."]],a:"소변에 힘을 주거나 자주 본다면 결석 검사를 물어보세요."},
+{b:"닥스훈트",g:"소형견",m:"소형·장몸통",l:"12~16년",r:[["디스크 질환","긴 허리 구조로 척추 부담이 크고 마비로 이어질 수 있습니다."],["비만","체중이 늘면 디스크 위험이 직접 올라갑니다."],["치주 질환","좁고 긴 턱 구조로 치석이 잘 생깁니다."]],a:"계단과 소파 이용을 어디까지 막아야 하는지 물어보세요."},
+{b:"미니어처 핀셔",g:"소형견",m:"소형",l:"12~16년",r:[["슬개골 탈구","활동량이 많아 관절 부담이 큽니다."],["레그 페르테스 병","자견 시기 다리를 절 수 있습니다."],["백내장","눈 확인이 권장됩니다."]],a:"어릴 때 다리를 절었다면 고관절 촬영이 필요한지 물어보세요."},
+{b:"파피용",g:"소형견",m:"초소형",l:"13~16년",r:[["슬개골 탈구","관절 확인이 권장됩니다."],["진행성 망막 위축","시야가 서서히 좁아집니다."],["치주 질환","치아 관리가 특히 중요합니다."]],a:"눈 검사와 스케일링 주기를 함께 물어보세요."},
+{b:"페키니즈",g:"소형견",m:"소형·단두",l:"12~15년",r:[["단두종 호흡기 증후군","코가 매우 짧아 호흡이 힘듭니다."],["각막 궤양","눈이 돌출되어 상처가 잘 생깁니다."],["디스크 질환","허리 부담이 큽니다."]],a:"코골이와 헐떡임이 수술 대상인지 물어보세요."},
+{b:"재패니즈 스피츠",g:"소형견",m:"소형·장모",l:"12~16년",r:[["슬개골 탈구","관절 확인이 권장됩니다."],["눈물 과다","눈 주변 관리가 필요합니다."],["치주 질환","구강 확인이 필요합니다."]],a:"눈물 자국이 심할 때 눈물길 검사를 물어보세요."},
+{b:"퍼그",g:"소형견",m:"소형·단두",l:"12~15년",r:[["단두종 호흡기 증후군","더위와 흥분에 특히 취약합니다."],["퍼그 뇌염","이 품종에서 보고되는 신경 질환입니다."],["각막 손상과 비만","눈 상처와 체중 문제가 함께 옵니다."]],a:"산책 강도와 여름철 외출 기준을 물어보세요."},
+{b:"프렌치 불독",g:"소형견",m:"소형·단두",l:"10~12년",r:[["단두종 호흡기 증후군","더위와 흥분이 응급 상황으로 이어질 수 있습니다."],["척추 기형과 디스크","짧은 등뼈 구조에서 함께 보고됩니다."],["피부 접힘 염증","주름 사이가 습해져 염증이 반복됩니다."]],a:"여름철 산책 시간과 온도 기준을 어떻게 잡아야 하는지 물어보세요."},
+{b:"보스턴 테리어",g:"소형견",m:"소형·단두",l:"11~15년",r:[["단두종 호흡 문제","코가 짧아 더위에 약합니다."],["각막 손상과 백내장","눈이 돌출되어 자극이 잦습니다."],["슬개골 탈구","관절 확인이 권장됩니다."]],a:"눈 상처를 예방하는 생활 관리법을 물어보세요."},
+{b:"미니어처 슈나우저",g:"소형견",m:"소형",l:"12~15년",r:[["췌장염","혈중 지질이 높아 기름진 음식에 민감합니다."],["요로 결석","결석 재발이 잦습니다."],["백내장","눈 확인이 권장됩니다."]],a:"지방 함량이 낮은 사료로 바꿔야 하는지 물어보세요."},
+{b:"웰시 코기",g:"소형견",m:"소형·장몸통",l:"12~15년",r:[["디스크 질환","긴 허리와 짧은 다리 구조로 척추 부담이 큽니다."],["퇴행성 척수병증","노령에 뒷다리 힘이 빠질 수 있습니다."],["고관절 이형성","관절 확인이 권장됩니다."]],a:"체중 목표와 계단 사용 기준을 물어보세요."},
+{b:"잭 러셀 테리어",g:"소형견",m:"소형",l:"13~16년",r:[["슬개골 탈구","활동량이 매우 많아 부담이 큽니다."],["수정체 전위","눈 통증과 시력 문제로 이어질 수 있습니다."],["선천성 청각 장애","흰 털 개체에서 보고됩니다."]],a:"눈이 붉거나 통증이 있으면 응급인지 물어보세요."},
+{b:"시바 이누",g:"소형견",m:"중소형",l:"12~16년",r:[["아토피 피부염","가려움과 발 핥기가 반복됩니다."],["슬개골 탈구","관절 확인이 권장됩니다."],["녹내장","눈 통증과 시력 저하로 이어질 수 있습니다."]],a:"가려움이 계절성인지 음식 관련인지 검사로 구분할 수 있는지 물어보세요."},
+{b:"이탈리안 그레이하운드",g:"소형견",m:"소형",l:"13~15년",r:[["골절","다리뼈가 가늘어 낙상에 약합니다."],["치주 질환","치석이 매우 빨리 생깁니다."],["마취 민감성","시술 전 반드시 알려야 합니다."]],a:"소파나 침대에서 뛰어내리는 걸 어떻게 막아야 하는지 물어보세요."},
+{b:"라사 압소",g:"소형견",m:"소형·장모",l:"12~15년",r:[["신장 형성 이상","유전적 신장 문제가 보고됩니다."],["각막 손상","눈 주변 털 자극이 있습니다."],["슬개골 탈구","관절 확인이 권장됩니다."]],a:"물 마시는 양이 늘었다면 신장 검사를 물어보세요."},
+{b:"카발리에 킹 찰스 스패니얼",g:"소형견",m:"소형",l:"9~14년",r:[["승모판 질환","이 품종의 대표 심장 질환입니다."],["키아리 유사 기형","목이나 어깨를 긁는 행동으로 나타날 수 있습니다."],["슬개골 탈구","관절 확인이 권장됩니다."]],a:"심장 소리 확인을 어떤 주기로 받아야 하는지 물어보세요."},
+{b:"웨스트 하일랜드 화이트 테리어",g:"소형견",m:"소형",l:"12~16년",r:[["아토피 피부염","이 품종에서 매우 흔합니다."],["폐 섬유화","노령에 기침과 호흡 곤란이 나타납니다."],["레그 페르테스 병","자견 시기 절음이 나타날 수 있습니다."]],a:"피부 가려움의 원인을 검사로 좁힐 수 있는지 물어보세요."},
+{b:"비글",g:"중형견",m:"중형",l:"12~15년",r:[["비만","식욕이 매우 강해 체중 관리가 가장 어렵습니다."],["간질성 발작","이 품종에서 보고가 있습니다."],["외이염","귀가 덮여 통풍이 나쁩니다."]],a:"하루 급여량 기준과 귀 청소 주기를 물어보세요."},
+{b:"코커 스패니얼",g:"중형견",m:"중형·장모",l:"12~15년",r:[["외이염","귀가 길고 덮여 염증이 반복됩니다."],["백내장과 녹내장","눈 확인이 권장됩니다."],["자가면역 질환","면역 매개 빈혈이 보고됩니다."]],a:"귀 관리 방법과 눈 검진 주기를 물어보세요."},
+{b:"보더 콜리",g:"중형견",m:"중형",l:"12~15년",r:[["콜리 눈 이상","유전 검사로 확인이 가능합니다."],["고관절 이형성","활동량이 많아 관절 부담이 큽니다."],["간질성 발작","이 품종에서 보고가 있습니다."]],a:"활동량이 많은 품종의 관절 관리 기준을 물어보세요."},
+{b:"샤페이",g:"중형견",m:"중형",l:"8~12년",r:[["샤페이 열병","원인 없는 발열과 관절 부종이 반복됩니다."],["피부 접힘 염증","주름 사이 염증이 반복됩니다."],["안검 내전","눈꺼풀이 안으로 말려 각막을 자극합니다."]],a:"반복되는 발열이 유전 질환인지 검사로 확인할 수 있는지 물어보세요."},
+{b:"바셋 하운드",g:"중형견",m:"중형·장몸통",l:"10~12년",r:[["디스크 질환","긴 허리와 짧은 다리 구조 부담이 큽니다."],["외이염","귀가 매우 길어 통풍이 나쁩니다."],["관절 문제","체중 부담이 관절로 갑니다."]],a:"체중 목표와 계단 제한 기준을 물어보세요."},
+{b:"스탠다드 푸들",g:"중형견",m:"중대형·곱슬",l:"12~15년",r:[["고관절 이형성","관절 확인이 권장됩니다."],["애디슨병","기운 없음과 구토가 반복될 수 있습니다."],["위염전","깊은 흉곽 구조에서 응급으로 나타납니다."]],a:"식사 후 바로 뛰지 않게 해야 하는지, 위염전 신호가 무엇인지 물어보세요."},
+{b:"진돗개",g:"중형견",m:"중형",l:"12~15년",r:[["고관절 이형성","관절 확인이 권장됩니다."],["아토피 피부염","가려움이 반복될 수 있습니다."],["갑상샘 기능 저하","털 빠짐과 체중 증가로 나타납니다."]],a:"털이 빠지고 살이 찐다면 갑상샘 검사를 물어보세요."},
+{b:"삽살개",g:"중형견",m:"중형·장모",l:"12~15년",r:[["고관절 이형성","관절 확인이 권장됩니다."],["피부 질환","긴 털로 통풍이 나빠 염증이 생깁니다."]],a:"털 관리와 피부 확인 주기를 물어보세요."},
+{b:"오스트레일리안 셰퍼드",g:"중형견",m:"중형",l:"12~15년",r:[["약물 과민성","특정 약물에 유전적으로 민감할 수 있습니다."],["콜리 눈 이상","유전 검사가 권장됩니다."],["고관절 이형성","관절 확인이 권장됩니다."]],a:"약물 유전자 검사를 하고 나서 투약해야 하는지 물어보세요."},
+{b:"불테리어",g:"중형견",m:"중형",l:"11~14년",r:[["신장 질환","유전적 신장 문제가 보고됩니다."],["선천성 청각 장애","흰 털 개체에서 보고됩니다."],["피부 알레르기","가려움이 반복됩니다."]],a:"신장 수치 확인을 정기 검진에 넣어야 하는지 물어보세요."},
+{b:"차우차우",g:"중형견",m:"중형·장모",l:"9~15년",r:[["안검 내전","눈꺼풀 구조로 각막이 자극됩니다."],["고관절 이형성","관절 확인이 권장됩니다."],["열 스트레스","털이 두꺼워 더위에 매우 약합니다."]],a:"여름철 관리 기준과 눈 수술 필요 여부를 물어보세요."},
+{b:"골든 리트리버",g:"대형견",m:"대형·장모",l:"10~12년",r:[["고관절과 주관절 이형성","대형견 관절 질환의 대표입니다."],["종양","림프종과 혈관육종 보고가 많습니다."],["아토피 피부염과 외이염","가려움과 귀 염증이 반복됩니다."]],a:"몇 살부터 종양 선별 검사를 받는 게 좋은지 물어보세요."},
+{b:"래브라도 리트리버",g:"대형견",m:"대형",l:"10~13년",r:[["고관절과 주관절 이형성","관절 확인이 권장됩니다."],["비만","식욕이 강해 체중 관리가 핵심입니다."],["운동 유발 허탈","격한 운동 후 뒷다리에 힘이 빠질 수 있습니다."]],a:"체중 목표와 운동 강도 기준을 물어보세요."},
+{b:"저먼 셰퍼드",g:"대형견",m:"대형",l:"9~13년",r:[["고관절 이형성","이 품종의 대표 관절 질환입니다."],["퇴행성 척수병증","노령에 뒷다리 힘이 빠집니다."],["췌장 외분비 기능 부족","잘 먹는데 마르고 변이 묽어집니다."]],a:"잘 먹는데 마른다면 췌장 기능 검사를 물어보세요."},
+{b:"시베리안 허스키",g:"대형견",m:"대형",l:"12~15년",r:[["유전성 눈 질환","백내장과 각막 질환이 보고됩니다."],["아연 반응성 피부병","코와 눈 주변 피부가 벗겨질 수 있습니다."],["고관절 이형성","관절 확인이 권장됩니다."]],a:"눈 검진을 몇 살부터 받아야 하는지 물어보세요."},
+{b:"사모예드",g:"대형견",m:"대형·장모",l:"12~14년",r:[["유전성 신염","신장 기능 확인이 권장됩니다."],["고관절 이형성","관절 확인이 권장됩니다."],["당뇨","이 품종에서 보고가 있습니다."]],a:"신장과 혈당을 정기 검진에 넣어야 하는지 물어보세요."},
+{b:"도베르만",g:"대형견",m:"대형",l:"10~13년",r:[["확장성 심근증","이 품종의 대표 심장 질환입니다."],["폰 빌레브란트병","수술 전 확인이 필요한 혈액 응고 질환입니다."],["워블러 증후군","목 척추 문제로 걸음이 불안해집니다."]],a:"수술 전에 혈액 응고 검사를 해야 하는지 물어보세요."},
+{b:"그레이트 데인",g:"대형견",m:"초대형",l:"8~10년",r:[["위염전","응급 수술이 필요한 상황으로 이어집니다."],["확장성 심근증","심장 확인이 권장됩니다."],["골종양","다리 통증과 절음으로 나타납니다."]],a:"위염전을 예방하는 급여 방법과 응급 신호를 물어보세요."},
+{b:"로트와일러",g:"대형견",m:"대형",l:"9~12년",r:[["고관절과 주관절 이형성","관절 확인이 권장됩니다."],["골종양","이 품종에서 보고가 많습니다."],["십자인대 파열","갑작스러운 절음으로 나타납니다."]],a:"성장기 운동량을 어떻게 조절해야 하는지 물어보세요."},
+{b:"버니즈 마운틴 독",g:"대형견",m:"초대형·장모",l:"7~10년",r:[["조직구성 육종","이 품종에서 보고가 많은 종양입니다."],["고관절 이형성","관절 확인이 권장됩니다."],["십자인대 파열","체중 부담이 큽니다."]],a:"종양 선별 검사를 몇 살부터 받는 게 좋은지 물어보세요."},
+{b:"세인트 버나드",g:"대형견",m:"초대형",l:"8~10년",r:[["고관절 이형성","체중 부담이 매우 큽니다."],["골종양","다리 통증으로 나타납니다."],["열 스트레스","더위에 매우 약합니다."]],a:"성장기 체중 관리와 여름철 관리 기준을 물어보세요."},
+{b:"알래스칸 맬러뮤트",g:"대형견",m:"대형·장모",l:"10~14년",r:[["고관절 이형성","관절 확인이 권장됩니다."],["다발성 신경병증","걸음이 불안해질 수 있습니다."],["아연 반응성 피부병","피부가 벗겨지는 형태로 나타납니다."]],a:"피부 문제에 아연 검사가 필요한지 물어보세요."},
+{b:"그레이하운드",g:"대형견",m:"대형",l:"10~14년",r:[["마취 민감성","체지방이 적어 마취 조절이 다릅니다."],["골종양","다리 통증으로 나타납니다."],["치주 질환","치석이 매우 빨리 생깁니다."]],a:"마취가 필요한 처치 전에 준비할 것이 있는지 물어보세요."},
+{b:"달마시안",g:"대형견",m:"대형",l:"11~13년",r:[["선천성 청각 장애","이 품종에서 보고 빈도가 높습니다."],["요산 결석","특수한 대사 구조로 결석이 잘 생깁니다."],["아토피 피부염","가려움이 반복됩니다."]],a:"결석 예방을 위한 사료와 물 급여 방법을 물어보세요."},
+{b:"아키타",g:"대형견",m:"대형",l:"10~13년",r:[["고관절 이형성","관절 확인이 권장됩니다."],["갑상샘 기능 저하","털 빠짐과 체중 증가로 나타납니다."],["자가면역 눈 질환","눈 확인이 권장됩니다."]],a:"갑상샘 수치를 정기 검진에 넣어야 하는지 물어보세요."},
+{b:"그레이트 피레니즈",g:"대형견",m:"초대형·장모",l:"10~12년",r:[["고관절 이형성","체중 부담이 큽니다."],["슬개골 문제","관절 확인이 권장됩니다."],["열 스트레스","두꺼운 털로 더위에 약합니다."]],a:"성장기 관절 보호를 위한 운동 기준을 물어보세요."},
+{b:"복서",g:"대형견",m:"대형·단두",l:"10~12년",r:[["심장 질환","박서 심근병증이 보고됩니다."],["종양","피부와 림프 종양 보고가 많습니다."],["단두종 호흡 문제","더위에 약합니다."]],a:"심장 검진과 종양 선별을 몇 살부터 받아야 하는지 물어보세요."},
+{b:"믹스견",g:"믹스",m:"믹스",l:"개체차 큼",r:[["체중과 관절 관리","품종 소인이 뚜렷하지 않아 기본 관리가 가장 중요합니다."],["치주 질환","견종 전반에서 흔한 문제입니다."],["피부와 귀 관리","귀 모양과 털 길이에 따라 다릅니다."]],a:"체격과 귀 모양에 맞춰 어떤 검진을 우선해야 하는지 물어보세요."}
+]};
+
+const GROUPS={cat:["단모종","장모종","무모·특수","믹스"],dog:["소형견","중형견","대형견","믹스"]};
+const COND=[
+["슬개골",{d:"신체 검사에서 무릎을 만져 등급을 나누고, 엑스선으로 다리뼈 정렬을 확인합니다.",t:"1~2등급은 체중 관리와 바닥 미끄럼 방지, 관절 보조제로 경과를 봅니다. 3~4등급이거나 통증이 반복되면 교정 수술이 논의됩니다.",f:"진찰료·엑스선 촬영은 공개 항목입니다. 교정 수술비는 병원에 문의해야 합니다."}],
+["기관",{d:"기침 양상을 확인하고 엑스선이나 투시 검사로 기관이 눌리는 정도를 봅니다.",t:"대부분 체중 관리, 하네스 사용, 기침 억제제와 기관지 확장제로 관리합니다. 호흡 곤란이 심하면 스텐트 같은 시술이 논의됩니다.",f:"진찰료·엑스선 촬영은 공개 항목입니다. 시술비는 병원에 문의해야 합니다."}],
+["치주",{d:"구강을 살펴 치석과 잇몸 상태를 보고, 마취 후 치아별 엑스선으로 뿌리 상태를 확인합니다.",t:"스케일링으로 치석을 제거하고, 뿌리까지 손상된 치아는 발치합니다. 이후 칫솔질과 정기 확인으로 관리합니다.",f:"진찰료는 공개 항목입니다. 스케일링과 발치는 마취 여부와 치아 수에 따라 달라져 병원 문의가 필요합니다."}],
+["다낭성",{d:"복부 초음파로 신장에 물혹이 있는지 보고, 혈액과 소변 검사로 신장 기능을 확인합니다. 유전자 검사로도 확인이 가능합니다.",t:"물혹 자체를 없애는 치료는 없습니다. 신장 기능을 지키는 식이와 수분 관리, 혈압 관리로 진행을 늦추고 정기적으로 추적합니다.",f:"초음파와 혈액검사는 공개 항목입니다. 유전자 검사비는 병원 문의가 필요합니다."}],
+["심근증",{d:"청진으로 심장 소리를 듣고 심장 초음파로 심장 벽 두께와 기능을 확인합니다. 흉부 엑스선과 혈액 표지자 검사를 함께 봅니다.",t:"완치보다 진행을 늦추고 합병증을 막는 것이 목표입니다. 심장약과 혈전 예방약을 쓰며 정기적으로 초음파로 추적합니다.",f:"초음파와 엑스선, 혈액검사는 공개 항목입니다."}],
+["승모판",{d:"청진에서 심장 잡음을 확인하고 심장 초음파로 판막 상태와 심장 크기를 봅니다.",t:"초기에는 추적만 하고, 심장이 커지기 시작하면 약물 치료를 시작합니다. 일부에서는 판막 수술이 논의됩니다.",f:"초음파와 엑스선은 공개 항목입니다. 판막 수술은 시행 병원이 제한적이라 직접 문의가 필요합니다."}],
+["단두",{d:"호흡 소리와 운동 후 회복을 관찰하고, 필요하면 내시경으로 콧구멍과 목 안쪽 구조를 확인합니다.",t:"체중 관리와 더위 회피, 하네스 사용이 기본입니다. 구조적으로 막혀 있으면 콧구멍과 연구개를 넓히는 수술이 논의됩니다.",f:"진찰료는 공개 항목입니다. 기도 교정 수술비는 병원에 문의해야 합니다."}],
+["디스크",{d:"신경 검사로 마비 정도를 확인하고, 엑스선으로 척추를 본 뒤 정확한 위치는 CT나 MRI로 확인합니다.",t:"가벼우면 절대 안정과 소염 진통제로 관리합니다. 마비가 진행되면 시간이 결과를 좌우해 응급 수술이 논의됩니다.",f:"엑스선·CT·MRI는 공개 항목입니다. 척추 수술비는 병원에 문의해야 합니다."}],
+["고관절",{d:"걸음과 관절 가동 범위를 확인하고 엑스선으로 관절이 맞물린 상태를 봅니다.",t:"체중 관리, 무리하지 않는 운동, 관절 보조제와 진통제로 관리합니다. 심하면 관절 수술이 논의됩니다.",f:"엑스선 촬영은 공개 항목입니다. 관절 수술비는 병원에 문의해야 합니다."}],
+["주관절",{d:"앞다리 절음을 확인하고 엑스선과 CT로 관절 안쪽을 봅니다.",t:"체중과 운동 관리, 진통제로 시작하고 관절 안 조각이 있으면 내시경 수술이 논의됩니다.",f:"엑스선과 CT는 공개 항목입니다."}],
+["십자인대",{d:"무릎의 불안정성을 손으로 확인하고 엑스선으로 관절 상태를 봅니다.",t:"소형견은 안정과 재활로 회복하는 경우가 있고, 체중이 크면 대개 수술 교정이 필요합니다.",f:"엑스선 촬영은 공개 항목입니다. 수술비는 병원에 문의해야 합니다."}],
+["망막",{d:"안과 검사로 눈 안쪽을 보고 망막 전기 반응 검사로 기능을 확인합니다. 유전자 검사가 가능한 품종도 있습니다.",t:"진행을 멈추는 치료는 없습니다. 집 구조를 익숙하게 유지하고 가구 위치를 바꾸지 않는 생활 관리가 핵심입니다.",f:"안과 검사와 유전자 검사비는 병원 문의가 필요합니다."}],
+["백내장",{d:"눈 속 수정체 혼탁을 확인하고 망막 기능이 남아 있는지 함께 검사합니다.",t:"약물로 되돌리지는 못합니다. 시력에 지장이 크고 망막이 살아 있으면 수정체 수술이 논의됩니다.",f:"수술비는 병원에 문의해야 합니다."}],
+["각막",{d:"형광 염색으로 상처 범위를 확인하고 눈물량과 눈꺼풀 구조를 함께 봅니다.",t:"안약과 보호로 대부분 회복합니다. 깊은 궤양은 결막을 덮는 수술이 필요할 수 있습니다.",f:"진찰료는 공개 항목입니다."}],
+["녹내장",{d:"안압을 측정하고 눈 속 배출로 상태를 확인합니다.",t:"안압을 낮추는 안약과 약물로 시작합니다. 통증이 조절되지 않으면 수술적 처치가 논의됩니다.",f:"안압 측정과 처치비는 병원 문의가 필요합니다."}],
+["안검",{d:"눈꺼풀이 말려 각막을 자극하는지 확인하고 각막 손상 범위를 봅니다.",t:"자극이 반복되면 눈꺼풀 모양을 교정하는 수술로 해결합니다.",f:"수술비는 병원에 문의해야 합니다."}],
+["요로",{d:"소변 검사로 결정과 감염을 확인하고 엑스선이나 초음파로 결석 위치와 크기를 봅니다.",t:"결석 종류에 따라 처방식으로 녹이거나, 막혔으면 응급으로 소변길을 확보하고 제거 수술을 합니다.",f:"소변·엑스선·초음파는 공개 항목입니다. 결석 제거 수술비는 병원 문의가 필요합니다."}],
+["결석",{d:"소변 검사와 영상 검사로 결석 종류와 위치를 확인합니다.",t:"성분에 따라 처방식과 수분 섭취로 관리하거나 제거 수술을 합니다. 재발이 잦아 정기 확인이 중요합니다.",f:"소변 검사와 영상 검사는 공개 항목입니다."}],
+["당뇨",{d:"혈당과 소변 당을 확인하고 장기 혈당 지표를 함께 봅니다.",t:"대부분 인슐린 주사와 정해진 식사 관리로 조절합니다. 고양이는 조기에 관리하면 인슐린을 끊는 경우도 있습니다.",f:"혈액검사는 공개 항목입니다. 인슐린과 소모품은 매월 지속 비용이 듭니다."}],
+["비만",{d:"체중과 체형 지수를 평가하고 갑상샘 같은 다른 원인을 배제합니다.",t:"급여량 계산과 간식 조절, 활동량 늘리기로 관리합니다. 감량 속도를 정해 정기적으로 체중을 확인합니다.",f:"진찰료와 혈액검사는 공개 항목입니다."}],
+["체중",{d:"체중 변화 추이와 체형을 평가합니다.",t:"목표 체중을 정하고 급여량을 계산해 단계적으로 조절합니다.",f:"진찰료는 공개 항목입니다."}],
+["갑상샘",{d:"혈액에서 갑상샘 호르몬 수치를 측정합니다.",t:"호르몬제를 매일 먹이며 수치를 보고 용량을 조절합니다. 평생 관리가 필요한 경우가 많습니다.",f:"혈액검사는 공개 항목입니다."}],
+["췌장",{d:"혈액에서 췌장 특이 수치를 확인하고 초음파로 췌장 상태를 봅니다.",t:"금식과 수액, 진통 관리로 회복시키고 이후 저지방 식이로 재발을 막습니다.",f:"혈액검사·초음파·입원비는 공개 항목입니다."}],
+["신장",{d:"혈액에서 신장 수치를 보고 소변 농축 능력과 단백 배출을 확인합니다. 초음파로 구조도 봅니다.",t:"되돌리기보다 진행을 늦추는 관리입니다. 신장 처방식과 수분 공급, 혈압과 인 수치 관리를 병행합니다.",f:"혈액검사·소변검사·초음파는 공개 항목입니다."}],
+["아밀로이드",{d:"혈액과 소변으로 장기 기능을 확인하고, 확진은 조직 검사로 합니다.",t:"원인을 없애는 치료가 어려워 장기 기능을 보존하는 관리와 정기 추적이 중심입니다.",f:"혈액·소변검사는 공개 항목입니다."}],
+["문맥",{d:"혈액에서 간 수치와 담즙산을 확인하고 초음파나 CT로 비정상 혈관을 찾습니다.",t:"저단백 식이와 약물로 증상을 조절하고, 혈관 위치가 확인되면 교정 수술이 논의됩니다.",f:"혈액검사·초음파·CT는 공개 항목입니다. 수술비는 병원 문의가 필요합니다."}],
+["아토피",{d:"가려움 양상과 계절성을 확인하고 감염과 기생충을 배제한 뒤 알레르기 검사를 고려합니다.",t:"완치보다 조절입니다. 목욕과 보습, 가려움 억제 약물, 필요하면 식이 제한으로 관리합니다.",f:"진찰료와 혈액검사는 공개 항목입니다. 알레르기 검사비는 병원 문의가 필요합니다."}],
+["피부",{d:"피부 표면 검사로 세균과 곰팡이, 기생충을 확인합니다.",t:"원인에 맞춘 약물과 약용 목욕으로 치료하고 재발 요인을 관리합니다.",f:"진찰료는 공개 항목입니다."}],
+["외이염",{d:"귀 안을 보고 귀지 검사로 세균과 곰팡이, 귀 진드기를 확인합니다.",t:"귀 세정과 약물로 치료하고, 반복되면 원인이 되는 알레르기를 함께 관리합니다.",f:"진찰료는 공개 항목입니다."}],
+["천식",{d:"기침 양상을 확인하고 엑스선으로 폐를 보며, 필요하면 기관지 세척 검사를 합니다.",t:"스테로이드 흡입이나 경구 약물로 염증을 조절하고 집먼지와 향 자극을 줄입니다.",f:"엑스선 촬영은 공개 항목입니다."}],
+["위염전",{d:"응급 상황으로 엑스선에서 위가 꼬인 모양을 즉시 확인합니다.",t:"시간이 생명입니다. 감압 후 응급 수술로 위를 되돌리고 재발 방지를 위해 위를 고정합니다.",f:"엑스선과 입원비는 공개 항목입니다. 응급 수술비는 병원 문의가 필요합니다."}],
+["종양",{d:"덩어리를 세포 검사나 조직 검사로 확인하고, 엑스선·초음파·CT로 퍼진 범위를 봅니다.",t:"종류와 범위에 따라 수술, 항암, 방사선 중에서 선택합니다. 조기에 발견할수록 선택지가 넓습니다.",f:"영상검사는 공개 항목입니다. 수술과 항암 비용은 병원 문의가 필요하며 장기 지출이 됩니다."}],
+["육종",{d:"조직 검사로 종류를 확인하고 영상 검사로 퍼진 범위를 봅니다.",t:"수술과 항암을 조합하며, 진행이 빠른 종류는 완화 치료가 중심이 되기도 합니다.",f:"영상검사는 공개 항목입니다. 치료비는 병원 문의가 필요합니다."}],
+["척수병증",{d:"신경 검사로 뒷다리 기능을 평가하고 다른 원인을 배제합니다. 유전자 검사가 가능합니다.",t:"진행을 멈추는 치료는 없습니다. 재활과 보조기, 생활 환경 조정으로 걷는 기간을 늘립니다.",f:"검사비는 병원 문의가 필요합니다."}],
+["근위축",{d:"근력과 걸음을 평가하고 유전자 검사로 확인합니다.",t:"근본 치료가 없어 근력 유지 재활과 생활 관리로 접근합니다.",f:"유전자 검사비는 병원 문의가 필요합니다."}],
+["근병증",{d:"근력 저하 양상을 확인하고 혈액 근육 효소와 유전 검사를 봅니다.",t:"증상을 완화하는 관리가 중심입니다. 무리한 운동을 피하고 체온과 자세를 관리합니다.",f:"혈액검사는 공개 항목입니다."}],
+["골연골",{d:"걸음과 관절 통증을 확인하고 엑스선으로 뼈와 관절 변형을 봅니다.",t:"완치가 어려워 통증 조절과 체중 관리, 점프 제한으로 관리합니다. 관절 보조제와 진통제를 씁니다.",f:"엑스선 촬영은 공개 항목입니다."}],
+["척추",{d:"엑스선으로 척추 모양을 보고 신경 증상이 있으면 CT나 MRI로 확인합니다.",t:"체중 관리와 점프 제한이 기본이고, 신경 압박이 확인되면 수술이 논의됩니다.",f:"엑스선·CT·MRI는 공개 항목입니다."}],
+["레그 페르테스",{d:"절음을 확인하고 엑스선으로 대퇴골 머리 상태를 봅니다.",t:"통증 관리와 제한된 운동으로 경과를 보며, 변형이 심하면 수술이 논의됩니다.",f:"엑스선 촬영은 공개 항목입니다."}],
+["청각",{d:"소리 반응을 관찰하고 청각 유발 반응 검사로 확인합니다.",t:"청력을 되돌릴 수는 없습니다. 진동과 시각 신호로 소통하는 훈련과 안전 관리가 중심입니다.",f:"청력 검사비는 병원 문의가 필요합니다."}],
+["수두증",{d:"머리 모양과 신경 증상을 확인하고 초음파나 MRI로 뇌 안의 물 고임을 봅니다.",t:"약물로 뇌척수액 생성을 줄여 관리하고, 심하면 배출 수술이 논의됩니다.",f:"MRI는 공개 항목입니다. 수술비는 병원 문의가 필요합니다."}],
+["마취",{d:"수술 전 혈액검사와 심장 확인으로 마취 위험을 평가합니다.",t:"품종 특성을 아는 것이 핵심입니다. 마취제 종류와 용량을 조절하고 회복까지 체온과 호흡을 관찰합니다.",f:"수술 전 검사는 공개 항목에 일부 포함됩니다."}],
+["열 스트레스",{d:"체온과 호흡, 점막 색을 즉시 확인합니다. 응급 상황입니다.",t:"체온을 서서히 낮추고 수액과 산소를 공급합니다. 예방이 유일한 확실한 방법입니다.",f:"입원비는 공개 항목입니다."}],
+["약물 과민",{d:"유전자 검사로 특정 약물 민감성을 확인합니다.",t:"검사 결과에 따라 약물 종류와 용량을 조절합니다. 투약 전 확인이 사고를 막습니다.",f:"유전자 검사비는 병원 문의가 필요합니다."}],
+["탈모",{d:"호르몬 검사와 피부 검사로 다른 원인을 배제합니다.",t:"건강에 큰 지장은 없는 경우가 많습니다. 원인이 확인되면 그에 맞춘 관리를 합니다.",f:"혈액검사는 공개 항목입니다."}],
+["아연",{d:"피부 병변을 확인하고 식이 내용과 아연 수치를 봅니다.",t:"아연 보충과 식이 조정으로 대개 좋아집니다. 재발하면 지속 보충이 필요합니다.",f:"진찰료는 공개 항목입니다."}],
+["발작",{d:"발작 양상을 기록해 확인하고 혈액검사와 MRI로 뇌 원인을 찾습니다.",t:"원인이 없는 경우 항경련제를 꾸준히 먹여 빈도를 줄입니다. 약을 임의로 끊으면 위험합니다.",f:"혈액검사와 MRI는 공개 항목입니다. 약은 지속 비용이 듭니다."}],
+["열병",{d:"발열과 관절 부종을 확인하고 감염 등 다른 원인을 배제합니다.",t:"소염제로 발열을 조절하고 반복되면 장기 손상을 확인하며 추적합니다.",f:"진찰료와 혈액검사는 공개 항목입니다."}],
+["복부",{d:"초음파와 혈액검사로 장기 상태를 확인합니다.",t:"원인에 따라 관리 방향이 달라집니다.",f:"초음파와 혈액검사는 공개 항목입니다."}],
+["기형",{d:"엑스선이나 CT로 구조를 확인하고 성장 단계에 맞춰 추적합니다.",t:"기능에 지장이 없으면 관찰하고, 지장이 있으면 교정을 논의합니다.",f:"엑스선과 CT는 공개 항목입니다."}],
+["배뇨",{d:"소변 검사와 신경 검사로 원인을 나눕니다.",t:"원인에 따라 약물, 배뇨 보조, 식이 관리로 접근합니다.",f:"소변 검사는 공개 항목입니다."}],
+["출산",{d:"번식 전 골반 구조와 전신 상태를 확인합니다.",t:"난산 위험이 있으면 계획 제왕절개를 논의합니다.",f:"수술비는 병원 문의가 필요합니다."}],
+["당원병",{d:"유전자 검사로 확인하고 혈당과 간 수치를 봅니다.",t:"근본 치료가 없어 저혈당을 막는 급여 관리가 중심입니다.",f:"혈액검사는 공개 항목입니다."}],
+["신경절",{d:"유전자 검사로 확인하고 신경 증상을 평가합니다.",t:"치료법이 없어 번식 단계에서 걸러내는 것이 유일한 대응입니다.",f:"유전자 검사비는 병원 문의가 필요합니다."}],
+["신경병증",{d:"걸음과 근력을 평가하고 유전 검사와 신경 검사를 봅니다.",t:"진행을 늦추는 재활과 생활 관리가 중심입니다.",f:"검사비는 병원 문의가 필요합니다."}],
+["뇌염",{d:"신경 증상을 확인하고 MRI와 뇌척수액 검사로 진단합니다.",t:"면역 억제 치료로 염증을 조절합니다. 조기 대응이 결과를 좌우합니다.",f:"MRI는 공개 항목입니다."}],
+["떨림",{d:"떨림 양상과 신경 발달을 관찰합니다.",t:"성장하면서 좋아지는 경우가 많아 경과를 지켜봅니다.",f:"진찰료는 공개 항목입니다."}],
+["자가면역",{d:"혈액검사로 빈혈과 면역 지표를 확인합니다.",t:"면역 억제 치료로 조절하며 재발 여부를 정기적으로 확인합니다.",f:"혈액검사와 입원비는 공개 항목입니다."}],
+["폰 빌레브란트",{d:"수술 전 혈액 응고 검사로 확인합니다.",t:"평소 증상이 없어도 수술과 발치 전에 반드시 확인해야 출혈 사고를 막습니다.",f:"응고 검사비는 병원 문의가 필요합니다."}],
+["워블러",{d:"걸음의 불안정성을 평가하고 MRI로 목 척추 압박을 확인합니다.",t:"약물과 목줄 대신 하네스 사용으로 관리하고, 압박이 심하면 수술이 논의됩니다.",f:"MRI는 공개 항목입니다."}],
+["폐 섬유화",{d:"기침과 호흡을 확인하고 엑스선과 CT로 폐 상태를 봅니다.",t:"진행을 멈추는 치료는 없어 산소 관리와 기침 조절로 삶의 질을 유지합니다.",f:"엑스선과 CT는 공개 항목입니다."}],
+["수정체 전위",{d:"눈 검사로 수정체 위치를 확인하고 안압을 함께 측정합니다.",t:"앞으로 밀려나면 응급입니다. 안압 조절과 수정체 제거 수술이 논의됩니다.",f:"수술비는 병원 문의가 필요합니다."}],
+["골절",{d:"엑스선으로 골절 위치와 형태를 확인합니다.",t:"고정 방식은 부위에 따라 다릅니다. 부목이나 핀, 금속판으로 고정합니다.",f:"엑스선은 공개 항목입니다. 고정 수술비는 병원 문의가 필요합니다."}],
+["콜리",{d:"안과 검사로 눈 안쪽 발달 이상을 확인하고 유전자 검사로 확진합니다.",t:"경증은 시력에 지장이 없습니다. 망막 박리 같은 합병증이 있으면 처치를 논의합니다.",f:"유전자 검사비는 병원 문의가 필요합니다."}],
+["애디슨",{d:"혈액에서 전해질 이상을 보고 부신 자극 검사로 확진합니다.",t:"부족한 호르몬을 평생 보충합니다. 스트레스 상황에서 용량 조절이 필요합니다.",f:"혈액검사는 공개 항목입니다. 호르몬제는 지속 비용이 듭니다."}],
+["운동 유발",{d:"운동 후 증상을 확인하고 유전자 검사로 확인합니다.",t:"격한 운동을 제한하는 것이 유일한 관리입니다. 더운 날은 특히 조심합니다.",f:"유전자 검사비는 병원 문의가 필요합니다."}],
+["외분비",{d:"변 상태를 확인하고 혈액에서 췌장 소화효소 수치를 측정합니다.",t:"소화효소를 매 끼니 섞어 급여하고 비타민을 보충합니다. 평생 관리입니다.",f:"혈액검사는 공개 항목입니다. 효소제는 지속 비용이 듭니다."}],
+["맹크스",{d:"엑스선으로 척추와 천추 상태를 확인하고 신경 기능을 평가합니다.",t:"근본 교정이 어려워 배변 관리와 신경 증상 관리가 중심입니다.",f:"엑스선은 공개 항목입니다."}],
+["눈물",{d:"눈물량과 눈물길 통과 여부를 확인하고 눈꺼풀 구조를 봅니다.",t:"주변 털 정리와 세정으로 관리하고, 눈물길이 막혔으면 통과 처치를 합니다.",f:"진찰료는 공개 항목입니다."}],
+["귀",{d:"귀 안을 보고 귀지 검사를 합니다.",t:"세정과 약물로 치료하며 통풍이 되도록 관리합니다.",f:"진찰료는 공개 항목입니다."}],
+["사시",{d:"눈의 정렬과 시선 방향을 관찰하고 시력에 영향이 있는지 평가합니다.",t:"품종 특성으로 시력에 지장이 없는 경우가 많아 대개 치료하지 않고 경과를 봅니다.",f:"진찰료는 공개 항목입니다."}],
+["소뇌",{d:"균형과 걸음을 평가하고 MRI로 소뇌 구조를 확인합니다.",t:"근본 치료가 어려워 넘어짐을 막는 환경 조정과 안전 관리가 중심입니다.",f:"MRI는 공개 항목입니다."}],
+["체온 조절",{d:"체온과 피부 상태를 확인하고 생활 환경을 함께 점검합니다.",t:"실내 온도 유지와 보온·차광이 핵심입니다. 털이 없거나 얇은 품종은 옷과 자리 선택으로 관리합니다.",f:"진찰료는 공개 항목입니다."}],
+["신염",{d:"소변에서 단백 배출을 확인하고 혈액으로 신장 기능을 봅니다.",t:"단백 배출을 줄이는 약물과 신장 처방식으로 진행을 늦추고 정기적으로 추적합니다.",f:"소변·혈액검사는 공개 항목입니다."}],
+["눈 질환",{d:"안과 검사로 각막과 수정체, 망막을 차례로 확인합니다.",t:"부위에 따라 안약, 약물, 수술 중에서 선택합니다. 정기 안과 검진이 조기 발견의 핵심입니다.",f:"안과 검사비는 병원 문의가 필요합니다."}],
+["호흡",{d:"호흡 소리와 운동 후 회복을 관찰하고 엑스선으로 기도와 폐를 봅니다.",t:"체중 관리와 더위 회피가 기본입니다. 구조적 문제가 확인되면 교정 수술을 논의합니다.",f:"엑스선 촬영은 공개 항목입니다."}],
+["심장",{d:"청진 후 심장 초음파와 흉부 엑스선으로 심장 크기와 기능을 확인합니다.",t:"진행 단계에 따라 추적 관찰에서 약물 치료로 넘어갑니다. 정기 초음파가 시점을 정해 줍니다.",f:"초음파와 엑스선은 공개 항목입니다."}],
+["관절",{d:"걸음과 관절 가동 범위를 확인하고 엑스선으로 관절 상태를 봅니다.",t:"체중 관리와 점프 제한이 기본이고, 통증이 반복되면 진통제와 관절 보조제를 씁니다.",f:"엑스선 촬영은 공개 항목입니다."}]
+];
+const VAX={
+cat:{rows:[
+ ["종합백신 (FVRCP)","core","생후 16주 미만은 8~12주에 1차 후 3주 간격 3회. 16주 이상은 3~4주 간격 2회.","이후 1년마다 추가 접종"],
+ ["광견병","core","생후 12주 이후 접종.","매년 1회. 법에 따라 접종 의무"],
+ ["백혈병 (FeLV)","opt","생후 8주 1차 후 3~4주 간격으로 총 2회.","외출하거나 다른 고양이와 접촉하면 권장"],
+ ["복막염","opt","일반적으로 권장되지 않습니다.","수의사와 상담 후 결정"]
+],src:"출처: 대한수의사회 안냥 캠페인 고양이 예방접종 스케줄, 농림축산식품부 진료비 게시 항목. 모체이행항체 수준과 생활 방식에 따라 달라질 수 있어 실제 일정은 수의사와 정합니다."},
+dog:{rows:[
+ ["종합백신 (DHPPL)","core","생후 6~8주에 1차 접종 후 2~4주 간격으로 반복.","이후 1년마다 추가 접종"],
+ ["광견병","core","생후 12주 이후 접종.","매년 1회. 법에 따라 접종 의무"],
+ ["켄넬코프","opt","종합백신 일정과 함께 진행.","다른 개와 접촉이 많으면 권장"],
+ ["코로나 장염","opt","종합백신 일정과 함께 진행.","자견 시기에 주로 권장"],
+ ["인플루엔자","opt","기초 접종 후 매년 추가.","호텔·미용실 이용이 잦으면 권장"]
+],src:"출처: 농림축산식품부 동물병원 진료비 게시 항목(개 종합백신·광견병·켄넬코프·인플루엔자), 지자체 반려동물 예방접종 안내. 실제 일정은 건강 상태에 따라 수의사와 정합니다."}};
+const FEES=[["진찰 · 상담", [["초진 진찰료", 10520, 1000, 61000], ["재진 진찰료", 8457, 1000, 61000], ["상담료", 10283, 1000, 110000]]], ["입원 (1일)", [["입원비 (개)", 65040, 10000, 330000], ["입원비 (고양이)", 56417, 10000, 200000]]], ["예방접종", [["종합백신 (개)", 26337, 7500, 60000], ["종합백신 (고양이)", 39478, 8000, 75000], ["광견병 백신", 24803, 5000, 70000], ["켄넬코프 백신", 22666, 5000, 55000], ["코로나바이러스 백신 (개)", 22266, 5000, 45000], ["인플루엔자 백신", 34931, 8000, 60000]]], ["혈액검사", [["전혈구 검사", 35973, 10000, 150000], ["혈액화학 검사", 86502, 30000, 250000], ["전해질 검사", 33506, 10000, 120000]]], ["영상검사", [["방사선(엑스레이) 촬영", 46917, 10000, 250000], ["초음파 촬영", 65610, 10000, 325000], ["CT 촬영", 601333, 257000, 1500000], ["MRI 촬영", 722789, 400000, 1600000]]], ["예방약", [["심장사상충 예방", 16542, 1000, 90000], ["외부기생충 예방", 18927, 5000, 50000], ["광범위 구충 예방", 3960, 400, 42000]]]];
+const LINKS=[["공공 · 공식", [["https://www.animal.go.kr", "국가동물보호정보시스템", "동물등록 조회와 변경, 유실·유기동물 공고, 동물 관련 영업장 확인"], ["https://www.animalclinicfee.or.kr", "동물병원 진료비 조사·공개 시스템", "우리 시·군·구의 진료비 최저·최고·평균·중간값"], ["https://www.gov.kr", "정부24", "동물등록 변경신고 같은 민원을 온라인으로 신청"], ["https://apms.epis.or.kr/home/main/indexMain", "동물사랑배움터", "입양 전 교육, 반려견·반려묘 돌봄 온라인 교육"], ["https://www.mafra.go.kr", "농림축산식품부", "반려동물 정책과 제도, 조사 결과 보도자료"], ["https://www.kvma.or.kr", "대한수의사회", "수의사 단체. 동물병원과 수의 제도 안내"]]]];
+const condOf=n=>{const h=COND.find(c=>n.includes(c[0]));return h?h[1]:null;};
+
+/* 증상별 질문.
+   묻는 항목(시작, 횟수, 모습, 변화, 집에서 해 본 것)은 수의사 문진 안내(Clinician's Brief, History Taking)를,
+   급한 신호는 AAHA, AVMA, Banfield, Merck 수의학 매뉴얼의 보호자용 안내를 바탕으로 골랐다.
+   아직 수의사 감수를 받지 않았다. 병명이나 원인은 어디에서도 말하지 않는다. */
+const SYM = {
+  vomit: {
+    n: '토해요', noun: '구토',
+    freqQ: '얼마나 자주 토하나요?', freq: ['한 번뿐', '하루 2~3번', '하루 4번 이상', '며칠에 한 번씩'],
+    det: [
+      { k: '모습', q: '토할 때 어땠나요?', o: ['배를 꿀렁이며 토함', '힘들이지 않고 주르륵 나옴', '직접 보지 못함'] },
+      { k: '나온 것', q: '무엇이 나왔나요?', m: 1, o: ['먹은 것 그대로', '노란 물', '하얀 거품', '투명한 물', '붉은색이나 커피색', { c: '털 뭉치' }, '모르겠음'] }
+    ],
+    red: ['배가 부풀고, 토하려는데 나오지 않아요'],
+    bring: ['토한 것을 찍은 사진', '먹었을 만한 것의 포장지'],
+    ask: ['지금 굶겨야 하나요, 조금씩 먹여도 되나요?', '물은 얼마나 마시게 해야 하나요?']
+  },
+  diarrhea: {
+    n: '설사해요', noun: '설사',
+    freqQ: '하루에 몇 번쯤 보나요?', freq: ['1~2번', '3~5번', '6번 이상', '가끔 묽은 변'],
+    det: [
+      { k: '변 모양', q: '변이 어떤가요?', m: 1, o: ['모양은 있지만 묽음', '물처럼 나옴', '끈적한 점액이 섞임', '붉은 피가 보임', '검은색', '모르겠음'] },
+      { k: '볼 때', q: '볼 때는 어떤가요?', m: 1, o: ['한 번에 많이 봄', '조금씩 자주 봄', '급해서 참지 못함', '잘 모르겠음'] }
+    ],
+    bring: ['변 사진', '가능하면 밀봉한 변 조금'],
+    ask: ['변 검사가 필요한가요?', '사료를 바꾸거나 잠시 줄여야 하나요?']
+  },
+  noeat: {
+    n: '안 먹어요', noun: '식욕 저하',
+    freqQ: '지금 얼마나 먹나요?', freq: ['평소의 절반쯤', '간식만 먹음', '거의 안 먹음', '전혀 안 먹음'],
+    det: [
+      { k: '먹으려는 모습', q: '밥그릇 앞에서는 어떤가요?', o: ['관심이 없음', '다가가지만 먹지 않음', '먹다가 떨어뜨리거나 아파함', '잘 모르겠음'] }
+    ],
+    bring: ['지금 먹는 사료와 간식 이름', '마지막으로 제대로 먹은 시각'],
+    ask: ['얼마나 안 먹으면 다시 와야 하나요?', '억지로 먹여도 되나요?']
+  },
+  itch: {
+    n: '긁거나 핥아요', noun: '긁고 핥음',
+    freqQ: '얼마나 긁나요?', freq: ['가끔', '하루에도 여러 번', '쉬지 않고', '자다가 깨서도'],
+    det: [
+      { k: '부위', q: '주로 어디를 긁거나 핥나요?', m: 1, o: ['귀', '얼굴과 눈 주위', '목', '배', '등과 허리', '발', '엉덩이와 꼬리'] },
+      { k: '피부', q: '그 자리의 피부는 어떤가요?', m: 1, o: ['겉은 멀쩡함', '붉음', '털이 빠짐', '딱지나 진물', '냄새가 남', '모르겠음'] }
+    ],
+    red: ['얼굴이나 입 주위가 갑자기 부었어요'],
+    bring: ['심할 때 찍은 피부 사진', '벼룩·진드기 약을 마지막으로 쓴 날짜'],
+    ask: ['먹는 것과 관련이 있는지 어떻게 확인하나요?', '집에서 씻기거나 약을 발라도 되나요?']
+  },
+  limp: {
+    n: '절뚝거려요', noun: '절뚝거림',
+    freqQ: '언제 절뚝거리나요?', freq: ['계속', '자고 일어났을 때', '산책하거나 뛴 뒤에', '가끔씩'],
+    det: [
+      { k: '다리', q: '어느 다리인가요?', m: 1, o: ['왼쪽 앞다리', '오른쪽 앞다리', '왼쪽 뒷다리', '오른쪽 뒷다리', '모르겠음'] },
+      { k: '딛기', q: '그 발을 디디나요?', o: ['디디긴 함', '발끝만 살짝 댐', '아예 들고 다님'] }
+    ],
+    red: ['다리 모양이 틀어졌거나 전혀 움직이지 못해요'],
+    bring: ['걷는 모습을 찍은 영상 (병원에서는 긴장해서 안 절 수 있어요)'],
+    ask: ['엑스레이가 필요한가요?', '산책과 계단은 언제까지 피해야 하나요?']
+  },
+  cough: {
+    n: '기침해요', noun: '기침',
+    freqQ: '얼마나 자주 하나요?', freq: ['가끔', '하루에 여러 번', '한번 하면 오래', '쉬지 않고'],
+    det: [
+      { k: '언제', q: '주로 언제 하나요?', m: 1, o: ['밤이나 새벽', '흥분하거나 뛸 때', '물이나 밥을 먹을 때', { d: '목줄을 당길 때' }, '아무 때나'] },
+      { k: '소리', q: '소리는 어떤가요?', o: ['켁켁거림', '거위 울음 같음', '가래 끓는 소리', '쌕쌕거림', '잘 모르겠음'] }
+    ],
+    bring: ['기침하는 모습과 소리를 찍은 영상'],
+    ask: ['가슴 엑스레이가 필요한가요?', '다른 아이에게 옮을 수 있나요?']
+  },
+  pee: {
+    n: '소변이 이상해요', noun: '소변 이상',
+    freqQ: '소변이 어떻게 달라졌나요?', freq: ['자주 보지만 조금씩', '횟수가 줄었음', '양이 많아졌음', '엉뚱한 곳에 실수함'],
+    det: [
+      { k: '색', q: '색은 어떤가요?', o: ['평소와 같음', '진한 노란색', '붉은색', '모르겠음'] },
+      { k: '볼 때', q: '볼 때는 어떤가요?', m: 1, o: ['평소와 같음', '오래 앉아 있음', '아파하거나 욺', '자주 핥음', '모르겠음'] }
+    ],
+    red: ['힘을 주는데 소변이 거의 나오지 않아요'],
+    bring: ['모래나 패드에 묻은 소변 사진', '하루에 물 마시는 양'],
+    ask: ['소변 검사가 필요한가요?', '다시 막히거나 재발하지 않게 집에서 할 일이 있나요?']
+  },
+  eye: {
+    n: '눈이 이상해요', noun: '눈 이상',
+    freqQ: '어느 쪽 눈인가요?', freq: ['왼쪽', '오른쪽', '양쪽'],
+    det: [
+      { k: '모습', q: '어떤 모습인가요?', m: 1, o: ['눈곱이 많음', '빨갛게 충혈됨', '눈물이 많이 남', '제대로 못 뜸', '뿌옇게 보임', '부어 있음'] }
+    ],
+    red: ['눈을 다쳤거나 튀어나와 보여요'],
+    bring: ['처음 이상해 보였을 때의 눈 사진', '집에서 넣은 안약 이름'],
+    ask: ['넥카라를 씌워야 하나요?', '집에 있는 안약을 넣어도 되나요?']
+  },
+  weak: {
+    n: '기운이 없어요', noun: '기운 없음',
+    freqQ: '어느 정도인가요?', freq: ['평소보다 덜 움직임', '좋아하던 것에도 시큰둥함', '종일 누워 있음'],
+    det: [
+      { k: '다른 모습', q: '함께 보이는 모습이 있나요?', m: 1, o: ['숨어 있음', '몸을 떪', '만지면 아파함', '숨이 평소보다 빠름', '없음'] }
+    ],
+    bring: ['평소와 다른 모습을 찍은 영상'],
+    ask: ['어떤 검사부터 하는 게 좋을까요?']
+  },
+  etc: {
+    n: '다른 증상', noun: '', free: 1,
+    freqQ: '얼마나 자주 보이나요?', freq: ['한 번뿐', '가끔', '하루에도 여러 번', '계속'],
+    det: [], bring: ['그 모습을 찍은 사진이나 영상'], ask: ['어떤 검사부터 하는 게 좋을까요?']
+  }
+};
+
+/* 지금 바로 전화해야 하는 모습. 하나라도 고르면 정리보다 전화를 먼저 권한다. */
+const RED = [
+  '숨쉬기 힘들어해요',
+  '잇몸이나 혀가 창백하거나 파래요',
+  '쓰러지거나 불러도 반응이 없어요',
+  '온몸을 떨며 경련해요',
+  '피가 많이 나거나 멈추지 않아요',
+  '높은 데서 떨어지거나 차에 부딪혔어요',
+  '먹으면 안 되는 것을 먹은 것 같아요'
+];
+
+/* 오늘 안에 병원에 연락하도록 권하는 경우. 이유를 함께 보여준다. */
+function todayReasons(e) {
+  const r = [], f = e.freq || '', d = Object.values(e.det || {}).flat().join(' '), day = e.daily || {};
+  const days = daysAgo(e.onset), p = petOf(e.pet), age = p?.born ? ageN(p) : null;
+  if (age !== null && age < .6 && /^(vomit|diarrhea|noeat)$/.test(e.main)) r.push('어린 아이는 금방 나빠질 수 있음');
+  if (e.main === 'noeat' && /거의|전혀/.test(f) && days >= 1) r.push('하루 넘게 거의 먹지 않음');
+  else if (day['밥'] === '안 먹음' && days >= 1) r.push('밥을 먹지 않음');
+  if ((e.main === 'vomit' && /4번/.test(f)) || (e.main === 'diarrhea' && /6번/.test(f))) r.push('하루에 여러 번 반복됨');
+  else if (days >= 1 && ((e.main === 'vomit' && /2~3번/.test(f)) || (e.main === 'diarrhea' && /3~5번/.test(f))) && e.trend !== '나아지고 있어요') r.push('하루 넘게 되풀이됨');
+  if (day['기운'] === '많이 없음') r.push('기운이 많이 없음');
+  if (/피가 보임|붉은색이나 커피색|검은색/.test(d)) r.push('피가 섞였을 수 있는 색');
+  if (e.main === 'pee' && /붉은색/.test(d)) r.push('소변이 붉음');
+  if ((e.main === 'vomit' || e.main === 'diarrhea') && day['물'] === '안 마심') r.push('물을 마시지 못함');
+  if (/아예 들고/.test(d)) r.push('발을 디디지 못함');
+  if (/제대로 못 뜸|부어 있음/.test(d) && e.main === 'eye') r.push('눈을 제대로 뜨지 못하거나 부음');
+  return r;
+}
+
+const SINCE = [['오늘', 0], ['어제', 1], ['2~3일 전', 3], ['일주일쯤 전', 7], ['2~3주 전', 18], ['한 달 넘게', 40]];
+const TREND = ['나아지고 있어요', '비슷해요', '심해지고 있어요', '나았다가 다시 그래요'];
+const TREND_S = { '나아지고 있어요': '나아지는 중', '비슷해요': '처음과 비슷함', '심해지고 있어요': '점점 심해짐', '나았다가 다시 그래요': '나았다가 반복됨' };
+const DAILY = { '밥': ['평소대로', '줄었음', '안 먹음'], '물': ['평소대로', '많이 마심', '안 마심'], '기운': ['평소대로', '조금 없음', '많이 없음'], '대소변': ['평소대로', '달라짐', '못 봄'] };
+const RECENT = ['사료나 간식을 바꿈', '예방접종', '새로 먹인 약·영양제', '미용이나 목욕', '이사·여행·호텔', '새 가족이나 동물', '풀숲이나 낯선 곳 산책', '무언가 주워 먹음'];
+
+/* NOEV 웹앱. 회원가입과 서버가 없고, 모든 내용은 이 브라우저에만 저장된다. */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const pad = n => String(n).padStart(2, '0');
+const iso = (d = new Date()) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const day = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const daysAgo = s => s ? Math.round((day(iso()) - day(s)) / 864e5) : 0;
+const shift = n => { const d = new Date(); d.setDate(d.getDate() - n); return iso(d); };
+const md = s => { const d = day(s); return (Math.abs(daysAgo(s)) > 300 ? d.getFullYear() + '년 ' : '') + `${d.getMonth() + 1}월 ${d.getDate()}일`; };
+const ago = n => n <= 0 ? '오늘' : n === 1 ? '어제' : `${n}일 전`;
+const josa = (w, a, b) => { const c = (w || '').charCodeAt((w || '').length - 1); return w + ((c - 0xac00) % 28 > 0 && c >= 0xac00 && c <= 0xd7a3 ? a : b); };
+const isDog = sp => sp === 'dog';
+
+/* ───────── 저장 ───────── */
+const KEY = 'noev-v2';
+let S = { v: 2, pets: [], eps: [], plan: [], draft: null }, canStore = true;
+try { const r = JSON.parse(localStorage.getItem(KEY)); if (r && r.v === 2) S = { ...S, ...r }; } catch (e) { canStore = false; }
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); canStore = true; }
+  catch (e) { canStore = false; toast('이 브라우저에 저장하지 못했어요. 정리한 내용을 이미지나 글로 먼저 보관해 주세요.'); }
+}
+const petOf = id => S.pets.find(p => p.id === id);
+const epOf = id => S.eps.find(e => e.id === id);
+
+let toastT;
+function toast(t) { const b = $('#toast'); b.textContent = t; b.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => b.classList.remove('on'), 3200); }
+
+/* ───────── 정리하기 (한 화면에 질문 하나) ───────── */
+let D = S.draft, at = D?.at || 0, dir = 1;
+const symDet = d => (SYM[d.main].det || []).map(q => ({ ...q, o: q.o.map(o => typeof o === 'string' ? o : isDog(d.sp) ? o.d : o.c).filter(Boolean) }));
+function steps(d) {
+  const a = ['red', 'since', 'freq', ...symDet(d).map((_, i) => 'det' + i), 'trend', 'daily', 'recent', 'extra'];
+  if (d.main === 'etc') a.unshift('name');
+  if (!d.pet) a.push('pet');
+  return a;
+}
+function begin(main, sp) {
+  const same = S.pets.filter(p => p.sp === sp && !p.gone);
+  D = { id: uid(), main, sp, pet: same.length === 1 ? same[0].id : null, ask: same.length > 1, red: null, det: {}, daily: {}, recent: [], photos: [], made: iso() };
+  at = 0; dir = 1; S.draft = D; save(); go('ask');
+}
+const chip = (v, on, k, multi) => `<button type="button" class="opt" data-a="pick" data-k="${k}" data-m="${multi ? 1 : ''}" data-v="${esc(v)}" aria-pressed="${!!on}">${esc(v)}</button>`;
+function vAsk() {
+  if (!D || !SYM[D.main]) { go(''); return ''; }
+  const list = steps(D); at = Math.min(at, list.length - 1);
+  const st = list[at], sy = SYM[D.main], p = petOf(D.pet);
+  let q = '', h = '', body = '', next = 1, skip = 1;
+  if (D.ask) {
+    q = '어느 아이인가요?'; skip = 0; next = 0;
+    body = S.pets.filter(x => x.sp === D.sp && !x.gone).map(x => `<button type="button" class="opt" data-a="whichpet" data-v="${x.id}">${esc(x.n || '이름 없음')}</button>`).join('') + '<button type="button" class="opt" data-a="whichpet" data-v="">다른 아이</button>';
+    body = `<div class="opts">${body}</div>`;
+  } else if (st === 'name') {
+    q = '어떤 모습이 걱정되세요?'; h = '보이는 대로 짧게 적어 주세요.';
+    body = `<input class="inp" id="w-name" maxlength="40" value="${esc(D.name)}" placeholder="예: 머리를 자꾸 흔들어요" autocomplete="off">`; skip = 0;
+  } else if (st === 'red') {
+    q = '지금 이런 모습이 보이나요?'; h = '하나라도 보이면 눌러 주세요. 정리보다 전화가 먼저입니다.';
+    body = `<div class="opts red">${[...(sy.red || []), ...RED].map(r => `<button type="button" class="opt" data-a="red" data-v="${esc(r)}">${esc(r)}</button>`).join('')}</div>`;
+    skip = 0; next = '없어요, 계속할게요';
+  } else if (st === 'since') {
+    q = D.main === 'noeat' ? '언제부터 잘 안 먹었나요?' : '언제 처음 알아챘나요?'; h = '정확하지 않아도 괜찮아요. 산책, 미용, 명절처럼 기억나는 날을 떠올려 보세요.';
+    body = `<div class="opts">${SINCE.map(([t, n]) => `<button type="button" class="opt" data-a="since" data-n="${n}" data-v="${t}" aria-pressed="${D.sinceT === t}">${t}</button>`).join('')}</div>
+      <label class="date">날짜를 알아요<input type="date" id="w-date" max="${iso()}" value="${D.sinceT === '날짜' ? D.onset : ''}"></label>`;
+  } else if (st === 'freq') {
+    q = sy.freqQ; body = `<div class="opts">${sy.freq.map(o => chip(o, D.freq === o, 'freq')).join('')}</div>`;
+  } else if (st.startsWith('det')) {
+    const x = symDet(D)[+st.slice(3)], cur = [].concat(D.det[x.k] || []);
+    q = x.q; h = x.m ? '보이는 것을 모두 골라 주세요.' : '';
+    body = `<div class="opts">${x.o.map(o => chip(o, cur.includes(o), 'det.' + x.k, x.m)).join('')}</div>`;
+  } else if (st === 'trend') {
+    q = '처음보다 어떤가요?'; body = `<div class="opts">${TREND.map(o => chip(o, D.trend === o, 'trend')).join('')}</div>`;
+  } else if (st === 'daily') {
+    q = '평소와 달라진 게 있나요?'; h = '그대로면 바꾸지 않아도 됩니다.';
+    body = `<div class="rows">${Object.entries(DAILY).filter(([k]) => !(k === '밥' && D.main === 'noeat')).map(([k, o]) => `<div class="rowq"><b>${k}</b><div class="segs" role="group" aria-label="${k}">${o.map((v, i) => `<button type="button" data-a="daily" data-k="${k}" data-v="${v}" aria-pressed="${(D.daily[k] || o[0]) === v}">${v}</button>`).join('')}</div></div>`).join('')}</div>`; skip = 0;
+  } else if (st === 'recent') {
+    q = '그 무렵 바뀐 것이 있나요?'; h = `한 달 안에 있었던 일을 모두 골라 주세요. 없으면 다음으로 넘어가세요.`;
+    body = `<div class="opts">${RECENT.map(o => chip(o, D.recent.includes(o), 'recent', 1)).join('')}</div>${D.recent.length ? `<div class="when">${D.recent.map(r => `<label class="date">${esc(r)}<input type="date" data-rd="${esc(r)}" max="${iso()}" value="${(D.rd || {})[r] || ''}"></label>`).join('')}<p class="hint">날짜를 알면 적어 주세요. 몰라도 됩니다.</p></div>` : ''}`; skip = 0;
+  } else if (st === 'extra') {
+    q = '더 전하고 싶은 게 있나요?'; h = '모두 비워 두어도 됩니다.';
+    body = `<label class="fld">먹고 있는 약이나 앓는 병<input class="inp" id="w-meds" maxlength="120" value="${esc(D.meds ?? p?.meds)}" placeholder="예: 심장약 하루 두 번"></label>
+      <label class="fld">알레르기<input class="inp" id="w-alg" maxlength="80" value="${esc(D.alg ?? p?.alg)}" placeholder="예: 닭고기"></label>
+      <label class="fld">수의사에게 하고 싶은 말<textarea class="inp" id="w-memo" maxlength="300" rows="3" placeholder="예: 어제 쓰레기통을 뒤졌어요">${esc(D.memo)}</textarea></label>
+      <div class="ph-in">${D.photos.map((u, i) => `<span class="th"><img src="${u}" alt="첨부 사진 ${i + 1}"><button type="button" data-a="rmph" data-v="${i}" aria-label="사진 ${i + 1} 빼기">×</button></span>`).join('')}${D.photos.length < 3 ? '<label class="addph"><input type="file" accept="image/*" id="w-ph" multiple>사진 넣기</label>' : ''}</div>`; skip = 0;
+  } else if (st === 'pet') {
+    const q0 = D.np || {};
+    q = '아이를 알려 주세요.'; h = '다음부터는 묻지 않아요. 모르는 칸은 비워 두세요.';
+    body = `<label class="fld">이름<input class="inp" id="n-n" maxlength="14" value="${esc(q0.n)}" placeholder="${isDog(D.sp) ? '예: 콩이' : '예: 보리'}" autocomplete="off"></label>${petFields(q0, D.sp)}`; skip = 0; next = '다 됐어요';
+  }
+  const last = at === list.length - 1, n = list.length;
+  return `<section class="ask" aria-live="polite"><div class="ask-top"><button type="button" class="ghost" data-a="back">${at || D.ask ? '이전' : '그만두기'}</button><p>${esc(D.main === 'etc' ? (D.name || '다른 증상') : sy.n)}</p>${at > 2 ? '<button type="button" class="ghost" data-a="finish">여기까지 정리</button>' : '<span class="ghost" aria-hidden="true"></span>'}</div>
+  <div class="path" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${at}" aria-label="정리 진행"><i style="transform:scaleX(${at / (n - 1)})"></i>${list.map((_, k) => `<b class="${k <= at ? 'on' : ''}" style="left:${k / (n - 1) * 100}%"></b>`).join('')}<span class="walker" style="left:${at / (n - 1) * 100}%">${isDog(D.sp) ? MARKS.dog : MARKS.cat}</span></div>
+  <div class="q ${dir < 0 ? 'bk' : ''}"><h1 tabindex="-1" id="qh">${esc(q)}</h1>${h ? `<p class="hint">${esc(h)}</p>` : ''}${body}</div>
+  ${next ? `<div class="nextbar${st === 'red' ? ' flow' : ''}"><button type="button" class="btn" data-a="next"${skip && !last ? '' : ' data-fix="1"'}>${typeof next === 'string' ? next : last ? '한 장으로 정리하기' : '다음'}</button></div>` : ''}</section>`;
+}
+function petFields(p, sp) {
+  return `<label class="fld">품종<input class="inp" id="n-b" list="breeds" maxlength="24" value="${esc(p.b)}" placeholder="이름 일부를 적어 보세요" autocomplete="off"></label><datalist id="breeds">${DATA[sp].map(d => `<option value="${esc(d.b)}">`).join('')}</datalist>
+  <div class="two"><label class="fld">나이 (살)<input class="inp" id="n-age" inputmode="decimal" maxlength="4" value="${esc(p.born ? ageN(p) : p.age)}" placeholder="예: 5"></label><label class="fld">체중 (kg)<input class="inp" id="n-kg" inputmode="decimal" maxlength="5" value="${esc(p.kg)}" placeholder="예: 3.4"></label></div>
+  <div class="fld"><span>성별</span><div class="opts sm">${['수컷', '암컷', '중성화한 수컷', '중성화한 암컷'].map(v => `<button type="button" class="opt" data-a="sex" data-v="${v}" aria-pressed="${p.sex === v}">${v}</button>`).join('')}</div></div>`;
+}
+const ageN = p => p.born ? Math.max(0, Math.round((Date.now() - day(p.born)) / 31557600000 * 10) / 10) : '';
+const ageT = p => { if (!p?.born) return ''; const a = ageN(p); return a < 1 ? `${Math.max(1, Math.round(a * 12))}개월` : `${Math.floor(a + .05)}살`; };
+const num = s => { const n = parseFloat(String(s).replace(',', '.')); return isFinite(n) && n > 0 ? n : null; };
+function readPet(o) {
+  const g = i => $(i)?.value.trim();
+  if ($('#n-n')) o.n = g('#n-n'); if ($('#n-b')) o.b = g('#n-b');
+  if ($('#n-age')) { const a = num(g('#n-age')); if (a && a < 40) { if (!o.born || Math.abs(ageN(o) - a) >= .1) o.born = shift(Math.round(a * 365.25)); } else if (!g('#n-age')) o.born = null; }
+  if ($('#n-kg')) { const k = num(g('#n-kg')); o.kg = k && k < 120 ? k : null; }
+  return o;
+}
+function keep() {
+  if (!D) return;
+  const g = (i, k) => { const e = $(i); if (e) D[k] = e.value.trim(); };
+  g('#w-name', 'name'); g('#w-meds', 'meds'); g('#w-alg', 'alg'); g('#w-memo', 'memo');
+  if ($('#n-n')) D.np = readPet(D.np || {});
+  D.at = at; S.draft = D; save();
+}
+const answered = st => st === 'since' ? !!D.onset : st === 'freq' ? !!D.freq : st === 'trend' ? !!D.trend : st.startsWith('det') ? [].concat(D.det[symDet(D)[+st.slice(3)].k] || []).length > 0 : true;
+function nextUI() { const b = $('.nextbar .btn'); if (!b || b.dataset.fix) return; const ok = answered(steps(D)[at]); b.textContent = ok ? '다음' : '모르겠어요'; b.classList.toggle('line', !ok); }
+function move(n) {
+  keep(); const list = steps(D);
+  if (n > 0 && list[at] === 'name' && !D.name) { $('#w-name').focus(); toast('보이는 모습을 한마디만 적어 주세요.'); return; }
+  if (n > 0) { D.seen = { ...D.seen, [list[at]]: 1 }; }
+  if (at + n >= list.length) { finish(); return; }
+  if (at + n < 0) { if (confirmLeave()) go(''); return; }
+  at += n; dir = n; D.at = at; save(); render();
+}
+const confirmLeave = () => { S.draft = null; D = null; save(); return true; };
+function finish() {
+  keep(); let p = petOf(D.pet);
+  if (!p) { p = { id: uid(), sp: D.sp, ...(D.np || {}) }; S.pets.push(p); }
+  if (D.meds !== undefined) p.meds = D.meds; else D.meds = p.meds; if (D.alg !== undefined) p.alg = D.alg; else D.alg = p.alg;
+  const e = { ...D, pet: p.id, onset: D.onset || null, days: [], qs: makeQs(D), done: false }; delete e.np; delete e.ask; delete e.at;
+  S.eps.unshift(e); S.draft = null; D = null; save(); go('card-' + e.id);
+}
+function makeQs(e) {
+  const q = [...SYM[e.main].ask];
+  if (e.recent.includes('예방접종')) q.unshift('예방접종과 관련이 있을까요?');
+  else if (e.recent.includes('사료나 간식을 바꿈')) q.unshift('바꾼 사료나 간식과 관련이 있을까요?');
+  if (e.meds) q.push('먹고 있는 약은 계속 먹여도 되나요?');
+  q.push('집에서 어떤 모습이 보이면 바로 다시 와야 하나요?');
+  return q;
+}
+function urgent(r) {
+  return `<section class="ask urgent"><div class="ask-top"><button type="button" class="ghost" data-a="unred">이전</button></div><div class="q"><h1 tabindex="-1" id="qh">지금 바로<br>동물병원에 전화하세요.</h1><p class="lead2">고른 모습: <b>${esc(r)}</b></p><p class="lead2">가는 동안 병원이 준비할 수 있게, 출발 전에 전화로 증상과 도착 시각을 알려 주세요.</p>
+  ${petOf(D.pet)?.tel ? `<a class="btn yel" href="tel:${esc(petOf(D.pet).tel)}">다니는 병원 ${esc(petOf(D.pet).tel)}</a>` : ''}
+  <div class="acts"><a class="btn yel" href="https://map.kakao.com/link/search/${encodeURIComponent('24시 동물병원')}" target="_blank" rel="noopener">카카오맵에서 24시 병원 찾기</a><a class="btn line" href="https://map.naver.com/p/search/${encodeURIComponent('24시 동물병원')}" target="_blank" rel="noopener">네이버 지도에서 찾기</a></div>
+  ${/먹으면 안/.test(r) ? '<p class="hint">먹은 것의 포장지나 사진, 먹은 양과 시각을 챙겨 가세요. 집에서 억지로 토하게 하지 마세요.</p>' : ''}
+  <button type="button" class="ghost" data-a="redgo">전화했어요. 이어서 정리할게요</button></div></section>`;
+}
+
+/* ───────── 한 장 ───────── */
+const rough = e => e.sinceT && !['날짜', '오늘', '어제'].includes(e.sinceT);
+const dayT = e => e.sinceT === '한 달 넘게' ? '한 달 넘게' : md(e.onset) + (rough(e) ? '쯤' : '');
+const symName = e => e.main === 'etc' ? (e.name || '다른 증상') : SYM[e.main].noun;
+function facts(e) {
+  const p = petOf(e.pet) || {}, r = [];
+  r.push(['시작', !e.onset ? '모름' : e.sinceT === '한 달 넘게' ? `${md(e.made)} 기준 한 달 넘게` : rough(e) ? (e.made === iso() ? `${e.sinceT} (${md(e.onset)}쯤)` : md(e.onset) + '쯤') : `${md(e.onset)} (${ago(daysAgo(e.onset))})`]);
+  if (e.freq) r.push([e.main === 'noeat' ? '먹는 양' : e.main === 'pee' ? '달라진 점' : e.main === 'eye' ? '어느 쪽' : e.main === 'weak' ? '정도' : '횟수', e.freq]);
+  Object.entries(e.det || {}).forEach(([k, v]) => { const t = [].concat(v).join(', '); if (t) r.push([k, t]); });
+  if (e.trend) r.push(['변화', TREND_S[e.trend]]);
+  const seen = e.seen || {};
+  const dy = Object.entries(DAILY).map(([k, o]) => [k, (e.daily || {})[k] || (k === '밥' && e.main === 'noeat' ? null : o[0])]).filter(x => x[1]);
+  const ch = dy.filter(x => x[1] !== '평소대로'), sm = dy.filter(x => x[1] === '평소대로').map(x => x[0]);
+  if (seen.daily) r.push(['평소와 비교', [...ch.map(x => `${x[0]} ${x[1]}`), sm.length ? `${josa(sm.join(', '), '은', '는')} 평소대로` : ''].filter(Boolean).join('. ')]);
+  if (seen.recent || e.recent.length) r.push(['최근 바뀐 것', e.recent.length ? e.recent.map(x => x + ((e.rd || {})[x] ? ` (${md(e.rd[x])})` : '')).join(', ') : '고른 것 없음']);
+  r.push(['약·병', e.meds || '적지 않음']); r.push(['알레르기', e.alg || '적지 않음']);
+  if (e.memo) r.push(['보호자 말', e.memo]);
+  if (e.days?.length) r.push(['그 뒤', e.days.map(x => `${md(x.d)} ${CHECK[x.v]}${x.t ? `(${x.t})` : ''}`).join(', ')]);
+  if (e.visit) { r.push(['병원 다녀옴', `${md(e.visit.on)}${e.visit.t ? '. ' + e.visit.t : ''}`]); if (e.visit.m) r.push(['받은 약', e.visit.m]); }
+  return r;
+}
+const CHECK = { better: '나아짐', same: '비슷함', worse: '심해짐', none: '안 보임' };
+const who = p => [p.b, ageT(p), p.sex, p.kg ? p.kg + 'kg' : ''].filter(Boolean).join(', ');
+function headline(e) { const n = e.onset ? daysAgo(e.onset) : null; return `${n === null ? '' : e.sinceT === '한 달 넘게' ? '한 달 넘게 ' : rough(e) ? (e.made === iso() ? e.sinceT + '부터 ' : md(e.onset) + '쯤부터 ') : n === 0 ? '오늘부터 ' : n === 1 ? '어제부터 ' : `${n}일 전부터 `}${symName(e)}`; }
+function asText(e) {
+  const p = petOf(e.pet) || {};
+  return [`[${p.n || (isDog(e.sp) ? '강아지' : '고양이')}] ${headline(e)}`, who(p), '', ...facts(e).map(([k, v]) => `${k}: ${v}`), '', '물어볼 것', ...e.qs.map(q => '- ' + q), '', `${md(e.made)} NOEV로 정리`].filter((x, i) => x !== '' || i > 1).join('\n');
+}
+function line(e) {
+  const pts = [];
+  Object.entries(e.rd || {}).forEach(([k, d]) => { if (d && e.recent.includes(k)) pts.push([d, k.replace('나 간식을 바꿈', ' 변경').replace('새로 먹인 ', ''), 'v']); });
+  if (e.onset) pts.push([e.onset, '처음 ' + (e.main === 'etc' ? '보임' : symName(e)), 's', dayT(e)]);
+  (e.days || []).forEach(x => pts.push([x.d, CHECK[x.v], x.v === 'worse' ? 's' : x.v === 'none' ? 'n' : '']));
+  pts.sort((a, b) => a[0] < b[0] ? -1 : 1);
+  if (pts.length < 2 && !(e.onset && daysAgo(e.onset) > 0)) return '';
+  const show = pts.length > 5 ? [...pts.slice(0, 2), ...pts.slice(-3)] : pts;
+  return `<ol class="tline">${show.map(p => `<li class="${p[2]}"><time>${p[3] || md(p[0])}</time><b>${esc(p[1])}</b></li>`).join('')}<li class="now"><span>${isDog(e.sp) ? MARKS.dogsit : MARKS.sit}</span><time>오늘</time></li></ol>`;
+}
+function sheet(e) {
+  const p = petOf(e.pet) || {}, why = todayReasons(e);
+  return `<article class="sheet"><header><div><h1>${esc(headline(e))}</h1><p><b>${esc(p.n || (isDog(e.sp) ? '강아지' : '고양이'))}</b> ${esc(who(p))}</p></div></header>
+  ${e.red ? `<p class="flag hot">보호자가 고른 급한 모습: ${esc(e.red)}</p>` : ''}${why.length ? `<p class="flag">오늘 안에 병원에 연락해 보세요. <span>${why.map(esc).join(', ')}</span></p>` : ''}
+  ${line(e)}
+  <dl class="facts">${facts(e).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+  ${e.photos?.length ? `<div class="pics">${e.photos.map((u, i) => `<img src="${u}" alt="보호자가 찍은 사진 ${i + 1}">`).join('')}</div>` : ''}
+  <div class="qs"><h2>물어볼 것</h2><ul>${e.qs.map((q, i) => `<li><span>${esc(q)}</span><button type="button" data-a="rmq" data-v="${i}" aria-label="질문 지우기">×</button></li>`).join('')}</ul><form data-f="addq"><input class="inp" name="q" maxlength="80" placeholder="질문 더하기" aria-label="질문 더하기" autocomplete="off"><button class="mini">더하기</button></form></div></article>`;
+}
+function vCard(e) {
+  if (!e) return gone();
+  const sy = SYM[e.main], p = petOf(e.pet) || {}, why = todayReasons(e);
+  return `<section class="cardpage"><div class="wrap card-grid"><div>${sheet(e)}<p class="hint src">${md(e.made)}에 정리했어요. 보호자가 고른 내용을 모은 것이며 진단이 아닙니다.</p></div>
+  <aside><h2>${e.fresh === 0 ? '' : '다 됐어요.<br>'}진료실에서 이대로 보여주세요.</h2>
+  <div class="stack"><button type="button" class="btn yel" data-a="big">크게 보여주기</button><button type="button" class="btn" data-a="img">이미지로 저장</button><button type="button" class="btn line" data-a="copy">글로 복사해서 보내기</button></div>
+  <div class="tip"><h3>챙겨 가면 좋은 것</h3><ul>${sy.bring.map(b => `<li>${esc(b)}</li>`).join('')}</ul></div>
+  ${why.length || e.red ? '' : '<p class="hint">급한 신호로 고른 것은 없지만, 기다려도 되는지는 이 정리만으로 알 수 없어요. 심해지거나 다른 모습이 보이면 병원에 전화하세요. <a class="tl" href="#emergency">급한 신호 보기</a></p>'}
+  ${e.done ? '' : `<div class="tip soft"><h3>내일도 확인해 드릴까요?</h3><p>다시 열면 ${esc(josa(p.n || '아이', '이가', '가'))} 어떤지 한 번만 눌러 주세요. 그 기록이 이 한 장에 이어집니다.</p><a class="tl" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent((p.n || '아이') + ' 상태 확인하기')}&dates=${gcal(shift(-1))}&details=${encodeURIComponent('NOEV를 열어 오늘 상태를 눌러 주세요.')}" target="_blank" rel="noopener">구글 달력에 내일 알림 넣기</a></div>`}
+  <div class="row2"><a class="tl" href="#me">내 기록</a><button type="button" class="tl" data-a="visit">다녀온 뒤 들은 말 적기</button><button type="button" class="tl" data-a="del">이 정리 지우기</button></div></aside></div></section>`;
+}
+const gcal = s => { const d = day(s), e = new Date(d); e.setDate(e.getDate() + 1); return iso(d).replace(/-/g, '') + '/' + iso(e).replace(/-/g, ''); };
+const gone = () => `<section class="wrap page"><h1>찾는 정리가 없어요.</h1><p class="lead2">다른 기기나 브라우저에서 만든 정리는 여기에서 보이지 않습니다.</p><a class="btn" href="#">새로 정리하기</a></section>`;
+function big(e) {
+  const p = petOf(e.pet) || {}, b = $('#big');
+  b.innerHTML = `<div class="big-in"><button type="button" class="ghost" data-a="nobig">닫기</button><p class="bw">${esc(p.n || '')} ${esc(who(p))}</p><h1>${esc(headline(e))}</h1>${e.red ? `<p class="flag hot">${esc(e.red)}</p>` : ''}<dl>${facts(e).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl><div class="bq"><h2>물어볼 것</h2>${e.qs.map(q => `<p>${esc(q)}</p>`).join('')}</div></div>`;
+  b.hidden = false; document.body.classList.add('locked'); $('button', b).focus();
+}
+/* 이미지로 저장: 화면을 찍는 대신 같은 내용을 다시 그린다 */
+async function toImage(e) {
+  await document.fonts.ready;
+  const W = 1080, P = 72, c = document.createElement('canvas'), x = c.getContext('2d'), F = (w, s) => `${w} ${s}px "Wanted Sans","Apple SD Gothic Neo",sans-serif`, p = petOf(e.pet) || {};
+  const wrap = (t, w, f) => { x.font = f; const out = []; String(t).split('\n').forEach(l => { let cur = ''; l.split(' ').forEach(word => { const n = cur ? cur + ' ' + word : word; if (x.measureText(n).width <= w) { cur = n; return; } if (cur) out.push(cur); cur = word; while (x.measureText(cur).width > w) { let k = cur.length; while (x.measureText(cur.slice(0, k)).width > w) k--; out.push(cur.slice(0, k)); cur = cur.slice(k); } }); out.push(cur); }); return out; };
+  const ops = []; let y = P + 30;
+  const text = (t, f, col, lh, w = W - P * 2, px = P) => { wrap(t, w, f).forEach(l => { const yy = y; ops.push(() => { x.font = f; x.fillStyle = col; x.fillText(l, px, yy + lh * .78); }); y += lh; }); };
+  text([p.n, who(p)].filter(Boolean).join('   ') || (isDog(e.sp) ? '강아지' : '고양이'), F(600, 34), '#6B5143', 50); y += 6;
+  text(headline(e), F(900, 76), '#402A1E', 94); y += 18;
+  if (e.red) { text('급한 모습: ' + e.red, F(800, 36), '#B04A08', 52); y += 10; }
+  for (const [k, v] of facts(e)) {
+    const y0 = y; ops.push(() => { x.fillStyle = '#EBDDCD'; x.fillRect(P, y0, W - P * 2, 3); });
+    y += 22; const ys = y; wrap(k, 220, F(600, 32)).forEach((l, i) => ops.push(() => { x.font = F(600, 32); x.fillStyle = '#7E6455'; x.fillText(l, P, ys + 38 + i * 44); }));
+    text(v, F(700, 38), '#402A1E', 54, W - P * 2 - 250, P + 250); y += 18;
+  }
+  y += 20; const qy = y; y += 44; const from = ops.length;
+  text('물어볼 것', F(800, 34), '#402A1E', 56, W - P * 2 - 80, P + 40); e.qs.forEach(q => text(q, F(700, 38), '#402A1E', 58, W - P * 2 - 80, P + 40)); y += 34; const qh = y - qy;
+  ops.splice(from, 0, () => { x.fillStyle = '#FFB02E'; x.beginPath(); x.roundRect ? x.roundRect(P, qy, W - P * 2, qh, 36) : x.rect(P, qy, W - P * 2, qh); x.fill(); });
+  const pics = await Promise.all((e.photos || []).map(u => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = u; })));
+  const ok = pics.filter(Boolean); if (ok.length) { y += 36; const g = 18, w = (W - P * 2 - g * 2) / 3, yy = y; ok.forEach((im, i) => ops.push(() => { const s = Math.min(im.width, im.height); x.drawImage(im, (im.width - s) / 2, (im.height - s) / 2, s, s, P + i * (w + g), yy, w, w); })); y += w; }
+  y += 40; text(`${md(e.made)} 보호자가 NOEV로 정리. 진단이 아닙니다.`, F(500, 28), '#7E6455', 40); y += P - 20;
+  c.width = W; c.height = Math.ceil(y); x.fillStyle = '#FFFCF8'; x.fillRect(0, 0, W, c.height); x.textBaseline = 'alphabetic'; ops.forEach(f => f());
+  return new Promise(r => c.toBlob(r, 'image/png'));
+}
+async function saveFile(blob, name) {
+  try { const d = window.claude?.use && await Promise.race([window.claude.use('downloads'), new Promise(r => setTimeout(() => r(null), 1500))]); if (d) { await d.save({ filename: name, data: blob }); return true; } } catch (e) { return false; }
+  const f = new File([blob], name, { type: blob.type });
+  if (/iPhone|iPad|Android/i.test(navigator.userAgent) && navigator.canShare?.({ files: [f] })) { try { await navigator.share({ files: [f] }); return true; } catch (e) { if (e.name === 'AbortError') return true; } }
+  if (window.claude) return false;
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4e3); return true;
+}
+function showImg(blob) { const r = new FileReader(); r.onload = () => { const b = $('#big'); b.innerHTML = `<div class="big-in"><button type="button" class="ghost" data-a="nobig">닫기</button><p class="lead2">이미지를 길게 누르거나 오른쪽 클릭해서 저장하세요.</p><img class="full" alt="정리한 내용 이미지" src="${r.result}"></div>`; b.hidden = false; document.body.classList.add('locked'); }; r.readAsDataURL(blob); }
+async function copy(t) {
+  try { await navigator.clipboard.writeText(t); toast('복사했어요. 카카오톡이나 문자에 붙여 넣으세요.'); }
+  catch (e) { const b = $('#big'); b.innerHTML = `<div class="big-in"><button type="button" class="ghost" data-a="nobig">닫기</button><p class="lead2">아래 글을 선택해서 복사하세요.</p><textarea class="inp tall" readonly>${esc(t)}</textarea></div>`; b.hidden = false; document.body.classList.add('locked'); $('textarea', b).select(); }
+}
+
+/* ───────── 내 기록 ───────── */
+function checkBox(e) {
+  const p = petOf(e.pet) || {}, t = e.days.find(x => x.d === iso());
+  return `<div class="check"><p><b>${esc(p.n || '아이')}</b> ${esc(symName(e))}${e.onset && !rough(e) ? `, ${daysAgo(e.onset) + 1}일째` : ''}</p><h2>${t ? '오늘은 ' + CHECK[t.v] : '오늘은 어때요?'}</h2><div class="opts">${Object.entries(CHECK).map(([k, v]) => `<button type="button" class="opt" data-a="check" data-e="${e.id}" data-v="${k}" aria-pressed="${t?.v === k}">${v === '안 보임' ? '오늘은 안 보여요' : v === '비슷함' ? '비슷해요' : v === '나아짐' ? '나아졌어요' : '심해졌어요'}</button>`).join('')}</div>${t?.v === 'worse' ? `<p class="flag">심해지고 있다면 기다리지 말고 병원에 전화하세요. <a class="tl" href="#emergency">급한 신호 보기</a></p>` : ''}${t?.v === 'none' ? `<button type="button" class="tl" data-a="done" data-e="${e.id}">다 나은 것 같아요. 지켜보기 끝내기</button>` : ''}<a class="tl" href="#card-${e.id}">정리한 한 장 보기</a></div>`;
+}
+function vMe() {
+  const live = S.eps.filter(e => !e.done), old = S.eps.filter(e => e.done), pl = [...S.plan].sort((a, b) => a.d < b.d ? -1 : 1);
+  return `<section class="wrap page"><h1>내 기록</h1>${canStore ? '' : '<p class="flag">이 브라우저에서는 저장이 막혀 있어요. 창을 닫으면 사라집니다.</p>'}
+  ${!S.eps.length && !S.pets.length ? `<div class="empty">${MARKS.sleep}<p>아직 정리한 것이 없어요.<br>걱정되는 모습이 생겼을 때 오시면 됩니다.</p><a class="btn" href="#">정리 시작하기</a></div>` : ''}
+  ${S.draft ? `<p class="flag">정리하다 만 것이 있어요. <button type="button" class="tl" data-a="resume">이어서 하기</button></p>` : ''}
+  ${live.map(checkBox).join('')}
+  <div class="me-grid"><div><div class="hd"><h2>아이</h2><button type="button" class="tl" data-a="newpet">더하기</button></div>${S.pets.map(p => `<a class="petrow" href="#pet-${p.id}">${isDog(p.sp) ? MARKS.dog : MARKS.cat}<span><b>${esc(p.n || '이름 없음')}</b><small>${esc(who(p) || (isDog(p.sp) ? '강아지' : '고양이'))}</small></span></a>`).join('') || '<p class="hint">정리를 한 번 하면 아이 정보가 여기 남아요.</p>'}
+  <div class="hd"><h2>지난 정리</h2></div>${old.map(e => `<a class="eprow" href="#card-${e.id}"><b>${esc(symName(e))}</b><small>${esc(petOf(e.pet)?.n || '')} ${md(e.onset || e.made)}${e.visit?.t ? ' · ' + esc(e.visit.t) : ''}</small></a>`).join('') || '<p class="hint">끝난 정리가 여기 모여요. 다음에 비슷한 일이 생기면 지난번 날짜를 바로 볼 수 있어요.</p>'}</div>
+  <div><div class="hd"><h2>다가오는 일정</h2></div>${pl.map(x => { const n = -daysAgo(x.d); return `<div class="planrow${n < 0 ? ' late' : ''}"><div><b>${esc(x.t)}</b><small>${esc(petOf(x.pet)?.n || '')} ${md(x.d)}, ${n === 0 ? '오늘' : n > 0 ? `${n}일 남음` : `${-n}일 지남`}</small></div><div><a class="tl" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent((petOf(x.pet)?.n || '') + ' ' + x.t)}&dates=${gcal(x.d)}">달력에 넣기</a><button type="button" class="tl" data-a="pdone" data-v="${x.id}">했어요</button></div></div>`; }).join('') || '<p class="hint">접종이나 다음 진료 날짜를 적어 두세요.</p>'}
+  ${S.pets.length ? `<form class="planform" data-f="plan"><label class="fld">무엇을<input class="inp" name="t" list="plans" maxlength="30" required placeholder="예: 종합백신"></label><datalist id="plans"><option value="종합백신"><option value="광견병 접종"><option value="심장사상충 약"><option value="건강검진"><option value="다시 진료"></datalist><div class="two"><label class="fld">언제<input class="inp" type="date" name="d" required></label><label class="fld">되풀이<select class="inp" name="r"><option value="">한 번만</option><option value="1">매달</option><option value="12">매년</option></select></label></div>${S.pets.length > 1 ? `<label class="fld">누구<select class="inp" name="p">${S.pets.map(p => `<option value="${p.id}">${esc(p.n || '이름 없음')}</option>`).join('')}</select></label>` : ''}<button class="btn line">일정 더하기</button></form>` : ''}</div></div>
+  <div class="data"><p>모든 내용은 이 브라우저에만 저장됩니다. 방문 기록을 지우거나 기기를 바꾸면 사라져요.</p><div class="row2"><button type="button" class="tl" data-a="export">내 기록 파일로 보관</button><label class="tl">보관한 파일 불러오기<input type="file" id="imp" accept=".json,application/json"></label>${S.eps.length || S.pets.length ? '<button type="button" class="tl" data-a="wipe">모두 지우기</button>' : ''}</div></div></section>`;
+}
+function vPet(p) {
+  if (!p) return gone(); const d = DATA[p.sp].find(x => x.b === p.b);
+  return `<section class="wrap page narrow"><a class="tl" href="#me">내 기록</a><h1>${esc(p.n || '아이 정보')}</h1><form data-f="pet" data-id="${p.id}"><label class="fld">이름<input class="inp" id="n-n" maxlength="14" value="${esc(p.n)}"></label>${petFields(p, p.sp)}<label class="fld">먹고 있는 약이나 앓는 병<input class="inp" name="meds" maxlength="120" value="${esc(p.meds)}"></label><label class="fld">알레르기<input class="inp" name="alg" maxlength="80" value="${esc(p.alg)}"></label><label class="fld">다니는 병원 전화<input class="inp" name="tel" inputmode="tel" maxlength="16" value="${esc(p.tel)}" placeholder="급할 때 바로 누를 수 있어요"></label><button class="btn">저장</button></form>${d ? `<h2 class="mt">${esc(d.b)}에게 자주 보고되는 질환</h2>${risks(d)}` : ''}<p class="row2 mt"><button type="button" class="tl" data-a="rmpet" data-v="${p.id}">이 아이 정보 지우기</button><a class="tl" href="#farewell">아이를 떠나보냈어요</a></p></section>`;
+}
+
+/* ───────── 알아보기 ───────── */
+function risks(d) { return `<ul class="risks">${d.r.map(r => { const c = condOf(r[0]); return `<li><details${c ? '' : ' class="no"'}><summary><b>${esc(r[0])}</b><span>${esc(r[1])}</span></summary>${c ? `<dl><dt>병원에서 확인하는 방법</dt><dd>${c.d}</dd><dt>치료와 관리</dt><dd>${c.t}</dd></dl>` : ''}</details></li>`; }).join('')}</ul><p class="askbox"><b>병원에서 물어볼 것</b>${esc(d.a)}</p><p class="hint">품종에서 자주 보고되는 경향이며, 아직 수의사 감수를 받지 않은 자료입니다.</p>`; }
+let bSp = 'dog', bQ = '', bPick = null;
+const norm = t => t.replace(/[\s·()]/g, '').toLowerCase();
+function breedBox() {
+  const d = bPick && DATA[bSp].find(x => x.b === bPick);
+  const seg = `<div class="segs two-s" role="group" aria-label="종 고르기"><button type="button" data-a="bsp" data-v="dog" aria-pressed="${bSp === 'dog'}">강아지 ${DATA.dog.length}종</button><button type="button" data-a="bsp" data-v="cat" aria-pressed="${bSp === 'cat'}">고양이 ${DATA.cat.length}종</button></div>`;
+  if (d) return `${seg}<button type="button" class="tl" data-a="bback">다른 품종 보기</button><h3 class="bn">${esc(d.b)}</h3><p class="hint">${d.m}, 기대 수명 ${d.l}</p>${risks(d)}`;
+  return `${seg}<input class="inp" id="b-q" value="${esc(bQ)}" placeholder="품종 이름" aria-label="품종 이름으로 찾기" autocomplete="off"><div class="blist" tabindex="0">${breedRows()}</div>`;
+}
+const breedRows = () => { const r = DATA[bSp].filter(d => !bQ || norm(d.b).includes(norm(bQ))); return r.map(d => `<button type="button" data-a="bpick" data-v="${esc(d.b)}"><b>${esc(d.b)}</b><small>${esc(d.r.map(x => x[0]).slice(0, 2).join(', '))}</small></button>`).join('') || '<p class="hint">그 이름은 아직 없어요. 비슷한 이름으로 찾아보세요.</p>'; };
+let vSp = 'dog';
+const won = n => n.toLocaleString('ko-KR') + '원';
+const PAGES = {
+  breed: () => `<h1>품종마다 조심할 것</h1><p class="lead2">강아지 ${DATA.dog.length}종, 고양이 ${DATA.cat.length}종에서 자주 보고되는 질환과 병원에서 물어볼 질문입니다.</p><div class="bbox" id="bbox">${breedBox()}</div>`,
+  vaccine: () => `<h1>예방접종</h1><p class="lead2">접종은 품종이 아니라 종과 나이로 정합니다.</p><div class="segs two-s" role="group" aria-label="종 고르기"><button type="button" data-a="vsp" data-v="dog" aria-pressed="${vSp === 'dog'}">강아지</button><button type="button" data-a="vsp" data-v="cat" aria-pressed="${vSp === 'cat'}">고양이</button></div>
+    <div class="vlist">${VAX[vSp].rows.map(r => `<div><h2>${esc(r[0])}<em class="${r[1]}">${r[1] === 'core' ? '필수' : '선택'}</em></h2><p>${esc(r[2])}</p><p>${esc(r[3])}</p></div>`).join('')}</div><p class="hint">${esc(VAX[vSp].src)}</p>
+    <h2 class="mt">맞고 나서 살펴볼 것</h2><dl class="facts wide"><div><dt>30분까지</dt><dd>병원에 머무르며 지켜봅니다. 급한 반응은 이때 가장 많이 나타납니다.</dd></div><div><dt>2시간까지</dt><dd>집에 와서도 곁에서 지켜봅니다.</dd></div><div><dt>그날</dt><dd>격한 운동과 목욕은 피합니다. 조금 처지는 것은 흔합니다.</dd></div><div><dt>며칠 뒤</dt><dd>가려움이나 피부 변화가 천천히 나타나기도 합니다. 날짜를 적어 두세요.</dd></div></dl>
+    <p class="askbox hot"><b>바로 병원에 전화하세요</b>얼굴이나 눈, 입 주위가 부을 때. 반복해서 토하거나 설사할 때. 숨쉬기 힘들어할 때. 잇몸이 창백하고 늘어질 때. 늘 맞던 백신에도 갑자기 반응이 나타날 수 있습니다.</p>`,
+  fees: () => `<h1>진료비</h1><p class="lead2">농림축산식품부가 전국 동물병원 3,950곳을 조사한 금액입니다 (2025년 12월 발표). NOEV가 계산하거나 짐작한 금액은 없습니다.</p>${FEES.map(([c, rows]) => `<h2 class="mt">${esc(c.replace(' · ', '·'))}</h2><div class="ftab"><div class="fh"><span>항목</span><span>평균</span><span>가장 낮은 곳</span><span>가장 높은 곳</span></div>${rows.map(r => `<div><b>${esc(r[0])}</b><span data-l="평균">${won(r[1])}</span><span data-l="낮은 곳">${won(r[2])}</span><span data-l="높은 곳">${won(r[3])}</span></div>`).join('')}</div>`).join('')}
+    <h2 class="mt">조사된 값이 없는 것</h2><p class="lead2">슬개골 같은 수술, 마취, 스케일링과 발치, 중성화, 응급 처치는 공개된 조사값이 없습니다.</p><p class="askbox"><b>병원에서 물어볼 것</b>“예상 비용을 미리 알려주실 수 있나요?” 전신마취 수술처럼 큰 진료는 병원이 예상 비용을 먼저 알려야 합니다 (수의사법 제19조).</p><p class="hint">우리 동네 금액은 <a class="tl" href="https://www.animalclinicfee.or.kr" target="_blank" rel="noopener">동물병원 진료비 공개 시스템</a>에서 시·군·구별로 볼 수 있습니다.</p>`,
+  emergency: () => `<h1>이럴 때는<br>바로 전화하세요.</h1><p class="lead2">하나라도 보이면 지켜보지 말고 동물병원에 전화하세요. 가기 전에 전화하면 병원이 미리 준비할 수 있습니다.</p><ul class="elist">${[...RED, ...Object.values(SYM).flatMap(s => s.red || [])].map(r => `<li>${esc(r.replace(/어요$|해요$|아요$|파래요$|같아요$/, m => m))}${/소변이 거의/.test(r) ? '<small>수컷 고양이는 특히 위험합니다. 소변길이 막힌 것일 수 있습니다.</small>' : /배가 부풀/.test(r) ? '<small>위가 꼬였을 수 있는 급한 신호입니다.</small>' : ''}</li>`).join('')}</ul><div class="acts"><a class="btn yel" href="https://map.kakao.com/link/search/${encodeURIComponent('24시 동물병원')}" target="_blank" rel="noopener">카카오맵에서 24시 병원 찾기</a><a class="btn line" href="https://map.naver.com/p/search/${encodeURIComponent('24시 동물병원')}" target="_blank" rel="noopener">네이버 지도에서 찾기</a></div>
+    <h2 class="mt">오늘 안에 연락할 것</h2><p class="lead2">하루 넘게 먹지 않을 때, 토하거나 설사하기를 되풀이할 때, 물도 마시지 못할 때, 발을 디디지 못할 때, 눈을 뜨지 못할 때. 어린 아이와 나이 든 아이, 앓는 병이 있는 아이는 더 일찍 연락하세요.</p><p class="hint">미국동물병원협회(AAHA), 미국수의사회(AVMA), Banfield, Merck 수의학 매뉴얼의 보호자 안내를 바탕으로 정리했습니다. 여기 없는 모습이라도 걱정되면 전화하세요.</p>`,
+  farewell: () => `<h1>서두르지 않으셔도 됩니다.</h1><p class="lead2">오늘 안에 다 하지 않아도 괜찮습니다. 나중에 곤란하지 않도록 알아두실 것만 적었습니다.</p><h2 class="mt">법으로 정해진 방법은 세 가지입니다</h2><dl class="facts wide"><div><dt>장묘 시설</dt><dd>등록된 동물장묘업체에서 화장 등을 합니다. 등록 업체인지 국가동물보호정보시스템에서 확인하세요.</dd></div><div><dt>동물병원</dt><dd>병원에 맡겨 의료폐기물로 처리합니다.</dd></div><div><dt>종량제 봉투</dt><dd>법으로 허용된 방법입니다. 받아들이기 어려우시다면 다른 방법을 고르셔도 됩니다.</dd></div></dl><p class="lead2">마당이나 산에 묻는 것은 내 땅이라도 금지되어 있습니다.</p><h2 class="mt">등록한 아이라면</h2><p class="lead2">떠난 날부터 30일 안에 말소신고를 해야 합니다. 정부24나 시·군·구청에서 할 수 있습니다.</p><p class="row2"><a class="tl" href="https://www.animal.go.kr" target="_blank" rel="noopener">국가동물보호정보시스템</a><a class="tl" href="https://www.gov.kr" target="_blank" rel="noopener">정부24</a></p>`,
+  guide: () => `<h1>알아보기</h1><p class="lead2">급하지 않을 때 한 번 봐 두세요.</p>`,
+  links: () => `<h1>공식 사이트</h1><p class="lead2">등록, 진료비, 제도는 여기에서 확인하세요.</p><div class="lks">${LINKS.flatMap(g => g[1]).map(l => `<a href="${l[0]}" target="_blank" rel="noopener"><b>${esc(l[1])}</b><span>${esc(l[2])}</span></a>`).join('')}</div>`
+};
+
+/* ───────── 화면 바꾸기 ───────── */
+const view = $('#view'), home = $('#home');
+const go = h => { if (location.hash.slice(1) === h) render(); else location.hash = h; };
+let urg = null;
+function render(focus = true) {
+  const h = decodeURIComponent(location.hash.slice(1)); let html = null, t = '';
+  closeBig();
+  if (h === 'ask') { html = urg ? urgent(urg) : vAsk(); t = '정리하기'; if (!D) return; }
+  else if (h.startsWith('card-')) { html = vCard(epOf(h.slice(5))); t = '한 장 정리'; }
+  else if (h === 'me') { html = vMe(); t = '내 기록'; }
+  else if (h.startsWith('pet-')) { html = vPet(petOf(h.slice(4))); t = '아이 정보'; }
+  else if (PAGES[h]) { html = `<section class="wrap page info">${PAGES[h]()}<nav class="more" aria-label="다른 안내">${[['breed', '품종마다 조심할 것'], ['vaccine', '예방접종'], ['fees', '진료비'], ['emergency', '급한 신호'], ['links', '공식 사이트']].filter(x => x[0] !== h).map(x => `<a href="#${x[0]}">${x[1]}</a>`).join('')}</nav></section>`; t = { breed: '품종', vaccine: '예방접종', fees: '진료비', emergency: '급한 신호', farewell: '떠나보낸 뒤', links: '공식 사이트', guide: '알아보기' }[h]; }
+  document.body.dataset.v = html === null ? 'home' : h.split('-')[0];
+  document.title = t ? `${t} | NOEV` : TITLE;
+  home.hidden = html !== null; view.hidden = html === null; view.innerHTML = html || '';
+  $$('.hdr nav a').forEach(a => a.hash.slice(1) === h ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  if (html === null) { heroNow(); window.noevMeasure?.(); const el = h && document.getElementById(h); scrollTo(0, el ? el.getBoundingClientRect().top + scrollY - 76 : 0); }
+  else { if (h === 'ask' && !urg && !D.ask) nextUI(); scrollTo(0, 0); if (focus) { const q = $('#qh', view); q && q.focus({ preventScroll: true }); } const d = $('#n-b'); }
+}
+const TITLE = document.title;
+const keepScroll = f => { const y = scrollY; f(); scrollTo(0, y); };
+function heroNow() {
+  const b = $('#now'); const live = S.eps.filter(e => !e.done);
+  b.innerHTML = S.draft ? `<div class="check"><h2>정리하다 만 것이 있어요.</h2><div class="opts"><button type="button" class="opt" data-a="resume">이어서 하기</button><button type="button" class="opt" data-a="drop">새로 시작하기</button></div></div>` : live.length ? checkBox(live[0]) : '';
+  b.hidden = !b.innerHTML; $('#me-n').hidden = !live.length;
+}
+let hSp = S.pets[0]?.sp || 'dog';
+function heroSp() { $$('#hero-sp button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === hSp)); $('#hero-sym').innerHTML = Object.entries(SYM).map(([k, s]) => `<button type="button" class="opt" data-a="start" data-v="${k}">${s.n}</button>`).join(''); $('.hero').dataset.sp = hSp; }
+function closeBig() { const b = $('#big'); if (!b.hidden) { b.hidden = true; b.innerHTML = ''; document.body.classList.remove('locked'); } }
+async function shrink(f) { const u = URL.createObjectURL(f), i = new Image(); await new Promise((r, j) => { i.onload = r; i.onerror = j; i.src = u; }); const k = Math.min(1, 720 / Math.max(i.width, i.height)), c = document.createElement('canvas'); c.width = i.width * k; c.height = i.height * k; c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); URL.revokeObjectURL(u); return c.toDataURL('image/jpeg', .72); }
+const curEp = () => epOf(location.hash.slice(6));
+
+const ACT = {
+  start: b => begin(b.dataset.v, hSp), hsp: b => { hSp = b.dataset.v; heroSp(); },
+  whichpet: b => { D.pet = b.dataset.v || null; D.ask = false; keep(); dir = 1; render(); },
+  back: () => { if (D.ask) { confirmLeave(); go(''); } else move(-1); }, next: () => move(1), finish,
+  red: b => { D.red = urg = b.dataset.v; keep(); render(); }, unred: () => { urg = null; D.red = null; render(); }, redgo: () => { urg = null; move(1); },
+  since: b => { D.sinceT = b.dataset.v; D.onset = shift(+b.dataset.n); auto(b); },
+  pick: b => {
+    const { k, v, m } = b.dataset, set = (o, key) => { if (m) { const a = o[key] = [].concat(o[key] || []), i = a.indexOf(v), none = /모르겠음|^없음$|평소와 같음|멀쩡함/; if (i >= 0) a.splice(i, 1); else { if (none.test(v)) a.length = 0; else { const j = a.findIndex(x => none.test(x)); if (j >= 0) a.splice(j, 1); } a.push(v); } } else o[key] = v; };
+    k.startsWith('det.') ? set(D.det, k.slice(4)) : set(D, k);
+    if (m) { const cur = [].concat(k.startsWith('det.') ? D.det[k.slice(4)] : D[k]); if (k === 'recent') keepScroll(() => { keep(); render(false); }); else $$(`[data-k="${k}"]`).forEach(x => x.setAttribute('aria-pressed', cur.includes(x.dataset.v))); nextUI(); } else auto(b);
+  },
+  daily: b => { D.daily[b.dataset.k] = b.dataset.v; $$('button', b.parentNode).forEach(x => x.setAttribute('aria-pressed', x === b)); },
+  sex: b => { const o = D && location.hash === '#ask' ? (D.np = D.np || {}) : petOf(location.hash.slice(5)); o.sex = b.dataset.v; $$('[data-a=sex]').forEach(x => x.setAttribute('aria-pressed', x === b)); },
+  rmph: b => { D.photos.splice(+b.dataset.v, 1); keep(); render(false); },
+  big: () => big(curEp()), nobig: closeBig,
+  img: async b => { const e = curEp(); b.disabled = true; try { const bl = await toImage(e); if (!await saveFile(bl, `NOEV_${(petOf(e.pet)?.n || '정리').replace(/[^\w가-힣]/g, '')}_${e.made}.png`)) showImg(bl); else toast('이미지를 저장했어요.'); } finally { b.disabled = false; } },
+  copy: () => copy(asText(curEp())),
+  rmq: b => { const e = curEp(); e.qs.splice(+b.dataset.v, 1); save(); keepScroll(() => render(false)); },
+  check: b => { const e = epOf(b.dataset.e), i = e.days.findIndex(x => x.d === iso()); i >= 0 ? e.days[i].v = b.dataset.v : e.days.push({ d: iso(), v: b.dataset.v }); save(); location.hash === '#me' ? keepScroll(() => render(false)) : heroNow(); },
+  done: b => { epOf(b.dataset.e).done = true; save(); toast('다행이에요. 이 기록은 지난 정리에 남겨 둘게요.'); location.hash === '#me' ? render(false) : heroNow(); },
+  visit: () => { const e = curEp(), b = $('#big'); b.innerHTML = `<form class="big-in" data-f="visit"><button type="button" class="ghost" data-a="nobig">닫기</button><h1>다녀오셨어요?</h1><p class="lead2">들은 말을 그대로 적어 두면 다음에 다른 병원에 가도 이어서 설명할 수 있어요.</p><label class="fld">수의사가 한 말<textarea class="inp" name="t" rows="3" maxlength="300">${esc(e.visit?.t)}</textarea></label><label class="fld">받은 약<input class="inp" name="m" maxlength="100" value="${esc(e.visit?.m)}"></label><label class="fld">다음에 오라는 날<input class="inp" type="date" name="d" min="${iso()}" value="${e.visit?.d || ''}"></label><button class="btn">저장</button></form>`; b.hidden = false; document.body.classList.add('locked'); },
+  del: () => twice('del', '한 번 더 누르면 지워집니다.', () => { S.eps = S.eps.filter(x => x !== curEp()); save(); go('me'); }),
+  rmpet: b => twice('rmpet', '한 번 더 누르면 이 아이와 정리한 기록이 지워집니다.', () => { S.pets = S.pets.filter(p => p.id !== b.dataset.v); S.eps = S.eps.filter(e => e.pet !== b.dataset.v); S.plan = S.plan.filter(x => x.pet !== b.dataset.v); save(); go('me'); }),
+  wipe: () => twice('wipe', '한 번 더 누르면 모든 기록이 지워지고 되돌릴 수 없습니다.', () => { S = { v: 2, pets: [], eps: [], plan: [], draft: null }; save(); render(); }),
+  newpet: () => { const b = $('#big'); b.innerHTML = `<div class="big-in"><button type="button" class="ghost" data-a="nobig">닫기</button><h1>어떤 아이인가요?</h1><div class="opts"><button type="button" class="opt" data-a="addpet" data-v="dog">강아지</button><button type="button" class="opt" data-a="addpet" data-v="cat">고양이</button></div></div>`; b.hidden = false; document.body.classList.add('locked'); },
+  addpet: b => { const p = { id: uid(), sp: b.dataset.v }; S.pets.push(p); save(); go('pet-' + p.id); },
+  pdone: b => { const x = S.plan.find(p => p.id === b.dataset.v); if (x.r) { const d = day(x.d), want = d.getDate(); do { d.setDate(1); d.setMonth(d.getMonth() + +x.r); d.setDate(Math.min(want, new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate())); } while (iso(d) <= iso()); x.d = iso(d); toast(`다음은 ${md(x.d)}입니다.`); } else S.plan = S.plan.filter(p => p !== x); save(); keepScroll(() => render(false)); },
+  resume: () => { D = S.draft; urg = null; at = D.at || 0; go('ask'); }, drop: () => { confirmLeave(); heroNow(); },
+  export: async () => { const bl = new Blob([JSON.stringify({ ...S, draft: null }, null, 1)], { type: 'application/json' }); if (!await saveFile(bl, `NOEV_기록_${iso()}.json`)) copy(JSON.stringify(S)); else toast('파일로 보관했어요.'); },
+  bsp: b => { bSp = b.dataset.v; bPick = null; bQ = ''; redrawB(); }, bpick: b => { bPick = b.dataset.v; redrawB(); }, bback: () => { bPick = null; redrawB(); }, vsp: b => { vSp = b.dataset.v; keepScroll(() => render(false)); },
+  fee: b => feeBar(+b.dataset.v)
+};
+const redrawB = () => $$('.bbox').forEach(x => { x.innerHTML = breedBox(); });
+let tw = {}; function twice(k, msg, f) { if (tw[k] > Date.now()) { tw = {}; f(); } else { tw[k] = Date.now() + 4000; toast(msg); } }
+function auto(b) { $$('.opt', b.parentNode).forEach(x => x.setAttribute('aria-pressed', x === b)); keep(); const a0 = at, d0 = D; setTimeout(() => { if (D === d0 && at === a0 && location.hash === '#ask') move(1); }, 190); }
+
+document.addEventListener('click', ev => { const b = ev.target.closest('[data-a]'); if (b && ACT[b.dataset.a]) { ACT[b.dataset.a](b); } });
+document.addEventListener('submit', ev => {
+  const f = ev.target.closest('[data-f]'); if (!f) return; ev.preventDefault(); const g = n => f.elements[n]?.value.trim() || '';
+  if (f.dataset.f === 'addq') { if (!g('q')) return; const e = curEp(); e.qs.push(/[?？.]$/.test(g('q')) ? g('q') : g('q') + '?'); save(); keepScroll(() => render(false)); }
+  if (f.dataset.f === 'plan') { S.plan.push({ id: uid(), t: g('t'), d: g('d'), r: g('r'), pet: g('p') || S.pets[0].id }); save(); keepScroll(() => render(false)); toast('일정을 적어 두었어요. 알림은 달력에 넣으면 받을 수 있어요.'); }
+  if (f.dataset.f === 'pet') { const p = petOf(f.dataset.id); readPet(p); ['meds', 'alg', 'tel'].forEach(k => p[k] = g(k)); save(); toast('저장했어요.'); go('me'); }
+  if (f.dataset.f === 'visit') { const e = curEp(); e.visit = { t: g('t'), m: g('m'), d: g('d'), on: iso() }; S.plan = S.plan.filter(x => x.ep !== e.id); if (g('d')) S.plan.push({ id: uid(), ep: e.id, t: '다시 진료', d: g('d'), r: '', pet: e.pet }); if (g('m')) { const p = petOf(e.pet); if (p && !(p.meds || '').includes(g('m'))) p.meds = [p.meds, g('m')].filter(Boolean).join(', '); } save(); render(false); toast('적어 두었어요.'); }
+});
+document.addEventListener('input', ev => { if (ev.target.id === 'b-q') { bQ = ev.target.value; $('.blist', ev.target.parentNode).innerHTML = breedRows(); } });
+document.addEventListener('change', async ev => {
+  const t = ev.target;
+  if (t.id === 'w-date' && t.value && t.value <= iso()) { D.onset = t.value; D.sinceT = '날짜'; keep(); $$('[data-a=since]').forEach(x => x.setAttribute('aria-pressed', false)); nextUI(); }
+  if (t.dataset.rd) { (D.rd = D.rd || {})[t.dataset.rd] = t.value && t.value <= iso() ? t.value : ''; keep(); }
+  if (t.id === 'w-ph') { keep(); for (const f of [...t.files].slice(0, 3 - D.photos.length)) { try { D.photos.push(await shrink(f)); } catch (e) { toast('이 사진은 열 수 없어요. 다른 사진을 골라 주세요.'); } } keep(); keepScroll(() => render(false)); }
+  if (t.id === 'imp' && t.files[0]) { try { const r = JSON.parse(await t.files[0].text()); if (r.v !== 2 || !Array.isArray(r.pets) || !Array.isArray(r.eps)) throw 0; const has = a => x => !S[a].some(y => y.id === x.id); ['pets', 'eps', 'plan'].forEach(a => S[a].push(...(r[a] || []).filter(has(a)))); save(); render(); toast('불러왔어요.'); } catch (e) { toast('NOEV에서 보관한 파일이 아니에요.'); } }
+});
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape') closeBig(); if (ev.key === 'Enter' && ev.target.matches?.('.ask input.inp')) { ev.preventDefault(); move(1); } });
+addEventListener('hashchange', () => { if (location.hash !== '#ask') { urg = null; if (D && document.body.dataset.v === 'ask') keep(); } render(); });
+
+/* ───────── 첫 화면: 진료비 막대 ───────── */
+const FB = [['강아지 종합백신', 26337, 7500, 60000, 'dog'], ['고양이 종합백신', 39478, 8000, 75000, 'cat'], ['초진 진찰료', 10520, 1000, 61000, 'dog'], ['엑스레이', 46917, 10000, 250000, 'cat'], ['초음파', 65610, 10000, 325000, 'dog']];
+function feeBar(i) {
+  const [n, a, l, h, sp] = FB[i], t = Math.min(.9, Math.max(.1, (a - l) / (h - l))), r = $('.rng');
+  $('.fsel').innerHTML = FB.map((f, j) => `<button type="button" class="opt" data-a="fee" data-v="${j}" aria-pressed="${i === j}">${f[0]}</button>`).join('');
+  $('.av', r).style.transform = `translateX(${t * 100}%)`; $('.fill', r).style.transform = `scaleX(${t})`; $('.av span', r).textContent = '평균 ' + won(a); $('.av i', r).innerHTML = MARKS[sp];
+  const m = $$('.mm b', r); m[0].textContent = won(l); m[1].textContent = won(h); const x = h / l; $('.fx').textContent = `${n}, 가장 비싼 곳은 가장 싼 곳의 ${x % 1 ? x.toFixed(1) : x}배입니다.`;
+}
+heroSp(); feeBar(0); redrawB(); render(false);
+
+/* 스크롤 장면. 화면 위치를 부드럽게 따라가서 휠 한 칸에 장면이 뛰지 않는다. */
+(() => {
+  const root = document.documentElement, X = [.14, .38, .62, .86], cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), seg = (p, a, b) => cl((p - a) / (b - a)), sm = t => t * t * (3 - 2 * t);
+  const story = $('.story'), stage = $('.stage'), caps = $$('.cap'), trk = $('.trk'), dots = $$('.dot'), ents = $$('.ent'), dog = $('.s-dog'), arc = $('.arc'), ap = $('.arc path'), al = $('.arcl'), rep = $('.rep');
+  const K = [[0, -.04], [.07, X[0]], [.1, X[0]], [.18, X[1]], [.225, X[1]], [.295, X[2]], [.34, X[2]], [.42, X[3]], [.69, X[3]], [.8, 1.18]], B = [[-.1, .11], [.14, .46], [.49, .68], [.745, 2]];
+  let W, H, top0, len, dw, R, cur = scrollY, vel = 0, last = 0, raf = 0, calm = root.classList.contains('calm');
+  function measure() {
+    if (home.hidden) return; W = stage.clientWidth; H = stage.clientHeight; const o = story.getBoundingClientRect(); top0 = o.top + scrollY; len = o.height - H; dw = dog.offsetWidth; const LY = H * .66, h = Math.min(94, H * .11);
+    dots.forEach((d, i) => d.style.left = X[i] * W + 'px'); ents.forEach((e, i) => e.style.left = X[i] * W - e.offsetWidth / 2 + 'px');
+    R = X.map(x => [(.5 - x) * W * .8, -H * .2]); const a = X[0] * W, b = X[3] * W; arc.setAttribute('width', W); arc.setAttribute('height', H);
+    ap.setAttribute('d', `M${a} ${LY - 24} C${a + W * .1} ${LY - h * 1.5},${b - W * .1} ${LY - h * 1.5},${b} ${LY - 24}`); al.style.left = '50%'; al.style.top = LY - h * 1.13 - 5 + 'px';
+  }
+  function draw() {
+    document.body.classList.toggle('scrolled', scrollY > 20); if (home.hidden || calm || !W) return;
+    const p = cl((cur - top0) / len); if (cur < top0 - H || cur > top0 + len + H) return;
+    caps.forEach((c, i) => { const o = sm(Math.min(seg(p, B[i][0], B[i][0] + .035), 1 - seg(p, B[i][1], B[i][1] + .03))); c.style.opacity = o; c.style.transform = `translateY(${(1 - o) * 14}px)`; c.style.visibility = o ? 'visible' : 'hidden'; });
+    let n = 0; while (n < K.length - 2 && p > K[n + 1][0]) n++; const cx = W * (K[n][1] + (K[n + 1][1] - K[n][1]) * sm(seg(p, K[n][0], K[n + 1][0]))), stop = K[n][1] === K[n + 1][1], scr = stop && n > 1 && p < .48, sit = stop && !scr;
+    dog.classList.toggle('scr', scr); [!stop, scr, sit].forEach((v, i) => dog.children[i].style.visibility = v ? 'visible' : 'hidden'); dog.style.transform = `translate3d(${cx - dw / 2}px,0,0) scaleX(-1)`; dog.style.opacity = 1 - seg(p, .77, .8);
+    const a = Math.sin(cx / 17) * 15 * cl(Math.abs(vel) / 260); $('.lf', dog).style.transform = `rotate(${a}deg)`; $('.lb', dog).style.transform = `rotate(${-a}deg)`;
+    const gone = 1 - sm(seg(p, .69, .74)); trk.style.opacity = gone;
+    X.forEach((x, i) => { const on = sm(cl((cx - x * W + 46) / 46)), m = sm(seg(p, .69, .78)); dots[i].style.transform = `scale(${on})`; dots[i].style.opacity = gone; ents[i].style.transform = `translate3d(${R[i][0] * m}px,${R[i][1] * m + (1 - on) * 12}px,0)`; ents[i].style.opacity = on * (1 - seg(m, .05, .55)); });
+    const s = sm(seg(p, .49, .6)); ap.style.strokeDashoffset = 1 - s; ap.style.opacity = (s ? 1 : 0) * gone; al.style.opacity = seg(p, .58, .62) * (1 - seg(p, .68, .72));
+    const r = sm(seg(p, .73, .85)); rep.style.opacity = sm(seg(p, .745, .8)); rep.style.transform = `translate3d(0,${(1 - r) * 90}px,0) scale(${.95 + .05 * r})`; rep.style.visibility = p > .73 ? 'visible' : 'hidden';
+  }
+  function loop(t) { const dt = Math.min(50, t - last || 16); last = t; const d = scrollY - cur, st = Math.abs(d) > innerHeight * 2.2 ? d : d * (1 - Math.exp(-dt / 90)); cur += st; vel += (st / dt * 1000 - vel) * .25; if (Math.abs(scrollY - cur) < .3 && Math.abs(vel) < 4) { cur = scrollY; vel = 0; draw(); raf = 0; return; } draw(); raf = requestAnimationFrame(loop); }
+  const kick = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(loop); } };
+  addEventListener('scroll', kick, { passive: true });
+  window.noevMeasure = () => { measure(); cur = scrollY; draw(); }; addEventListener('resize', noevMeasure); document.fonts?.ready.then(noevMeasure); addEventListener('load', noevMeasure);
+
+  function reveal() {
+    if (calm || root.classList.contains('rv') || !('IntersectionObserver' in window)) return; root.classList.add('rv');
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .2, rootMargin: '0px 0px -6% 0px' }), see = (e, c, i) => { if (c) e.classList.add(c); if (i !== undefined) e.style.setProperty('--i', i); io.observe(e); };
+    $$('#home .h2').forEach(h => { if (!$('.r-line', h)) h.innerHTML = h.innerHTML.split(/<br\s*\/?>/).map((t, i) => `<span class="r-line" style="--i:${i}"><span>${t}</span></span>`).join(''); io.observe(h); });
+    $$('#home .sub').forEach(e => see(e, 'r-up', 1)); $$('.uses article').forEach((e, i) => see(e, 'r-up', i)); see($('#home .bbox'), 'r-up', 1); see($('.demo')); see($('.days')); see($('.rng')); see($('.fx'), 'r-up', 1); $$('.faq details').forEach((e, i) => see(e, 'r-up', Math.min(i, 3)));
+    const pl = $('.pals'); [...pl.children].forEach((p, i) => p.style.setProperty('--i', i)); see(pl); see($('.end .btn'), 'r-up', 2);
+  }
+  /* 브라우저의 부드러운 스크롤이 꺼진 기기에서, 움직임을 켰을 때만 휠을 이어서 굴린다 */
+  let to = 0, on = 0, pos = 0, lt = 0; const sysCalm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const inner = (e, dy) => { for (let n = e.target; n && n !== document.body; n = n.parentElement) { if (n.scrollHeight > n.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(n).overflowY)) return true; } return false; };
+  const roll = t => { const dt = Math.min(50, t - lt); lt = t; if (Math.abs(scrollY - pos) > 3) { on = 0; return; } pos += (to - pos) * (1 - Math.exp(-dt / 85)); if (Math.abs(to - pos) < .5) { scrollTo(0, to); on = 0; return; } scrollTo(0, pos); requestAnimationFrame(roll); };
+  addEventListener('wheel', e => { if (!sysCalm || calm || e.ctrlKey || e.shiftKey || document.body.classList.contains('locked')) return; const dy = e.deltaMode === 1 ? e.deltaY * 33 : e.deltaY; if (Math.abs(dy) < 60 || inner(e, dy)) return; e.preventDefault(); if (!on) to = pos = scrollY; to = cl(to + dy, 0, root.scrollHeight - innerHeight); if (!on) { on = 1; lt = performance.now(); requestAnimationFrame(roll); } }, { passive: false });
+
+  const mb = $$('.motion'), label = () => mb.forEach(b => b.textContent = calm ? (b.classList.contains('onlycalm') ? '움직이는 장면으로 보기' : '움직임 켜기') : '움직임 끄기'); label();
+  const flip = () => { calm = !calm; try { localStorage.setItem('noev-motion', calm ? 'off' : 'on'); } catch (e) { } root.classList.toggle('calm', calm); if (calm) { root.classList.remove('rv'); $$('.cap,.rep').forEach(e => e.removeAttribute('style')); } label(); reveal(); noevMeasure(); toast(calm ? '움직임을 껐어요.' : '움직임을 켰어요.'); };
+  mb.forEach(b => b.onclick = flip);
+  $('[data-top]').onclick = e => { e.preventDefault(); scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }); };
+  reveal(); noevMeasure();
+})();
+
+</script><script>if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js')</script></body></html>

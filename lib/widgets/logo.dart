@@ -19,7 +19,7 @@ class PetMark extends StatelessWidget {
       this.eye = T.yellow});
   @override
   Widget build(BuildContext context) => CustomPaint(
-      size: Size(height * 134 / 124, height),
+      size: Size(height * (dog ? 158 : 134) / 124, height),
       painter: _LogoPainter(false, dog, color, eye));
 }
 
@@ -34,6 +34,9 @@ class NoevWordmark extends StatelessWidget {
           size: Size(height * 470 / 124, height),
           painter: _LogoPainter(true, false, color, T.yellow)));
 }
+
+/// 강아지의 늘어진 귀. 몸과 같은 계열에서 한 단계 밝은 색이다.
+Color earOf(Color body) => Color.lerp(body, const Color(0xFFF0DEC8), 0.42)!;
 
 class _LogoPainter extends CustomPainter {
   final bool word;
@@ -64,9 +67,12 @@ class _LogoPainter extends CustomPainter {
     ..cubicTo(7, 124, 0, 119, 0, 110)
     ..close();
   static final _dog = Path()
-    ..moveTo(0, 26)
-    ..cubicTo(0, 10, 12, 4, 24, 8)
-    ..cubicTo(36, 4, 46, 14, 44, 27)
+    ..moveTo(1, 57)
+    ..cubicTo(-9, 58, -20, 55, -20, 45)
+    ..cubicTo(-20, 37, -13, 33, -5, 32)
+    ..lineTo(2, 30)
+    ..cubicTo(3, 14, 13, 6, 26, 6)
+    ..cubicTo(39, 6, 46, 15, 46, 28)
     ..cubicTo(50, 24, 56, 22, 62, 22)
     ..cubicTo(88, 22, 106, 40, 106, 66)
     ..lineTo(106, 110)
@@ -78,6 +84,7 @@ class _LogoPainter extends CustomPainter {
     ..lineTo(35, 110)
     ..cubicTo(35, 119, 28, 124, 17.5, 124)
     ..cubicTo(7, 124, 0, 119, 0, 110)
+    ..lineTo(0, 64)
     ..close();
   static final _catTail = Path()
     ..moveTo(95, 61)
@@ -85,6 +92,12 @@ class _LogoPainter extends CustomPainter {
   static final _dogTail = Path()
     ..moveTo(94, 46)
     ..cubicTo(108, 42, 114, 32, 116, 22);
+  static final _ear = Path()
+    ..moveTo(33, 11)
+    ..cubicTo(46, 8, 57, 19, 55, 38)
+    ..cubicTo(54, 50, 44, 52, 40, 43)
+    ..cubicTo(36, 33, 29, 22, 33, 11)
+    ..close();
   static final _o = Path()
     ..moveTo(52, 22)
     ..cubicTo(82, 22, 104, 44, 104, 73)
@@ -135,7 +148,7 @@ class _LogoPainter extends CustomPainter {
   void paint(Canvas c, Size s) {
     final k = s.height / 124;
     c.scale(k);
-    c.translate(0, -2);
+    c.translate(dog ? 24 : 0, -2);
     final f = Paint()..color = color;
     c.drawPath(dog ? _dog : _cat, f);
     c.drawPath(
@@ -145,7 +158,9 @@ class _LogoPainter extends CustomPainter {
           ..style = PaintingStyle.stroke
           ..strokeCap = StrokeCap.round
           ..strokeWidth = dog ? 15 : 14.5);
-    c.drawCircle(const Offset(14, 39), 6, Paint()..color = eye);
+    if (dog) c.drawPath(_ear, Paint()..color = earOf(color));
+    c.drawCircle(dog ? const Offset(15, 27) : const Offset(14, 39), 6,
+        Paint()..color = eye);
     if (!word) return;
     for (final l in [(_o, 141.0), (_e, 256.0), (_v, 363.0)]) {
       c.save();
@@ -176,7 +191,7 @@ class PetPose extends StatelessWidget {
     final sleep = pose == Pose.sleep;
     return ExcludeSemantics(
       child: CustomPaint(
-          size: Size(height * (sleep ? 144 / 54 : 122 / 118), height),
+          size: Size(height * (sleep ? 144 / 54 : (dog ? 142 : 122) / 118), height),
           painter: _PosePainter(pose, dog, color)),
     );
   }
@@ -205,23 +220,26 @@ class _PosePainter extends CustomPainter {
     ..cubicTo(2, 62, 0, 50, 0, 34)
     ..close();
   static final _dogSit = Path()
-    ..moveTo(0, 30)
-    ..cubicTo(-1, 12, 10, 4, 23, 8)
-    ..cubicTo(36, 3, 47, 13, 45, 27)
-    ..lineTo(43, 40)
-    ..cubicTo(64, 50, 86, 78, 86, 106)
-    ..cubicTo(86, 118, 80, 124, 68, 124)
-    ..lineTo(14, 124)
-    ..cubicTo(6, 124, 2, 119, 3, 111)
-    ..lineTo(7, 72)
-    ..cubicTo(2, 62, 0, 50, 0, 34)
+    ..moveTo(1, 57)
+    ..cubicTo(-9, 58, -20, 55, -20, 45)
+    ..cubicTo(-20, 37, -13, 33, -5, 32)
+    ..lineTo(2, 30)
+    ..cubicTo(3, 14, 13, 6, 26, 6)
+    ..cubicTo(39, 6, 46, 15, 46, 28)
+    ..lineTo(46, 42)
+    ..cubicTo(68, 52, 88, 79, 88, 106)
+    ..cubicTo(88, 118, 82, 124, 70, 124)
+    ..lineTo(16, 124)
+    ..cubicTo(8, 124, 4, 119, 5, 111)
+    ..lineTo(8, 78)
+    ..cubicTo(6, 70, 3, 64, 1, 57)
     ..close();
   static final _catSitTail = Path()
     ..moveTo(74, 115)
     ..cubicTo(98, 121, 116, 112, 112, 92);
   static final _dogSitTail = Path()
-    ..moveTo(74, 113)
-    ..cubicTo(92, 116, 104, 108, 106, 96);
+    ..moveTo(76, 114)
+    ..cubicTo(94, 117, 106, 108, 108, 95);
   static final _sleep = Path()
     ..moveTo(2, 106)
     ..lineTo(3, 84)
@@ -246,7 +264,7 @@ class _PosePainter extends CustomPainter {
     final sleep = pose == Pose.sleep;
     final k = s.height / (sleep ? 54 : 118);
     c.scale(k);
-    c.translate(2, sleep ? -70 : -6);
+    c.translate(!sleep && dog ? 22 : 2, sleep ? -70 : -6);
     final f = Paint()..color = color;
     Paint line(Color col, double w) => Paint()
       ..color = col
@@ -259,7 +277,9 @@ class _PosePainter extends CustomPainter {
     } else {
       c.drawPath(dog ? _dogSit : _catSit, f);
       c.drawPath(dog ? _dogSitTail : _catSitTail, line(color, 14.5));
-      c.drawCircle(Offset(14, dog ? 36 : 39), 6, Paint()..color = T.yellow);
+      if (dog) c.drawPath(_LogoPainter._ear, Paint()..color = earOf(color));
+      c.drawCircle(Offset(dog ? 15 : 14, dog ? 27 : 39), 6,
+          Paint()..color = T.yellow);
     }
   }
 

@@ -74,6 +74,41 @@ Pet _bori() {
   );
 }
 
+Pet _kong() {
+  final now = DateTime.now();
+  DateTime ago(int d) => now.subtract(Duration(days: d, hours: 1));
+  return Pet(
+    id: 'p2',
+    name: '콩이',
+    species: Species.dog,
+    breedName: '말티즈',
+    breedConfidence: BreedConfidence.sure,
+    birth: now.subtract(const Duration(days: 1900)),
+    birthPrecision: BirthPrecision.day,
+    vaxHistory: VaxHistory.known,
+    sex: Sex.male,
+    neutered: Tri.yes,
+    vaccines: [
+      VaccineRecord(
+          id: 'v', at: ago(18), name: '종합백신 (DHPPL)', clinic: '다니는 병원', watchDone: true)
+    ],
+    tasks: [
+      CareTask(id: 't1', type: CareType.vaccine, name: '광견병 접종', due: now.add(const Duration(days: 20, hours: 2))),
+    ],
+    allergies: [
+      AllergyRecord(id: 'a', trigger: '닭고기', kind: '식이', status: AllergyStatus.suspected, noticedAt: ago(60)),
+    ],
+    logs: [
+      LogEntry(id: 'l1', at: ago(0), type: LogType.food, text: '반만 먹음'),
+      LogEntry(id: 'l2', at: ago(6), type: LogType.symptom, text: '허리를 긁음'),
+      LogEntry(id: 'l3', at: ago(11), type: LogType.symptom, text: '배를 핥음'),
+      LogEntry(id: 'l5', at: ago(15), type: LogType.symptom, text: '목 뒤를 긁음'),
+      LogEntry(id: 'l4', at: ago(20), type: LogType.weight, num: 3.4, unit: 'kg'),
+      LogEntry(id: 'l6', at: ago(40), type: LogType.weight, num: 3.3, unit: 'kg'),
+    ],
+  );
+}
+
 void main() {
   setUpAll(() async {
     SharedPreferences.setMockInitialValues({});
@@ -171,6 +206,19 @@ void main() {
     store.addQuestion('체중이 줄었는데 어떤 검사가 필요한가요?');
     await shot(t, '42_bigview', wrap(const BigView()));
     await shot(t, '43_guide',
+        wrap(const SubPage(title: '품종 가이드', child: GuideScreen())));
+  });
+
+  testWidgets('홈페이지용 강아지', (t) async {
+    store.pets = [_kong()];
+    store.currentPetId = 'p2';
+    store.loaded = true;
+    shellTab.value = 1;
+    await shot(t, '51_dog_records', const NoevApp());
+    store.addQuestion('긁는 게 접종과 관련이 있을까요?');
+    store.addQuestion('밥을 반만 먹는데 어떤 검사가 필요한가요?');
+    await shot(t, '52_dog_bigview', wrap(const BigView()));
+    await shot(t, '53_dog_guide',
         wrap(const SubPage(title: '품종 가이드', child: GuideScreen())));
   });
 

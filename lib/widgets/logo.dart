@@ -1,0 +1,161 @@
+import 'package:flutter/material.dart';
+import '../theme.dart';
+
+/// NOEV 로고.
+///
+/// 소문자 n 이 그대로 옆모습의 고양이다. 기둥 위가 귀, 오른쪽 끝이 꼬리다.
+/// 강아지는 같은 몸에 접힌 귀와 짧은 꼬리를 단다.
+/// 좌표는 로고 원본(SVG)과 같으므로 여기서 모양을 따로 고치지 않는다.
+class PetMark extends StatelessWidget {
+  final bool dog;
+  final double height;
+  final Color color;
+  final Color eye;
+  const PetMark(
+      {super.key,
+      this.dog = false,
+      this.height = 48,
+      this.color = T.ink,
+      this.eye = T.yellow});
+  @override
+  Widget build(BuildContext context) => CustomPaint(
+      size: Size(height * 134 / 124, height),
+      painter: _LogoPainter(false, dog, color, eye));
+}
+
+class NoevWordmark extends StatelessWidget {
+  final double height;
+  final Color color;
+  const NoevWordmark({super.key, this.height = 30, this.color = T.ink});
+  @override
+  Widget build(BuildContext context) => Semantics(
+      label: 'NOEV',
+      child: CustomPaint(
+          size: Size(height * 470 / 124, height),
+          painter: _LogoPainter(true, false, color, T.yellow)));
+}
+
+class _LogoPainter extends CustomPainter {
+  final bool word;
+  final bool dog;
+  final Color color;
+  final Color eye;
+  _LogoPainter(this.word, this.dog, this.color, this.eye);
+
+  static final _cat = Path()
+    ..moveTo(0, 34)
+    ..lineTo(1, 13)
+    ..cubicTo(1.3, 7, 7, 6, 10, 10)
+    ..lineTo(17, 21)
+    ..lineTo(24, 21)
+    ..lineTo(31, 10)
+    ..cubicTo(34, 6, 40, 7, 40, 13)
+    ..lineTo(40, 30)
+    ..cubicTo(47, 24, 54, 22, 62, 22)
+    ..cubicTo(88, 22, 106, 40, 106, 66)
+    ..lineTo(106, 110)
+    ..cubicTo(106, 119, 99, 124, 89, 124)
+    ..cubicTo(79, 124, 72, 119, 72, 110)
+    ..lineTo(72, 70)
+    ..cubicTo(72, 60, 65, 53, 55, 53)
+    ..cubicTo(44, 53, 35, 60, 35, 71)
+    ..lineTo(35, 110)
+    ..cubicTo(35, 119, 28, 124, 17.5, 124)
+    ..cubicTo(7, 124, 0, 119, 0, 110)
+    ..close();
+  static final _dog = Path()
+    ..moveTo(0, 26)
+    ..cubicTo(0, 10, 12, 4, 24, 8)
+    ..cubicTo(36, 4, 46, 14, 44, 27)
+    ..cubicTo(50, 24, 56, 22, 62, 22)
+    ..cubicTo(88, 22, 106, 40, 106, 66)
+    ..lineTo(106, 110)
+    ..cubicTo(106, 119, 99, 124, 89, 124)
+    ..cubicTo(79, 124, 72, 119, 72, 110)
+    ..lineTo(72, 70)
+    ..cubicTo(72, 60, 65, 53, 55, 53)
+    ..cubicTo(44, 53, 35, 60, 35, 71)
+    ..lineTo(35, 110)
+    ..cubicTo(35, 119, 28, 124, 17.5, 124)
+    ..cubicTo(7, 124, 0, 119, 0, 110)
+    ..close();
+  static final _catTail = Path()
+    ..moveTo(95, 61)
+    ..cubicTo(117, 59, 127.5, 44, 125, 22);
+  static final _dogTail = Path()
+    ..moveTo(94, 46)
+    ..cubicTo(108, 42, 114, 32, 116, 22);
+  static final _o = Path()
+    ..moveTo(52, 22)
+    ..cubicTo(82, 22, 104, 44, 104, 73)
+    ..cubicTo(104, 102, 82, 124, 52, 124)
+    ..cubicTo(22, 124, 0, 102, 0, 73)
+    ..cubicTo(0, 44, 22, 22, 52, 22)
+    ..close()
+    ..moveTo(52, 54)
+    ..cubicTo(41, 54, 34, 62, 34, 73)
+    ..cubicTo(34, 84, 41, 92, 52, 92)
+    ..cubicTo(63, 92, 70, 84, 70, 73)
+    ..cubicTo(70, 62, 63, 54, 52, 54)
+    ..close()
+    ..fillType = PathFillType.evenOdd;
+  static final _e = Path()
+    ..moveTo(52, 22)
+    ..cubicTo(82, 22, 103, 43, 103, 72)
+    ..cubicTo(103, 79, 99, 83, 92, 83)
+    ..lineTo(35, 83)
+    ..cubicTo(38, 92, 46, 96, 56, 96)
+    ..cubicTo(63, 96, 69, 94, 74, 91)
+    ..cubicTo(80, 87, 87, 88, 91, 94)
+    ..cubicTo(95, 100, 94, 106, 88, 111)
+    ..cubicTo(79, 119, 67, 124, 53, 124)
+    ..cubicTo(22, 124, 0, 103, 0, 73)
+    ..cubicTo(0, 44, 22, 22, 52, 22)
+    ..close()
+    ..moveTo(52, 48)
+    ..cubicTo(43, 48, 37, 53, 35, 62)
+    ..lineTo(69, 62)
+    ..cubicTo(67, 53, 61, 48, 52, 48)
+    ..close()
+    ..fillType = PathFillType.evenOdd;
+  static final _v = Path()
+    ..moveTo(2, 42)
+    ..cubicTo(-3, 31, 3, 22, 15, 22)
+    ..cubicTo(23, 22, 29, 26, 32, 34)
+    ..lineTo(53, 84)
+    ..lineTo(74, 34)
+    ..cubicTo(77, 26, 83, 22, 91, 22)
+    ..cubicTo(103, 22, 109, 31, 104, 42)
+    ..lineTo(74, 110)
+    ..cubicTo(70, 119, 63, 124, 53, 124)
+    ..cubicTo(43, 124, 36, 119, 32, 110)
+    ..close();
+
+  @override
+  void paint(Canvas c, Size s) {
+    final k = s.height / 124;
+    c.scale(k);
+    c.translate(0, -2);
+    final f = Paint()..color = color;
+    c.drawPath(dog ? _dog : _cat, f);
+    c.drawPath(
+        dog ? _dogTail : _catTail,
+        Paint()
+          ..color = color
+          ..style = PaintingStyle.stroke
+          ..strokeCap = StrokeCap.round
+          ..strokeWidth = dog ? 15 : 14.5);
+    c.drawCircle(const Offset(14, 39), 6, Paint()..color = eye);
+    if (!word) return;
+    for (final l in [(_o, 141.0), (_e, 256.0), (_v, 363.0)]) {
+      c.save();
+      c.translate(l.$2, 0);
+      c.drawPath(l.$1, f);
+      c.restore();
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _LogoPainter o) =>
+      o.color != color || o.dog != dog || o.eye != eye;
+}

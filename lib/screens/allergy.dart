@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../main.dart';
 import '../models.dart';
+import '../config.dart';
 import '../theme.dart';
 import '../logic/cards.dart';
 import '../data/allergy.dart';
@@ -40,19 +41,19 @@ class _AllergyScreenState extends State<AllergyScreen> {
             elevation: 0,
             scrolledUnderElevation: 0,
             leading: IconButton(
-              icon: const Icon(Icons.arrow_back, color: T.soft, size: 20),
+              icon: const Icon(Icons.arrow_back, color: T.ink, size: 24),
               onPressed: () => Navigator.pop(context),
             ),
             title: const Text('알레르기와 음식',
                 style: TextStyle(
                     fontFamily: T.body,
-                    fontSize: 14.5,
-                    fontWeight: FontWeight.w500,
+                    fontSize: 18,
+                    fontWeight: FontWeight.w700,
                     color: T.ink)),
             titleSpacing: 0,
           ),
           body: ListView(
-            padding: const EdgeInsets.fromLTRB(18, 4, 18, 28),
+            padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
             children: [
               Row(children: [
                 Expanded(child: _tabBtn(0, '우리 아이')),
@@ -88,8 +89,8 @@ class _AllergyScreenState extends State<AllergyScreen> {
         child: Text(label,
             style: TextStyle(
                 fontFamily: T.body,
-                fontSize: 13,
-                fontWeight: on ? FontWeight.w500 : FontWeight.w300,
+                fontSize: 15,
+                fontWeight: on ? FontWeight.w500 : FontWeight.w400,
                 color: on ? Colors.white : T.soft)),
       ),
     );
@@ -109,27 +110,27 @@ class _AllergyScreenState extends State<AllergyScreen> {
             color: T.deep, borderRadius: BorderRadius.circular(T.radiusCard)),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text('${PetLogic.breedLabel(p)}가 잘 겪는 피부 문제',
-              style: T.label.copyWith(color: const Color(0x99DDE8E2))),
+              style: T.label.copyWith(color: T.onInkSoft)),
           const SizedBox(height: 8),
           if (bp == null)
             const Text('품종을 알려주시면 그 품종이 잘 겪는 문제를 보여드릴 수 있어요',
                 style: TextStyle(
-                    fontFamily: T.disp, fontSize: 16, color: Color(0xFFFCFDFA)))
+                    fontFamily: T.disp, fontSize: 17, color: T.onInk))
           else if (!bp.documented)
             Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               const Text('알려진 게 확인되지 않았어요',
                   style: TextStyle(
                       fontFamily: T.disp,
                       fontSize: 17,
-                      color: Color(0xFFFCFDFA))),
+                      color: T.onInk)),
               const SizedBox(height: 8),
               Text(bp.care,
                   style: const TextStyle(
                       fontFamily: T.body,
-                      fontWeight: FontWeight.w300,
-                      fontSize: 12.5,
+                      fontWeight: FontWeight.w400,
+                      fontSize: 15,
                       height: 1.65,
-                      color: Color(0xC7DDE8E2))),
+                      color: T.onInkSoft)),
             ])
           else
             Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -140,38 +141,38 @@ class _AllergyScreenState extends State<AllergyScreen> {
                           padding: const EdgeInsets.symmetric(
                               horizontal: 9, vertical: 4),
                           decoration: BoxDecoration(
-                              color: const Color(0x33DDE8E2),
+                              color: const Color(0x33FFFFFF),
                               borderRadius: BorderRadius.circular(3)),
                           child: Text(c,
                               style: const TextStyle(
                                   fontFamily: T.body,
-                                  fontSize: 12,
-                                  color: Color(0xFFFCFDFA))),
+                                  fontSize: 15,
+                                  color: T.onInk)),
                         ))
                     .toList(),
               ),
               const SizedBox(height: 10),
               Text('이런 모습이 보이면',
-                  style: T.label.copyWith(color: const Color(0x99DDE8E2))),
+                  style: T.label.copyWith(color: T.onInkSoft)),
               const SizedBox(height: 4),
               Text(bp.watch,
                   style: const TextStyle(
                       fontFamily: T.body,
-                      fontWeight: FontWeight.w300,
-                      fontSize: 13,
+                      fontWeight: FontWeight.w400,
+                      fontSize: 15,
                       height: 1.65,
-                      color: Color(0xFFFCFDFA))),
+                      color: T.onInk)),
               const SizedBox(height: 10),
               Text('관리 포인트',
-                  style: T.label.copyWith(color: const Color(0x99DDE8E2))),
+                  style: T.label.copyWith(color: T.onInkSoft)),
               const SizedBox(height: 4),
               Text(bp.care,
                   style: const TextStyle(
                       fontFamily: T.body,
-                      fontWeight: FontWeight.w300,
-                      fontSize: 12.5,
+                      fontWeight: FontWeight.w400,
+                      fontSize: 15,
                       height: 1.65,
-                      color: Color(0xC7DDE8E2))),
+                      color: T.onInkSoft)),
             ]),
         ]),
       ),
@@ -222,7 +223,7 @@ class _AllergyScreenState extends State<AllergyScreen> {
                     Text(s[0],
                         style: const TextStyle(
                             fontFamily: T.body,
-                            fontSize: 14,
+                            fontSize: 16,
                             fontWeight: FontWeight.w500,
                             color: T.ink)),
                     const SizedBox(height: 4),
@@ -262,7 +263,7 @@ class _AllergyScreenState extends State<AllergyScreen> {
           Text('먹는 걸 하나씩 빼보는 방법',
               style: const TextStyle(
                   fontFamily: T.body,
-                  fontSize: 14,
+                  fontSize: 16,
                   fontWeight: FontWeight.w500,
                   color: T.ink)),
           const SizedBox(height: 6),
@@ -299,7 +300,7 @@ class _AllergyScreenState extends State<AllergyScreen> {
                   color: T.teal, shape: BoxShape.circle),
               child: Text('$n',
                   style: const TextStyle(
-                      fontFamily: T.mono, fontSize: 11, color: Colors.white)),
+                      fontFamily: T.mono, fontSize: 14, color: Colors.white)),
             ),
             const SizedBox(width: 11),
             Expanded(
@@ -309,7 +310,7 @@ class _AllergyScreenState extends State<AllergyScreen> {
                     Text(title,
                         style: const TextStyle(
                             fontFamily: T.body,
-                            fontSize: 14,
+                            fontSize: 16,
                             fontWeight: FontWeight.w500,
                             color: T.ink)),
                     const SizedBox(height: 4),
@@ -333,7 +334,7 @@ class _AllergyScreenState extends State<AllergyScreen> {
               child: Text('${a.trigger}  ',
                   style: TextStyle(
                       fontFamily: T.body,
-                      fontSize: 14.5,
+                      fontSize: 16,
                       fontWeight: FontWeight.w500,
                       color: confirmed ? T.stampInk : T.ink)),
             ),
@@ -399,14 +400,14 @@ class _AllergyScreenState extends State<AllergyScreen> {
                       child: Text(a.name,
                           style: const TextStyle(
                               fontFamily: T.body,
-                              fontSize: 14.5,
+                              fontSize: 16,
                               fontWeight: FontWeight.w500,
                               color: T.ink)),
                     ),
                     Text(open ? '−' : '＋',
                         style: TextStyle(
                             fontFamily: T.mono,
-                            fontSize: 13,
+                            fontSize: 15,
                             color: open ? T.teal : T.faint)),
                   ]),
                   const SizedBox(height: 4),
@@ -422,7 +423,9 @@ class _AllergyScreenState extends State<AllergyScreen> {
                     Wrap(
                       children: FoodData.substituteFor(a.name)
                           .map((sub) => InkWell(
-                                onTap: () => _shopSheet('$sub 사료'),
+                                onTap: Features.later
+                                    ? () => _shopSheet('$sub 사료')
+                                    : null,
                                 child: Container(
                                   margin: const EdgeInsets.only(
                                       right: 5, bottom: 5),
@@ -434,7 +437,7 @@ class _AllergyScreenState extends State<AllergyScreen> {
                                   child: Text(sub,
                                       style: const TextStyle(
                                           fontFamily: T.body,
-                                          fontSize: 12,
+                                          fontSize: 15,
                                           color: T.deep)),
                                 ),
                               ))
@@ -469,7 +472,7 @@ class _AllergyScreenState extends State<AllergyScreen> {
       ...AllergyData.switches.map((s) => Padding(
             padding: const EdgeInsets.only(bottom: T.cardGap),
             child: NCard(
-              onTap: () => _shopSheet(s.searchQuery),
+              onTap: Features.later ? () => _shopSheet(s.searchQuery) : null,
               child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -478,11 +481,13 @@ class _AllergyScreenState extends State<AllergyScreen> {
                         child: Text(s.label,
                             style: const TextStyle(
                                 fontFamily: T.body,
-                                fontSize: 14,
+                                fontSize: 16,
                                 fontWeight: FontWeight.w500,
                                 color: T.ink)),
                       ),
-                      const Icon(Icons.arrow_forward, size: 15, color: T.teal),
+                      if (Features.later)
+                        const Icon(Icons.arrow_forward,
+                            size: 20, color: T.ink),
                     ]),
                     const SizedBox(height: 5),
                     Text(s.why, style: T.bodyS),
@@ -497,8 +502,8 @@ class _AllergyScreenState extends State<AllergyScreen> {
             '다만 알레르기 원인을 찾는 중이라면 수의사가 정한 방식을 그대로 따라야 합니다.',
             style: const TextStyle(
                 fontFamily: T.body,
-                fontWeight: FontWeight.w300,
-                fontSize: 12.5,
+                fontWeight: FontWeight.w400,
+                fontSize: 15,
                 height: 1.65,
                 color: T.stampInk)),
       ),
@@ -515,8 +520,8 @@ class _AllergyScreenState extends State<AllergyScreen> {
             '주면 안 되는 것들이에요. 소량으로도 위험할 수 있어 사람 음식은 기본적으로 주지 않는 편이 안전합니다.',
             style: const TextStyle(
                 fontFamily: T.body,
-                fontWeight: FontWeight.w300,
-                fontSize: 12.5,
+                fontWeight: FontWeight.w400,
+                fontSize: 15,
                 height: 1.65,
                 color: T.stampInk)),
       ),
@@ -530,7 +535,7 @@ class _AllergyScreenState extends State<AllergyScreen> {
                     Text(t.name,
                         style: const TextStyle(
                             fontFamily: T.body,
-                            fontSize: 14.5,
+                            fontSize: 16,
                             fontWeight: FontWeight.w500,
                             color: T.stamp)),
                     const SizedBox(height: 5),
@@ -595,7 +600,7 @@ class _AllergyScreenState extends State<AllergyScreen> {
                 hintText: '의심되는 것 (예: 소고기, 특정 백신)',
                 hintStyle: T.sub,
                 filled: true,
-                fillColor: T.card,
+                fillColor: T.appBg,
                 border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(T.radiusBtn),
                     borderSide: const BorderSide(color: T.rule2)),
@@ -609,7 +614,7 @@ class _AllergyScreenState extends State<AllergyScreen> {
                 hintText: '어떤 증상이었나요',
                 hintStyle: T.sub,
                 filled: true,
-                fillColor: T.card,
+                fillColor: T.appBg,
                 border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(T.radiusBtn),
                     borderSide: const BorderSide(color: T.rule2)),
@@ -661,7 +666,7 @@ class _AllergyScreenState extends State<AllergyScreen> {
                       children: [
                         Text(s,
                             style: const TextStyle(
-                                fontFamily: T.body, fontSize: 14, color: T.ink)),
+                                fontFamily: T.body, fontSize: 16, color: T.ink)),
                         Text('제휴', style: T.label),
                       ]),
                 ),

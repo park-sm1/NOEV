@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../main.dart';
 import '../models.dart';
+import '../config.dart';
 import '../theme.dart';
 import '../data/links.dart';
 import '../services/link_service.dart';
@@ -136,7 +137,7 @@ class _PetInfoScreenState extends State<PetInfoScreen> {
     return SubPage(
       title: '${p.name} 생활·등록 정보',
       child: ListView(
-        padding: const EdgeInsets.fromLTRB(18, 4, 18, 28),
+        padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
         children: [
           const Text('모두 선택 입력이에요. 아는 것만 적어도 됩니다.', style: T.fine),
 
@@ -212,13 +213,13 @@ class _PetInfoScreenState extends State<PetInfoScreen> {
               style: T.bodyM,
               decoration: nInput('성격, 겁내는 것, 만지면 싫어하는 곳, 병원이나 시터에게 알릴 점')),
 
-          if (p.species == Species.dog) ..._walkSection(p),
+          if (Features.later && p.species == Species.dog) ..._walkSection(p),
 
           if (error != null) ...[
             const SizedBox(height: 6),
             Text(error!,
                 style: const TextStyle(
-                    fontFamily: T.body, fontSize: 13, color: T.stamp)),
+                    fontFamily: T.body, fontSize: 15, color: T.stamp)),
           ],
           const SizedBox(height: 14),
           NButton('저장', onTap: _save),

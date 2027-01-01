@@ -2,16 +2,12 @@ import 'package:flutter/material.dart';
 import '../main.dart';
 import '../models.dart';
 import '../theme.dart';
-import 'assistant.dart';
 import 'farewell.dart';
-import 'guide.dart';
 import 'legal.dart';
-import 'links.dart';
 import '../services/notification_service.dart';
 import '../services/link_service.dart';
 
-/// 더보기 탭. 도움말과 설정만 둔다.
-/// 아이 정보는 "내 아이", 병원·진료비는 "병원", 미용·쇼핑·보험은 "서비스" 탭에 있다.
+/// 설정. 내 아이 탭에서 연다.
 class MoreScreen extends StatelessWidget {
   const MoreScreen({super.key});
 
@@ -23,26 +19,11 @@ class MoreScreen extends StatelessWidget {
         final p = store.pet!;
 
         return ListView(
-          padding: const EdgeInsets.fromLTRB(18, 12, 18, 28),
+          padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
           children: [
-            const Text('더보기', style: T.h2),
-
-            // ── 도움 ──
-            _group('도움'),
-            _tile(context, Icons.chat_bubble_outline, '무엇이든 물어보기',
-                '${p.name}에 맞춰 답해드려요', const AssistantScreen()),
-            _tile(
-                context,
-                Icons.menu_book_outlined,
-                '품종 가이드',
-                '잘 겪는 질환과 예방접종',
-                const SubPage(title: '품종 가이드', child: GuideScreen())),
-            _tile(context, Icons.link, '연계 사이트',
-                '공공기관 · 쇼핑 · 지도 바로가기', const LinksScreen()),
-
             // ── 알림 ──
             _group('알림'),
-            _toggle('접종 임박 알림', store.notifyVaccine, () async {
+            _toggle('일정 알림 (하루 전 아침 9시)', store.notifyVaccine, () async {
               if (!store.notifyVaccine) {
                 final ok = await NotificationService.requestPermission();
                 if (!ok) return;
@@ -52,7 +33,7 @@ class MoreScreen extends StatelessWidget {
               await store.syncNotifications();
               store.notifyListeners();
             }),
-            _toggle('기록 리마인더 (매일 21시)', store.notifyLog, () async {
+            _toggle('기록 알림 (매일 밤 9시)', store.notifyLog, () async {
               if (!store.notifyLog) {
                 final ok = await NotificationService.requestPermission();
                 if (!ok) return;
@@ -74,7 +55,7 @@ class MoreScreen extends StatelessWidget {
                       const SizedBox(width: 10),
                       const Text('글자 크기',
                           style: TextStyle(
-                              fontFamily: T.body, fontSize: 15, color: T.ink)),
+                              fontFamily: T.body, fontSize: 17, color: T.ink)),
                     ]),
                     const SizedBox(height: 4),
                     Text('눈이 편한 크기로 맞춰보세요', style: T.sub),
@@ -98,20 +79,20 @@ class MoreScreen extends StatelessWidget {
             _row(context, '작별 안내',
                 () => Navigator.push(context,
                     MaterialPageRoute(builder: (_) => const FarewellScreen()))),
-            _row(context, '계정 삭제', () => _delete(context), color: T.stamp),
+            _row(context, '모든 기록 지우기', () => _delete(context), color: T.stamp),
 
             // ── 약관 ──
-            _group('약관'),
+            _group('안내'),
             _row(
                 context,
-                '이용약관',
+                '이용 안내',
                 () => Navigator.push(
                     context,
                     MaterialPageRoute(
                         builder: (_) => const LegalScreen(doc: LegalDoc.terms)))),
             _row(
                 context,
-                '개인정보처리방침',
+                '개인정보 안내',
                 () => Navigator.push(
                     context,
                     MaterialPageRoute(
@@ -119,7 +100,7 @@ class MoreScreen extends StatelessWidget {
                             const LegalScreen(doc: LegalDoc.privacy)))),
 
             const SizedBox(height: 22),
-            const Center(child: Text('NOEV · 노에브 · v0.4', style: T.fine)),
+            const Center(child: Text('NOEV 0.5 시험판', style: T.fine)),
           ],
         );
       },
@@ -129,40 +110,7 @@ class MoreScreen extends StatelessWidget {
   /// 섹션 제목
   Widget _group(String t) => Padding(
         padding: const EdgeInsets.only(top: 22, bottom: 8),
-        child: Text(t, style: T.label),
-      );
-
-  /// 아이콘이 있는 메뉴 항목
-  Widget _tile(BuildContext context, IconData icon, String title, String sub,
-          Widget screen) =>
-      Padding(
-        padding: const EdgeInsets.only(bottom: T.cardGap),
-        child: NCard(
-          onTap: () => Navigator.push(
-              context, MaterialPageRoute(builder: (_) => screen)),
-          child: Row(children: [
-            Container(
-              width: 34,
-              height: 34,
-              decoration:
-                  const BoxDecoration(color: T.wash, shape: BoxShape.circle),
-              child: Icon(icon, size: 17, color: T.teal),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(title,
-                        style: const TextStyle(
-                            fontFamily: T.body, fontSize: 15, color: T.ink)),
-                    const SizedBox(height: 2),
-                    Text(sub, style: T.sub),
-                  ]),
-            ),
-            const Icon(Icons.chevron_right, size: 18, color: T.faint),
-          ]),
-        ),
+        child: Text(t, style: T.h3),
       );
 
   /// 아이콘 없는 단순 항목
@@ -178,7 +126,7 @@ class MoreScreen extends StatelessWidget {
                 Text(label,
                     style: TextStyle(
                         fontFamily: T.body,
-                        fontSize: 15,
+                        fontSize: 17,
                         color: color ?? T.ink)),
                 const Icon(Icons.chevron_right, size: 18, color: T.faint),
               ]),
@@ -202,7 +150,7 @@ class MoreScreen extends StatelessWidget {
           child: Text(label,
               style: TextStyle(
                   fontFamily: T.body,
-                  fontSize: 13,
+                  fontSize: 15,
                   fontWeight: on ? FontWeight.w500 : FontWeight.w400,
                   color: on ? Colors.white : T.soft)),
         ),
@@ -216,10 +164,10 @@ class MoreScreen extends StatelessWidget {
           onTap: () => tap(),
           child: Row(children: [
             Container(
-              width: 34,
-              height: 34,
+              width: 40,
+              height: 40,
               decoration: BoxDecoration(
-                  color: on ? T.wash : T.appBg, shape: BoxShape.circle),
+                  color: on ? T.yellow : T.appBg, shape: BoxShape.circle),
               child: Icon(
                   on
                       ? Icons.notifications_active_outlined
@@ -231,7 +179,7 @@ class MoreScreen extends StatelessWidget {
             Expanded(
               child: Text(label,
                   style: const TextStyle(
-                      fontFamily: T.body, fontSize: 15, color: T.ink)),
+                      fontFamily: T.body, fontSize: 17, color: T.ink)),
             ),
             Text(on ? '켜짐' : '꺼짐',
                 style: T.label.copyWith(color: on ? T.teal : T.faint)),
@@ -260,7 +208,7 @@ class MoreScreen extends StatelessWidget {
             child: SingleChildScrollView(
               child: Text(store.exportText(),
                   style: const TextStyle(
-                      fontFamily: T.mono, fontSize: 11, color: T.soft)),
+                      fontFamily: T.mono, fontSize: 14, color: T.soft)),
             ),
           ),
           const SizedBox(height: 12),
@@ -325,7 +273,7 @@ class MoreScreen extends StatelessWidget {
       builder: (ctx) => Padding(
         padding: const EdgeInsets.all(18),
         child: Column(mainAxisSize: MainAxisSize.min, children: [
-          const Text('계정을 삭제할까요', style: T.h2),
+          const Text('모든 기록을 지울까요?', style: T.h2),
           const SizedBox(height: 10),
           Text('기록과 사진이 모두 삭제되고 되돌릴 수 없어요. 필요하시면 먼저 데이터를 내보내 두세요.',
               style: T.bodyS, textAlign: TextAlign.center),

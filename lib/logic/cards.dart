@@ -28,7 +28,62 @@ class WeightChange {
   WeightChange(this.from, this.to, this.pct, this.days);
 }
 
+/// 접종 뒤에 이어진 비슷한 증상.
+///
+/// 앱은 "접종 뒤에 이 기록이 이어졌다"는 사실만 말한다.
+/// 접종이 원인이라는 뜻이 아니며, 그 판단은 수의사에게 묻는 질문으로 남긴다.
+class LinkedPattern {
+  final VaccineRecord vaccine;
+  final String kind; // 가려움 · 구토와 설사 · 기침 · 걸음 · 기력
+  final List<LogEntry> logs; // 오래된 것부터
+  final int firstDay; // 접종 며칠 뒤에 처음 기록됐는지
+  LinkedPattern(this.vaccine, this.kind, this.logs, this.firstDay);
+
+  /// "종합백신 (FVRCP)" → "종합백신"
+  String get vaccineName => vaccine.name.split(' (').first;
+  String get since => firstDay == 0 ? '접종한 날부터' : '접종 $firstDay일 뒤부터';
+  String get question =>
+      '${vaccine.at.month}월 ${vaccine.at.day}일 $vaccineName 접종 $firstDay일 뒤부터 '
+      '$kind 기록이 ${logs.length}번 있어요. 접종과 관련이 있을까요?';
+}
+
 class PetLogic {
+  // ---------- 이어진 기록 찾기 ----------
+  // 묶는 말과 기간(30일, 2번 이상)은 임의로 정한 값이며 수의사 감수 항목이다.
+  static final _kinds = <String, RegExp>{
+    '가려움': RegExp(r'긁|가려|핥|발진|붉|두드러기|털 ?빠'),
+    '구토와 설사': RegExp(r'구토|토함|토했|설사|묽은'),
+    '기침': RegExp(r'기침|재채기|콧물'),
+    '걸음 이상': RegExp(r'절뚝|절룩|다리를'),
+    '기력 저하': RegExp(r'기력|처짐|늘어져|축 ?처'),
+  };
+
+  static DateTime _day(DateTime d) => DateTime(d.year, d.month, d.day);
+
+  static LinkedPattern? linkedPattern(Pet p, {DateTime? now}) {
+    final t = now ?? DateTime.now();
+    final vs = p.vaccines
+        .where((v) => !v.at.isAfter(t) && t.difference(v.at).inDays <= 60)
+        .toList()
+      ..sort((a, b) => b.at.compareTo(a.at));
+    for (final v in vs) {
+      final end = _day(v.at).add(const Duration(days: 31));
+      final after = logsOf(p, LogType.symptom)
+          .where((l) => !l.at.isBefore(v.at) && l.at.isBefore(end))
+          .toList()
+        ..sort((a, b) => a.at.compareTo(b.at));
+      LinkedPattern? best;
+      for (final k in _kinds.entries) {
+        final hit = after.where((l) => k.value.hasMatch(l.text ?? '')).toList();
+        if (hit.length < 2 || hit.length <= (best?.logs.length ?? 0)) continue;
+        best = LinkedPattern(
+            v, k.key, hit, _day(hit.first.at).difference(_day(v.at)).inDays);
+      }
+      if (best != null) return best;
+    }
+    return null;
+  }
+
   // ---------- 조회 도우미 ----------
   static Breed? breedOf(Species sp, String? name) {
     if (name == null) return null;
@@ -115,6 +170,11 @@ class PetLogic {
     final out = <HomeCard>[];
     void push(HomeCard c) {
       // 넘긴 카드는 다시 띄우지 않는다. 단 1순위 이상 신호는 예외다.
+      // 이미 질문에 담은 신호는 같은 말을 되풀이하지 않는다.
+      if (c.route == 'addQuestion' &&
+          p.questions.any((q) => q.open && q.text == c.payload)) {
+        return;
+      }
       if (c.score < 1000 && (dismissed['${p.id}:${c.type}'] ?? false)) return;
       out.add(c);
     }
@@ -142,6 +202,19 @@ class PetLogic {
     }
 
     // 1순위 · 기록 기반 이상 신호
+    final lp = linkedPattern(p);
+    if (lp != null) {
+      push(HomeCard(
+        type: 'linked:${lp.vaccine.id}',
+        score: 1100,
+        title: '접종 뒤로 ${lp.kind} 기록이\n이어지고 있어요',
+        body: '${lp.vaccine.at.month}월 ${lp.vaccine.at.day}일 ${lp.vaccineName} 접종 뒤 '
+            '${lp.logs.length}번 기록됐어요. 관련이 있는지 수의사에게 물어볼까요?',
+        actionLabel: '질문에 담기',
+        route: 'addQuestion',
+        payload: lp.question,
+      ));
+    }
     final wc = weightChange(p);
     if (wc != null && wc.pct <= -5) {
       push(HomeCard(
@@ -184,7 +257,9 @@ class PetLogic {
         push(HomeCard(
           type: 'visit',
           score: 900,
-          title: '내일 병원에 가요',
+          title: d <= 0 || visits.first.due!.day == now.day
+              ? '오늘 병원에 가요'
+              : '내일 병원에 가요',
           body: '진료 준비 카드를 미리 만들어두면 진료실에서 그대로 보여줄 수 있어요.',
           actionLabel: '준비 카드 만들기',
           route: 'report',
@@ -210,7 +285,7 @@ class PetLogic {
           type: 'due:${t.id}',
           score: 700 - d.toDouble(),
           title: t.name,
-          body: 'D-$d 예정이에요.',
+          body: d == 0 ? '예정일이 다가왔어요.' : '$d일 뒤가 예정일이에요.',
           actionLabel: '케어 일정 보기',
           route: 'care',
         ));

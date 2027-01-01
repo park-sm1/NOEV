@@ -58,7 +58,7 @@ class _GuideScreenState extends State<GuideScreen> {
         return Column(children: [
           // 상단 고정: 품종 정보
           Padding(
-            padding: const EdgeInsets.fromLTRB(18, 12, 18, 0),
+            padding: const EdgeInsets.fromLTRB(20, 12, 18, 0),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(PetLogic.breedLabel(p), style: T.h2),
               const SizedBox(height: 4),
@@ -80,7 +80,7 @@ class _GuideScreenState extends State<GuideScreen> {
           const SizedBox(height: 14),
           Expanded(
             child: ListView(
-              padding: const EdgeInsets.fromLTRB(18, 0, 18, 28),
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
               children: [
                 if (tab == 0) ..._health(context, p, breed, risks),
                 if (tab == 1) ..._vaccine(p),
@@ -109,7 +109,7 @@ class _GuideScreenState extends State<GuideScreen> {
         child: Text(label,
             style: TextStyle(
                 fontFamily: T.body,
-                fontSize: 13.5,
+                fontSize: 16,
                 fontWeight: on ? FontWeight.w500 : FontWeight.w400,
                 color: on ? Colors.white : T.soft)),
       ),
@@ -141,7 +141,7 @@ class _GuideScreenState extends State<GuideScreen> {
             style: TextStyle(
                 fontFamily: T.body,
                 fontWeight: FontWeight.w400,
-                fontSize: 13,
+                fontSize: 15,
                 height: 1.65,
                 color: T.stampInk)),
       ),
@@ -161,7 +161,7 @@ class _GuideScreenState extends State<GuideScreen> {
                 style: const TextStyle(
                     fontFamily: T.body,
                     fontWeight: FontWeight.w400,
-                    fontSize: 13.5,
+                    fontSize: 16,
                     height: 1.7,
                     color: T.deep)),
           ]),
@@ -200,7 +200,7 @@ class _GuideScreenState extends State<GuideScreen> {
                                 child: Text(v[0],
                                     style: const TextStyle(
                                         fontFamily: T.body,
-                                        fontSize: 15,
+                                        fontSize: 17,
                                         fontWeight: FontWeight.w500,
                                         color: T.ink))),
                             Container(
@@ -256,7 +256,7 @@ class _GuideScreenState extends State<GuideScreen> {
                   style: const TextStyle(
                       fontFamily: T.body,
                       fontWeight: FontWeight.w400,
-                      fontSize: 13.5,
+                      fontSize: 16,
                       height: 1.7,
                       color: T.deep)),
             ]),
@@ -287,7 +287,7 @@ class _GuideScreenState extends State<GuideScreen> {
                   children: [
                     const Text('알레르기와 음식',
                         style: TextStyle(
-                            fontFamily: T.body, fontSize: 15, color: T.ink)),
+                            fontFamily: T.body, fontSize: 17, color: T.ink)),
                     const SizedBox(height: 2),
                     Text('조심할 재료와 주면 안 되는 음식', style: T.sub),
                   ]),
@@ -314,7 +314,7 @@ class _GuideScreenState extends State<GuideScreen> {
                   shape: BoxShape.circle, border: Border.all(color: T.stamp)),
               child: Text('${i + 1}',
                   style: const TextStyle(
-                      fontFamily: T.mono, fontSize: 10, color: T.stamp)),
+                      fontFamily: T.mono, fontSize: 14, color: T.stamp)),
             ),
             const SizedBox(width: 11),
             Expanded(
@@ -325,7 +325,7 @@ class _GuideScreenState extends State<GuideScreen> {
                         style: const TextStyle(
                             fontFamily: T.body,
                             fontWeight: FontWeight.w500,
-                            fontSize: 14.5,
+                            fontSize: 16,
                             color: T.ink)),
                     const SizedBox(height: 2),
                     Text(r.why, style: T.sub.copyWith(color: T.soft)),
@@ -335,7 +335,7 @@ class _GuideScreenState extends State<GuideScreen> {
               Text(isOpen ? '−' : '＋',
                   style: TextStyle(
                       fontFamily: T.mono,
-                      fontSize: 13,
+                      fontSize: 15,
                       color: isOpen ? T.teal : T.faint)),
           ]),
           if (c != null && isOpen)

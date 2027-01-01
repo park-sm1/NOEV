@@ -8,6 +8,7 @@ import '../services/clinic_service.dart';
 import '../services/location_service.dart';
 import 'place_map.dart';
 import '../services/link_service.dart';
+import '../widgets/logo.dart';
 
 /// 작별 안내.
 ///
@@ -64,19 +65,19 @@ class _FarewellScreenState extends State<FarewellScreen> {
         elevation: 0,
         scrolledUnderElevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: T.soft, size: 20),
+          icon: const Icon(Icons.arrow_back, color: T.ink, size: 24),
           onPressed: () => Navigator.pop(context),
         ),
         title: const Text('작별 안내',
             style: TextStyle(
                 fontFamily: T.body,
-                fontSize: 14.5,
-                fontWeight: FontWeight.w500,
+                fontSize: 18,
+                fontWeight: FontWeight.w700,
                 color: T.ink)),
         titleSpacing: 0,
       ),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(18, 4, 18, 28),
+        padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
         children: [
           // 인사
           Container(
@@ -85,10 +86,13 @@ class _FarewellScreenState extends State<FarewellScreen> {
             decoration: BoxDecoration(
               color: T.card,
               borderRadius: BorderRadius.circular(T.radiusCard),
-              border: Border.all(color: T.rule),
             ),
             child: Column(children: [
-              const ProgressRing(value: 1, size: 46, quiet: true),
+              PetMark(
+                  height: 48,
+                  dog: p?.species == Species.dog,
+                  color: T.faint,
+                  eye: T.card),
               const SizedBox(height: 14),
               Text(
                   p == null
@@ -142,8 +146,8 @@ class _FarewellScreenState extends State<FarewellScreen> {
         child: Text(label,
             style: TextStyle(
                 fontFamily: T.body,
-                fontSize: 13,
-                fontWeight: on ? FontWeight.w500 : FontWeight.w300,
+                fontSize: 15,
+                fontWeight: on ? FontWeight.w500 : FontWeight.w400,
                 color: on ? Colors.white : T.soft)),
       ),
     );
@@ -198,7 +202,7 @@ class _FarewellScreenState extends State<FarewellScreen> {
             const Text('마당이나 산에 묻는 것은 법으로 금지되어 있습니다',
                 style: TextStyle(
                     fontFamily: T.body,
-                    fontSize: 13.5,
+                    fontSize: 16,
                     fontWeight: FontWeight.w500,
                     color: T.stampInk)),
             const SizedBox(height: 6),
@@ -207,8 +211,8 @@ class _FarewellScreenState extends State<FarewellScreen> {
                 '무허가 업체를 이용하면 장례확인서를 받지 못해 이후 신고에도 어려움이 생깁니다.',
                 style: TextStyle(
                     fontFamily: T.body,
-                    fontWeight: FontWeight.w300,
-                    fontSize: 12.5,
+                    fontWeight: FontWeight.w400,
+                    fontSize: 15,
                     height: 1.65,
                     color: T.stampInk)),
           ]),
@@ -228,7 +232,7 @@ class _FarewellScreenState extends State<FarewellScreen> {
                         const Text('국가동물보호정보시스템에서 확인',
                             style: TextStyle(
                                 fontFamily: T.body,
-                                fontSize: 14,
+                                fontSize: 16,
                                 color: T.ink)),
                         const SizedBox(height: 3),
                         Text('업체정보 → 동물장묘업에서 등록 현황을 볼 수 있어요',
@@ -239,6 +243,7 @@ class _FarewellScreenState extends State<FarewellScreen> {
               ]),
         ),
 
+        if (Config.hasKakaoKey) ...[
         const SizedBox(height: 18),
         Text('근처 장례식장', style: T.label),
         const SizedBox(height: 8),
@@ -292,7 +297,7 @@ class _FarewellScreenState extends State<FarewellScreen> {
                                 child: Text(s.name,
                                     style: const TextStyle(
                                         fontFamily: T.body,
-                                        fontSize: 14.5,
+                                        fontSize: 16,
                                         color: T.ink)),
                               ),
                               Text(
@@ -311,6 +316,8 @@ class _FarewellScreenState extends State<FarewellScreen> {
                       ]),
                 ),
               )),
+        ],
+
         ],
 
         const SizedBox(height: 16),
@@ -343,7 +350,7 @@ class _FarewellScreenState extends State<FarewellScreen> {
             const Text('동물등록을 하셨다면 30일 안에 말소신고를 해야 합니다',
                 style: TextStyle(
                     fontFamily: T.body,
-                    fontSize: 13.5,
+                    fontSize: 16,
                     fontWeight: FontWeight.w500,
                     color: T.stampInk)),
             const SizedBox(height: 6),
@@ -352,8 +359,8 @@ class _FarewellScreenState extends State<FarewellScreen> {
                 '슬픔 속에서 놓치기 쉬운 부분이라 미리 알려드립니다.',
                 style: TextStyle(
                     fontFamily: T.body,
-                    fontWeight: FontWeight.w300,
-                    fontSize: 12.5,
+                    fontWeight: FontWeight.w400,
+                    fontSize: 15,
                     height: 1.65,
                     color: T.stampInk)),
           ]),
@@ -374,7 +381,7 @@ class _FarewellScreenState extends State<FarewellScreen> {
                         '${left >= 0 ? ' · $left일 남았어요' : ' · 기한이 지났어요'}',
                         style: TextStyle(
                             fontFamily: T.body,
-                            fontSize: 15,
+                            fontSize: 17,
                             color: left < 7 ? T.stamp : T.ink));
                   }),
                 ]),
@@ -395,7 +402,7 @@ class _FarewellScreenState extends State<FarewellScreen> {
                         const Text('온라인으로 신고하기',
                             style: TextStyle(
                                 fontFamily: T.body,
-                                fontSize: 14,
+                                fontSize: 16,
                                 color: T.ink)),
                         const SizedBox(height: 3),
                         Text('국가동물보호정보시스템 → 등록동물 정보 변경', style: T.sub),
@@ -409,7 +416,7 @@ class _FarewellScreenState extends State<FarewellScreen> {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             const Text('시·군·구청에 직접 방문해서도 가능합니다',
                 style: TextStyle(
-                    fontFamily: T.body, fontSize: 14, color: T.ink)),
+                    fontFamily: T.body, fontSize: 16, color: T.ink)),
             const SizedBox(height: 8),
             Text('필요한 것', style: T.label),
             const SizedBox(height: 5),
@@ -502,7 +509,7 @@ class _FarewellScreenState extends State<FarewellScreen> {
           Text(title,
               style: const TextStyle(
                   fontFamily: T.body,
-                  fontSize: 14,
+                  fontSize: 16,
                   fontWeight: FontWeight.w500,
                   color: T.ink)),
           const SizedBox(height: 4),
@@ -521,7 +528,7 @@ class _FarewellScreenState extends State<FarewellScreen> {
                 shape: BoxShape.circle, border: Border.all(color: T.soft)),
             child: Text(n,
                 style: const TextStyle(
-                    fontFamily: T.mono, fontSize: 10, color: T.soft)),
+                    fontFamily: T.mono, fontSize: 14, color: T.soft)),
           ),
           const SizedBox(width: 11),
           Expanded(
@@ -529,7 +536,7 @@ class _FarewellScreenState extends State<FarewellScreen> {
               Text(title,
                   style: const TextStyle(
                       fontFamily: T.body,
-                      fontSize: 14,
+                      fontSize: 16,
                       fontWeight: FontWeight.w500,
                       color: T.ink)),
               const SizedBox(height: 4),
@@ -568,7 +575,7 @@ class _FarewellScreenState extends State<FarewellScreen> {
                     children: [
                       Text(s.phone!,
                           style: const TextStyle(
-                              fontFamily: T.body, fontSize: 13.5, color: T.ink)),
+                              fontFamily: T.body, fontSize: 16, color: T.ink)),
                       const Icon(Icons.call, size: 16, color: T.soft),
                     ]),
               ),
@@ -581,7 +588,7 @@ class _FarewellScreenState extends State<FarewellScreen> {
                 children: const [
                   Text('지도 앱에서 열기',
                       style: TextStyle(
-                          fontFamily: T.body, fontSize: 13.5, color: T.ink)),
+                          fontFamily: T.body, fontSize: 16, color: T.ink)),
                   Icon(Icons.map_outlined, size: 16, color: T.soft),
                 ]),
           ),

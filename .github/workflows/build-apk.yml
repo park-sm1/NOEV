@@ -2,7 +2,7 @@ name: 안드로이드 APK 만들기
 
 on:
   push:
-    branches: [main]
+    branches: [main, redesign-v0.5]
   workflow_dispatch:
 
 permissions:
@@ -30,23 +30,31 @@ jobs:
             cp lib/main.dart /tmp/main.dart
             flutter create --org kr.noev --project-name noev --platforms android .
             cp /tmp/main.dart lib/main.dart
-            rm -rf test
+            rm -f test/widget_test.dart
           fi
           python3 ci/patch_android.py
 
-      - name: 글꼴 받기
-        run: |
-          mkdir -p assets/fonts
-          B=https://raw.githubusercontent.com/google/fonts/main/ofl
-          curl -fsSL -o assets/fonts/SongMyung-Regular.ttf $B/songmyung/SongMyung-Regular.ttf
-          curl -fsSL -o assets/fonts/IBMPlexSansKR-Light.ttf $B/ibmplexsanskr/IBMPlexSansKR-Light.ttf
-          curl -fsSL -o assets/fonts/IBMPlexSansKR-Regular.ttf $B/ibmplexsanskr/IBMPlexSansKR-Regular.ttf
-          curl -fsSL -o assets/fonts/IBMPlexSansKR-Medium.ttf $B/ibmplexsanskr/IBMPlexSansKR-Medium.ttf
-          curl -fsSL -o assets/fonts/IBMPlexMono-Regular.ttf $B/ibmplexmono/IBMPlexMono-Regular.ttf
-          ls -la assets/fonts
-
       - name: 패키지 받기
         run: flutter pub get
+
+      - name: 앱 아이콘 만들기
+        run: dart run flutter_launcher_icons
+
+      - name: 코드 검사
+        run: flutter analyze --no-fatal-infos --no-fatal-warnings
+
+      - name: 시험과 화면 찍기
+        run: flutter test
+
+      - name: 찍은 화면 보관
+        if: always()
+        run: |
+          if [ -d shots ]; then
+            cp -r shots /tmp/shots && cd /tmp/shots && git init -q -b shots
+            git config user.name ci && git config user.email ci@users.noreply.github.com
+            git add . && git commit -qm "앱 화면 ${{ github.sha }}"
+            git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} shots
+          fi
 
       - name: APK 빌드
         run: flutter build apk --release --dart-define=KAKAO_KEY=${{ secrets.KAKAO_KEY }}
@@ -55,6 +63,7 @@ jobs:
         run: cp build/app/outputs/flutter-apk/app-release.apk NOEV-${{ github.run_number }}.apk
 
       - name: 다운로드용으로 올리기 (Releases)
+        if: github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: build-${{ github.run_number }}

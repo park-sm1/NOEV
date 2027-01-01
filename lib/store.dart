@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'config.dart';
 import 'models.dart';
 import 'logic/cards.dart';
 import 'services/notification_service.dart';
@@ -158,19 +159,25 @@ class AppStore extends ChangeNotifier {
 
   // ---------- 기록 ----------
   void addLog(LogType type,
-      {double? num, String? unit, String? text, List<String>? photos}) {
+      {double? num,
+      String? unit,
+      String? text,
+      List<String>? photos,
+      DateTime? at}) {
     final p = pet;
     if (p == null) return;
     p.logs.insert(
         0,
         LogEntry(
             id: uid(),
-            at: DateTime.now(),
+            at: at ?? DateTime.now(),
             type: type,
             num: num,
             unit: unit,
             text: text,
             photos: photos));
+    // 지난 날짜로 남긴 기록도 시간 순서를 지킨다.
+    p.logs.sort((a, b) => b.at.compareTo(a.at));
     _commit();
   }
 
@@ -192,6 +199,8 @@ class AppStore extends ChangeNotifier {
   void addQuestion(String text) {
     final p = pet;
     if (p == null) return;
+    // 같은 질문을 두 번 담지 않는다.
+    if (p.questions.any((q) => q.open && q.text == text)) return;
     p.questions
         .insert(0, Question(id: uid(), text: text, at: DateTime.now()));
     _commit();
@@ -240,6 +249,7 @@ class AppStore extends ChangeNotifier {
   // ---------- 접종 기록 ----------
   void addVaccine(VaccineRecord v) {
     pet?.vaccines.insert(0, v);
+    pet?.vaccines.sort((a, b) => b.at.compareTo(a.at));
     // 접종 기록이 생기면 이력 미상 상태를 해제한다
     if (pet != null && pet!.vaxHistory == VaxHistory.unknown) {
       pet!.vaxHistory = VaxHistory.known;
@@ -456,7 +466,7 @@ class AppStore extends ChangeNotifier {
   // ---------- 홈 카드 ----------
   List<HomeCard> cards() {
     final out = PetLogic.buildCards(pet, dismissed);
-    final w = _walkCard();
+    final w = Features.later ? _walkCard() : null;
     if (w != null) {
       out.add(w);
       out.sort((a, b) => b.score.compareTo(a.score));

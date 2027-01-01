@@ -2,84 +2,85 @@ import 'package:flutter/material.dart';
 import '../theme.dart';
 import 'home.dart';
 import 'my_pet.dart';
-import 'hospital.dart';
-import 'services.dart';
-import 'more.dart';
+import 'records.dart';
+import 'report.dart';
 
-/// 하단 탭 5개를 담는 껍데기.
+/// 지금 열려 있는 탭. 홈 카드에서 다른 탭으로 보낼 때 쓴다.
+final shellTab = ValueNotifier<int>(0);
+
+/// 하단 탭 4개.
 ///
-///   홈     — 오늘 챙길 것 하나
-///   내 아이 — 프로필과 건강 수첩 (진료·접종·알레르기·일정·기록)
-///   병원   — 병원 찾기 · 진료비 · 병원 등록
-///   서비스 — 미용 · 펫시터 · 스토어 · 보험 · 장례 · 연계 사이트
-///   더보기 — 도움말과 설정
-///
-/// 탭마다 맡은 일이 하나씩이라, 같은 기능이 두 군데에 나오지 않는다.
-class AppShell extends StatefulWidget {
+///   오늘     — 지금 챙길 것 하나와 한 줄 기록
+///   기록     — 날짜순으로 이어 본 기록, 체중 변화
+///   진료 준비 — 병원에 보여줄 한 장과 물어볼 것
+///   내 아이  — 프로필, 접종·일정, 알레르기, 품종 가이드, 설정
+class AppShell extends StatelessWidget {
   const AppShell({super.key});
-  @override
-  State<AppShell> createState() => _AppShellState();
-}
 
-class _AppShellState extends State<AppShell> {
-  int idx = 0;
+  static const _tabs = [
+    ('오늘', Icons.today_outlined),
+    ('기록', Icons.timeline),
+    ('진료 준비', Icons.assignment_outlined),
+    ('내 아이', Icons.pets_outlined),
+  ];
 
   @override
-  Widget build(BuildContext context) {
-    const pages = [
-      HomeScreen(),
-      MyPetScreen(),
-      HospitalScreen(),
-      ServicesScreen(),
-      MoreScreen(),
-    ];
-    return Scaffold(
-      backgroundColor: T.appBg,
-      body: SafeArea(
-          bottom: false, child: IndexedStack(index: idx, children: pages)),
-      bottomNavigationBar: Container(
-        decoration: const BoxDecoration(
-          color: T.card,
-          border: Border(top: BorderSide(color: T.rule)),
-        ),
-        child: SafeArea(
-          top: false,
-          child: SizedBox(
-            height: 58,
-            child: Row(
-              children: [
-                _tab(0, '홈', Icons.home_outlined),
-                _tab(1, '내 아이', Icons.pets),
-                _tab(2, '병원', Icons.local_hospital_outlined),
-                _tab(3, '서비스', Icons.grid_view_outlined),
-                _tab(4, '더보기', Icons.more_horiz),
-              ],
+  Widget build(BuildContext context) => ValueListenableBuilder<int>(
+        valueListenable: shellTab,
+        builder: (context, idx, _) => Scaffold(
+          backgroundColor: T.appBg,
+          body: SafeArea(
+              bottom: false,
+              child: IndexedStack(index: idx, children: const [
+                HomeScreen(),
+                RecordsScreen(),
+                ReportScreen(),
+                MyPetScreen(),
+              ])),
+          bottomNavigationBar: Container(
+            decoration: const BoxDecoration(
+              color: T.appBg,
+              border: Border(top: BorderSide(color: T.rule)),
+            ),
+            child: SafeArea(
+              top: false,
+              child: SizedBox(
+                height: 66,
+                child: Row(children: [
+                  for (var i = 0; i < _tabs.length; i++)
+                    Expanded(child: _tab(i, idx == i)),
+                ]),
+              ),
             ),
           ),
         ),
-      ),
-    );
-  }
+      );
 
-  Widget _tab(int i, String label, IconData icon) {
-    final on = idx == i;
-    return Expanded(
-      child: InkWell(
-        onTap: () => setState(() => idx = i),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(icon, size: 21, color: on ? T.teal : T.faint),
-            const SizedBox(height: 3),
-            Text(label,
-                style: TextStyle(
-                    fontFamily: T.mono,
-                    fontSize: 10.5,
-                    color: on ? T.teal : T.faint,
-                    fontWeight: on ? FontWeight.w500 : FontWeight.w400)),
-          ],
+  Widget _tab(int i, bool on) => Semantics(
+        selected: on,
+        button: true,
+        child: InkWell(
+          onTap: () => shellTab.value = i,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 14, vertical: 3),
+                decoration: BoxDecoration(
+                    color: on ? T.yellow : Colors.transparent,
+                    borderRadius: BorderRadius.circular(10)),
+                child: Icon(_tabs[i].$2, size: 22, color: on ? T.ink : T.faint),
+              ),
+              const SizedBox(height: 3),
+              Text(_tabs[i].$1,
+                  style: TextStyle(
+                      fontFamily: T.body,
+                      fontSize: 13,
+                      color: on ? T.ink : T.faint,
+                      fontWeight: on ? FontWeight.w700 : FontWeight.w500)),
+            ],
+          ),
         ),
-      ),
-    );
-  }
+      );
 }

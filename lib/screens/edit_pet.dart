@@ -37,19 +37,19 @@ class _EditPetScreenState extends State<EditPetScreen> {
         elevation: 0,
         scrolledUnderElevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: T.soft, size: 20),
+          icon: const Icon(Icons.arrow_back, color: T.ink, size: 24),
           onPressed: () => Navigator.pop(context),
         ),
         title: const Text('프로필 수정',
             style: TextStyle(
                 fontFamily: T.body,
-                fontSize: 14.5,
-                fontWeight: FontWeight.w500,
+                fontSize: 18,
+                fontWeight: FontWeight.w700,
                 color: T.ink)),
         titleSpacing: 0,
       ),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(18, 4, 18, 28),
+        padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
         children: [
           Text('이름', style: T.label),
           const SizedBox(height: 8),
@@ -58,7 +58,7 @@ class _EditPetScreenState extends State<EditPetScreen> {
             style: T.bodyM,
             decoration: InputDecoration(
               filled: true,
-              fillColor: T.card,
+              fillColor: T.appBg,
               border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(T.radiusBtn),
                   borderSide: const BorderSide(color: T.rule2)),
@@ -75,7 +75,7 @@ class _EditPetScreenState extends State<EditPetScreen> {
                 children: [
                   Text(PetLogic.breedLabel(p),
                       style: const TextStyle(
-                          fontFamily: T.body, fontSize: 14, color: T.ink)),
+                          fontFamily: T.body, fontSize: 16, color: T.ink)),
                   const Icon(Icons.chevron_right, size: 18, color: T.faint),
                 ]),
           ),
@@ -89,7 +89,7 @@ class _EditPetScreenState extends State<EditPetScreen> {
                   children: [
                     Text(PetLogic.ageLabel(p),
                         style: const TextStyle(
-                            fontFamily: T.body, fontSize: 14, color: T.ink)),
+                            fontFamily: T.body, fontSize: 16, color: T.ink)),
                     Text(
                         {
                           BirthPrecision.day: '정확',
@@ -131,7 +131,7 @@ class _EditPetScreenState extends State<EditPetScreen> {
                 children: [
                   const Text('접종 이력',
                       style: TextStyle(
-                          fontFamily: T.body, fontSize: 14, color: T.ink)),
+                          fontFamily: T.body, fontSize: 16, color: T.ink)),
                   Row(children: [
                     _seg('알아요', p.vaxHistory == VaxHistory.known,
                         () => store.setVaxHistory(VaxHistory.known)),
@@ -155,7 +155,7 @@ class _EditPetScreenState extends State<EditPetScreen> {
               children: [
                 Text(label,
                     style: const TextStyle(
-                        fontFamily: T.body, fontSize: 14, color: T.ink)),
+                        fontFamily: T.body, fontSize: 16, color: T.ink)),
                 Row(children: [
                   _seg('예', v == Tri.yes, () => setState(() => set(Tri.yes))),
                   _seg('아니요', v == Tri.no, () => setState(() => set(Tri.no))),
@@ -179,7 +179,7 @@ class _EditPetScreenState extends State<EditPetScreen> {
           child: Text(label,
               style: TextStyle(
                   fontFamily: T.body,
-                  fontSize: 12,
+                  fontSize: 15,
                   color: on ? Colors.white : T.soft)),
         ),
       );
@@ -195,7 +195,7 @@ class _EditPetScreenState extends State<EditPetScreen> {
       builder: (ctx) => SizedBox(
         height: MediaQuery.of(ctx).size.height * 0.75,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(18, 20, 18, 20),
+          padding: const EdgeInsets.fromLTRB(20, 20, 18, 20),
           child: Column(children: [
             const Text('품종 선택', style: T.h2),
             const SizedBox(height: 14),

@@ -9,23 +9,14 @@ import 'care.dart';
 import 'edit_pet.dart';
 import 'farewell.dart';
 import 'guide.dart';
-import 'log_entry.dart';
 import 'medical_history.dart';
 import 'onboarding.dart';
 import 'pet_info.dart';
-import 'records.dart';
-import 'walk.dart';
-import '../logic/walk.dart';
-import 'report.dart';
+import 'more.dart';
+import '../widgets/logo.dart';
+import '../widgets/pet_head.dart';
 
-/// 내 아이 탭.
-///
-/// 아이에 관한 것은 전부 이 화면에서 시작한다.
-///   위쪽   — 누구인지 (프로필, 등록 정보)
-///   가운데 — 지금 상태 (체중, 다음 일정, 알레르기)
-///   아래쪽 — 건강 수첩 (진료·접종, 알레르기, 일정, 기록, 진료 준비)
-///
-/// 예전에는 프로필은 더보기에, 기록은 기록 탭에, 일정은 더보기 안쪽에 흩어져 있었다.
+/// 내 아이 탭. 아이에 관한 정보와 설정이 여기서 시작한다.
 class MyPetScreen extends StatelessWidget {
   const MyPetScreen({super.key});
 
@@ -37,137 +28,69 @@ class MyPetScreen extends StatelessWidget {
         final p = store.pet;
         if (p == null) return const SizedBox();
         final memorial = p.status == PetStatus.memorial;
+        final open = p.tasks.where((t) => !t.done).length;
+        final rec = p.medical.length + p.vaccines.length;
 
         return ListView(
-          padding: const EdgeInsets.fromLTRB(18, 12, 18, 28),
+          padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
           children: [
-            Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-              const Text('내 아이', style: T.h2),
-              InkWell(
-                onTap: () => openPage(context, const OnboardingScreen()),
-                child: Padding(
-                  padding: const EdgeInsets.all(4),
-                  child:
-                      Text('＋ 아이 추가', style: T.label.copyWith(color: T.teal)),
-                ),
-              ),
-            ]),
-
-            // 여러 마리면 위에서 바로 바꾼다
-            if (store.pets.length > 1) ...[
-              const SizedBox(height: 10),
-              Wrap(
-                children: store.pets
-                    .map((x) => NPill(
-                        x.status == PetStatus.memorial
-                            ? '${x.name} · 추모'
-                            : x.name,
-                        on: x.id == p.id,
-                        onTap: () => store.selectPet(x.id)))
-                    .toList(),
-              ),
-            ],
-
-            const SizedBox(height: 10),
+            const PetHead('내 아이'),
             _profile(context, p),
 
-            if (!memorial) ...[
-              const SizedBox(height: T.cardGap),
-              _status(context, p),
-            ],
-
-            // ── 건강 수첩 ──
-            const SectionLabel('건강 수첩'),
+            const SectionLabel('건강'),
             MenuTile(
-                icon: Icons.medical_information_outlined,
-                title: '진료와 접종 기록',
-                sub: '어느 병원에서 무엇을 했는지 · 다른 병원에 그대로 보여주기',
-                badge: p.medical.length + p.vaccines.length == 0
-                    ? null
-                    : '${p.medical.length + p.vaccines.length}',
+                icon: Icons.vaccines_outlined,
+                title: '접종과 진료 기록',
+                sub: '맞은 백신, 다녀온 병원과 처방',
+                badge: rec == 0 ? null : '$rec',
                 onTap: () => openPage(context, const MedicalHistoryScreen())),
-            MenuTile(
-                icon: Icons.healing_outlined,
-                title: '알레르기와 음식',
-                sub: '조심할 재료, 주면 안 되는 것, 대체 상품',
-                badge: p.allergies.isEmpty ? null : '${p.allergies.length}',
-                onTap: () => openPage(context, const AllergyScreen())),
             if (!memorial)
               MenuTile(
                   icon: Icons.event_available_outlined,
-                  title: '케어 일정',
-                  sub: '접종 · 구충 · 검진 예정일과 알림',
-                  badge: _openTasks(p) == 0 ? null : '${_openTasks(p)}',
+                  title: '다가오는 일정',
+                  sub: '접종, 구충, 검진 예정일과 알림',
+                  badge: open == 0 ? null : '$open',
                   onTap: () => openPage(context, const CareScreen())),
             MenuTile(
-                icon: Icons.edit_note_outlined,
-                title: '매일 기록',
-                sub: '체중 · 밥 · 화장실 · 증상 · 약 · 사진',
-                badge: p.logs.isEmpty ? null : '${p.logs.length}',
-                onTap: () => openPage(context,
-                    const SubPage(title: '기록', child: RecordsScreen()))),
-            if (!memorial)
-              MenuTile(
-                  icon: Icons.assignment_outlined,
-                  title: '진료 준비 카드',
-                  sub: '증상 · 접종 · 알레르기 · 질문을 한 장으로',
-                  onTap: () => openPage(context, const ReportScreen())),
-
-            // ── 생활 정보 ──
-            SectionLabel('생활 · 등록 정보',
-                action: '수정',
-                onAction: () => openPage(context, const PetInfoScreen())),
-            _lifeInfo(context, p),
-
-            // ── 산책 (강아지만) ──
-            if (p.species == Species.dog && !memorial) ...[
-              const SectionLabel('산책'),
-              _walkTile(context, p),
-            ],
-
-            // ── 품종 ──
-            const SectionLabel('품종 정보'),
+                icon: Icons.no_food_outlined,
+                title: '알레르기와 음식',
+                sub: '조심할 재료와 주면 안 되는 것',
+                badge: p.allergies.isEmpty ? null : '${p.allergies.length}',
+                onTap: () => openPage(context, const AllergyScreen())),
             MenuTile(
                 icon: Icons.menu_book_outlined,
-                title: '${PetLogic.breedLabel(p)} 건강 가이드',
-                sub: '잘 겪는 질환 · 예방접종 · 물어볼 질문',
+                title: '품종 가이드',
+                sub: '${PetLogic.breedLabel(p)}에게 자주 보고되는 질환',
                 onTap: () => openPage(context,
                     const SubPage(title: '품종 가이드', child: GuideScreen()))),
-
             if (memorial)
               MenuTile(
                   icon: Icons.spa_outlined,
                   title: '작별 안내',
                   sub: '장례 절차와 이후에 해야 할 일',
                   onTap: () => openPage(context, const FarewellScreen())),
+
+            SectionLabel('생활 정보',
+                action: '수정',
+                onAction: () => openPage(context, const PetInfoScreen())),
+            _lifeInfo(context, p),
+
+            const SectionLabel('앱'),
+            MenuTile(
+                icon: Icons.add_circle_outline,
+                title: '아이 추가',
+                onTap: () => openPage(context, const OnboardingScreen())),
+            MenuTile(
+                icon: Icons.settings_outlined,
+                title: '설정',
+                sub: '알림, 글자 크기, 내보내기',
+                onTap: () => openPage(context,
+                    const SubPage(title: '설정', child: MoreScreen()))),
           ],
         );
       },
     );
   }
-
-  /// 다음 산책 모임을 보여주는 칸
-  Widget _walkTile(BuildContext context, Pet p) {
-    final mine = store.walkMeetups
-        .where((m) =>
-            !m.cancelled &&
-            !m.past &&
-            (m.hostPetId == p.id || m.joinedPetIds.contains(p.id)))
-        .toList()
-      ..sort((a, b) => a.nextTime().compareTo(b.nextTime()));
-    final next = mine.isEmpty ? null : mine.first;
-    return MenuTile(
-        icon: Icons.directions_walk,
-        title: '산책 친구',
-        sub: next == null
-            ? '동네에서 같이 걸을 친구와 모임 찾기'
-            : '다음 모임 · ${WalkLogic.repeatLabel(next)}',
-        badge: mine.isEmpty ? null : '${mine.length}',
-        onTap: () =>
-            openPage(context, WalkScreen(initialTab: next == null ? 0 : 1)));
-  }
-
-  static int _openTasks(Pet p) => p.tasks.where((t) => !t.done).length;
 
   static String _sex(Pet p) {
     final s = switch (p.sex) {
@@ -180,129 +103,46 @@ class MyPetScreen extends StatelessWidget {
       Tri.no => '중성화 안 함',
       Tri.unknown => null,
     };
-    return [s, n].whereType<String>().join(' · ');
+    return [s, n].whereType<String>().join(', ');
   }
 
-  /// 프로필 카드. 채운 정도를 링으로 보여주고 빈 항목을 알려준다.
   Widget _profile(BuildContext context, Pet p) {
     final fill = store.profileFill;
     final sexLine = _sex(p);
-    return NCard(
+    final quiet = p.status == PetStatus.memorial;
+    return Container(
+      padding: const EdgeInsets.all(22),
+      decoration: BoxDecoration(
+          color: quiet ? T.card : T.wash,
+          borderRadius: BorderRadius.circular(26)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          ProgressRing(
-              value: fill.all == 0 ? 0 : fill.done / fill.all,
-              size: 54,
-              quiet: p.status == PetStatus.memorial,
-              label: '${fill.done}/${fill.all}'),
-          const SizedBox(width: 14),
+        Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
           Expanded(
             child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(p.name,
-                      style: const TextStyle(
-                          fontFamily: T.disp, fontSize: 21, color: T.ink)),
-                  const SizedBox(height: 2),
-                  Text(
-                      '${p.species == Species.dog ? '강아지' : '고양이'} · '
-                      '${PetLogic.breedLabel(p)} · ${PetLogic.ageLabel(p)}',
-                      style: T.bodyS),
+                  Text(p.name, style: T.h1.copyWith(fontSize: 32)),
+                  const SizedBox(height: 4),
+                  Text('${PetLogic.breedLabel(p)}, ${PetLogic.ageLabel(p)}',
+                      style: T.bodyM),
                   if (sexLine.isNotEmpty) Text(sexLine, style: T.sub),
                   if ((p.regNo ?? '').isNotEmpty)
-                    Text('등록번호 ${p.regNo}',
-                        style: const TextStyle(
-                            fontFamily: T.mono, fontSize: 11.5, color: T.faint)),
+                    Text('등록번호 ${p.regNo}', style: T.sub),
                 ]),
           ),
+          PetMark(
+              height: 76,
+              dog: p.species == Species.dog,
+              color: quiet ? T.faint : T.ink,
+              eye: quiet ? T.card : T.yellow),
         ]),
-        const SizedBox(height: 12),
-        Row(children: [
-          Expanded(
-            child: NButton('프로필 수정',
-                secondary: true,
-                onTap: () => openPage(context, const EditPetScreen())),
-          ),
-          const SizedBox(width: 9),
-          Expanded(
-            child: NButton('기록 남기기',
-                onTap: p.status == PetStatus.memorial
-                    ? null
-                    : () => openPage(context, const LogEntryScreen())),
-          ),
-        ]),
-        if (fill.missing.isNotEmpty && p.status != PetStatus.memorial) ...[
-          const SizedBox(height: 10),
-          Text('아직 비어 있는 것: ${fill.missing.join(' · ')}', style: T.fine),
+        const SizedBox(height: 18),
+        NButton('프로필 수정',
+            onTap: () => openPage(context, const EditPetScreen())),
+        if (fill.missing.isNotEmpty && !quiet) ...[
+          const SizedBox(height: 12),
+          Text('아직 비어 있어요: ${fill.missing.join(', ')}', style: T.sub),
         ],
-      ]),
-    );
-  }
-
-  /// 지금 상태 세 칸: 체중 · 다음 일정 · 알레르기
-  Widget _status(BuildContext context, Pet p) {
-    final lw = PetLogic.lastWeight(p);
-    final wc = PetLogic.weightChange(p);
-    final open = p.tasks.where((t) => !t.done && t.due != null).toList()
-      ..sort((a, b) => a.due!.compareTo(b.due!));
-    final next = open.isEmpty ? null : open.first;
-    final dday =
-        next == null ? null : next.due!.difference(DateTime.now()).inDays;
-    final active = store.activeAllergies.length;
-
-    Widget cell(String label, String value, String sub, VoidCallback tap,
-            {bool warn = false}) =>
-        Expanded(
-          child: InkWell(
-            onTap: tap,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 2, horizontal: 4),
-              child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(label, style: T.label),
-                    const SizedBox(height: 5),
-                    Text(value,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                            fontFamily: T.mono,
-                            fontSize: 17,
-                            color: warn ? T.stamp : T.ink)),
-                    const SizedBox(height: 2),
-                    Text(sub,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: T.fine),
-                  ]),
-            ),
-          ),
-        );
-
-    return NCard(
-      padding: const EdgeInsets.fromLTRB(10, 12, 10, 12),
-      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        cell(
-            '체중',
-            lw == null ? '—' : '${lw.num!.toStringAsFixed(1)}kg',
-            lw == null
-                ? '기록 없음'
-                : (wc == null
-                    ? '${lw.at.month}.${lw.at.day} 기록'
-                    : '${wc.pct >= 0 ? '+' : ''}${wc.pct.toStringAsFixed(1)}%'),
-            () => openPage(
-                context, const LogEntryScreen(initial: LogType.weight))),
-        Container(width: 1, height: 52, color: T.rule),
-        cell(
-            '다음 일정',
-            dday == null ? '—' : (dday < 0 ? '${-dday}일 지남' : 'D-$dday'),
-            next == null ? '예정 없음' : next.name,
-            () => openPage(context, const CareScreen()),
-            warn: dday != null && dday < 0),
-        Container(width: 1, height: 52, color: T.rule),
-        cell('알레르기', active == 0 ? '—' : '$active건',
-            active == 0 ? '기록 없음' : '의심·확인 포함',
-            () => openPage(context, const AllergyScreen())),
       ]),
     );
   }
@@ -319,7 +159,6 @@ class MyPetScreen extends StatelessWidget {
 
     if (rows.isEmpty) {
       return NCard(
-        dashed: true,
         onTap: () => openPage(context, const PetInfoScreen()),
         child: Row(children: [
           const Expanded(
@@ -341,7 +180,7 @@ class MyPetScreen extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
             child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              SizedBox(width: 82, child: Text(r[0], style: T.sub)),
+              SizedBox(width: 96, child: Text(r[0], style: T.sub)),
               Expanded(child: Text(r[1], style: T.bodyS)),
             ]),
           ),

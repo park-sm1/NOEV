@@ -35,14 +35,14 @@ class _MedicalHistoryScreenState extends State<MedicalHistoryScreen> {
             elevation: 0,
             scrolledUnderElevation: 0,
             leading: IconButton(
-              icon: const Icon(Icons.arrow_back, color: T.soft, size: 20),
+              icon: const Icon(Icons.arrow_back, color: T.ink, size: 24),
               onPressed: () => Navigator.pop(context),
             ),
             title: const Text('진료와 접종 기록',
                 style: TextStyle(
                     fontFamily: T.body,
-                    fontSize: 14.5,
-                    fontWeight: FontWeight.w500,
+                    fontSize: 18,
+                    fontWeight: FontWeight.w700,
                     color: T.ink)),
             titleSpacing: 0,
             actions: [
@@ -54,7 +54,7 @@ class _MedicalHistoryScreenState extends State<MedicalHistoryScreen> {
             ],
           ),
           body: ListView(
-            padding: const EdgeInsets.fromLTRB(18, 4, 18, 28),
+            padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
             children: [
               Row(children: [
                 Expanded(child: _tabBtn(0, '진료 내역', p.medical.length)),
@@ -94,8 +94,8 @@ class _MedicalHistoryScreenState extends State<MedicalHistoryScreen> {
         child: Text('$label $count',
             style: TextStyle(
                 fontFamily: T.body,
-                fontSize: 13.5,
-                fontWeight: on ? FontWeight.w500 : FontWeight.w300,
+                fontSize: 16,
+                fontWeight: on ? FontWeight.w500 : FontWeight.w400,
                 color: on ? Colors.white : T.soft)),
       ),
     );
@@ -130,7 +130,7 @@ class _MedicalHistoryScreenState extends State<MedicalHistoryScreen> {
                               child: Text(m.clinic,
                                   style: const TextStyle(
                                       fontFamily: T.body,
-                                      fontSize: 14.5,
+                                      fontSize: 16,
                                       fontWeight: FontWeight.w500,
                                       color: T.ink)),
                             ),
@@ -196,7 +196,7 @@ class _MedicalHistoryScreenState extends State<MedicalHistoryScreen> {
                               child: Text(v.name,
                                   style: const TextStyle(
                                       fontFamily: T.body,
-                                      fontSize: 14.5,
+                                      fontSize: 16,
                                       fontWeight: FontWeight.w500,
                                       color: T.ink)),
                             ),
@@ -212,7 +212,7 @@ class _MedicalHistoryScreenState extends State<MedicalHistoryScreen> {
                               style: const TextStyle(
                                   fontFamily: T.body,
                                   fontWeight: FontWeight.w500,
-                                  fontSize: 13,
+                                  fontSize: 15,
                                   color: T.stampInk)),
                         ),
                       if (v.reaction == null && !v.watchDone)
@@ -359,8 +359,8 @@ class _MedicalHistoryScreenState extends State<MedicalHistoryScreen> {
                     '같은 제품을 피할지 수의사와 상의할 수 있어요.',
                     style: TextStyle(
                         fontFamily: T.body,
-                        fontWeight: FontWeight.w300,
-                        fontSize: 12.5,
+                        fontWeight: FontWeight.w400,
+                        fontSize: 15,
                         height: 1.65,
                         color: T.deep)),
               ),
@@ -397,7 +397,7 @@ class _MedicalHistoryScreenState extends State<MedicalHistoryScreen> {
             hintText: hint,
             hintStyle: T.sub,
             filled: true,
-            fillColor: T.card,
+            fillColor: T.appBg,
             contentPadding:
                 const EdgeInsets.symmetric(horizontal: 13, vertical: 13),
             border: OutlineInputBorder(

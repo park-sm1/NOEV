@@ -25,14 +25,14 @@ class CareScreen extends StatelessWidget {
             elevation: 0,
             scrolledUnderElevation: 0,
             leading: IconButton(
-              icon: const Icon(Icons.arrow_back, color: T.soft, size: 20),
+              icon: const Icon(Icons.arrow_back, color: T.ink, size: 24),
               onPressed: () => Navigator.pop(context),
             ),
             title: const Text('케어 일정',
                 style: TextStyle(
                     fontFamily: T.body,
-                    fontSize: 14.5,
-                    fontWeight: FontWeight.w500,
+                    fontSize: 18,
+                    fontWeight: FontWeight.w700,
                     color: T.ink)),
             titleSpacing: 0,
             actions: [
@@ -43,7 +43,7 @@ class CareScreen extends StatelessWidget {
             ],
           ),
           body: ListView(
-            padding: const EdgeInsets.fromLTRB(18, 4, 18, 28),
+            padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
             children: [
               // 이력을 모르면 앱이 재접종 여부를 판단하지 않는다.
               if (p.vaxHistory == VaxHistory.unknown)
@@ -56,14 +56,13 @@ class CareScreen extends StatelessWidget {
                           '판단할 수 있어서, NOEV는 시기를 계산하지 않고 그대로 두었어요.',
                           style: TextStyle(
                               fontFamily: T.body,
-                              fontWeight: FontWeight.w300,
-                              fontSize: 12.5,
+                              fontWeight: FontWeight.w400,
+                              fontSize: 15,
                               height: 1.65,
                               color: T.stampInk),
                         ),
                         const SizedBox(height: 10),
                         NButton('이력을 알고 있어요',
-                            color: T.stamp,
                             onTap: () => store.setVaxHistory(VaxHistory.known)),
                       ]),
                 ),
@@ -88,7 +87,7 @@ class CareScreen extends StatelessWidget {
                                     Text(t.name,
                                         style: const TextStyle(
                                             fontFamily: T.body,
-                                            fontSize: 14,
+                                            fontSize: 16,
                                             color: T.ink)),
                                     if (t.due != null)
                                       Text(
@@ -100,14 +99,14 @@ class CareScreen extends StatelessWidget {
                                 crossAxisAlignment: CrossAxisAlignment.end,
                                 children: [
                                   if (d != null)
-                                    Text(d < 0 ? '${-d}일 지남' : 'D-$d',
+                                    Text(d < 0 ? '${-d}일 지남' : (d == 0 ? '곧' : '$d일 뒤'),
                                         style: T.label.copyWith(
                                             color: d < 0 ? T.stamp : T.faint)),
                                   InkWell(
                                     onTap: () => store.completeTask(t.id),
                                     child: Padding(
-                                      padding: const EdgeInsets.only(top: 4),
-                                      child: Text('완료',
+                                      padding: const EdgeInsets.fromLTRB(16, 10, 0, 6),
+                                      child: Text('다 했어요',
                                           style:
                                               T.label.copyWith(color: T.teal)),
                                     ),
@@ -142,7 +141,7 @@ class CareScreen extends StatelessWidget {
                               Text(t.name,
                                   style: const TextStyle(
                                       fontFamily: T.body,
-                                      fontSize: 14,
+                                      fontSize: 16,
                                       color: T.soft)),
                               Text('${t.doneAt!.month}.${t.doneAt!.day}',
                                   style: T.label),
@@ -184,7 +183,7 @@ class CareScreen extends StatelessWidget {
                 hintText: '예: 종합백신 추가 접종',
                 hintStyle: T.sub,
                 filled: true,
-                fillColor: T.card,
+                fillColor: T.appBg,
                 border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(T.radiusBtn),
                     borderSide: const BorderSide(color: T.rule2)),

@@ -50,12 +50,12 @@ class _BreedPickerState extends State<BreedPicker> {
                   child: Text(b.name,
                       style: const TextStyle(
                           fontFamily: T.body,
-                          fontWeight: FontWeight.w300,
-                          fontSize: 14.5,
+                          fontWeight: FontWeight.w400,
+                          fontSize: 16,
                           color: T.ink))),
               Text(b.traits,
                   style: const TextStyle(
-                      fontFamily: T.mono, fontSize: 10, color: T.faint)),
+                      fontFamily: T.mono, fontSize: 14, color: T.faint)),
             ]),
           ),
         ));
@@ -69,7 +69,7 @@ class _BreedPickerState extends State<BreedPicker> {
           hintStyle: T.sub,
           prefixIcon: const Icon(Icons.search, size: 18, color: T.faint),
           filled: true,
-          fillColor: T.card,
+          fillColor: T.appBg,
           contentPadding: const EdgeInsets.symmetric(vertical: 12),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(T.radiusBtn),

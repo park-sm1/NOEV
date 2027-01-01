@@ -5,6 +5,7 @@ import '../theme.dart';
 import '../data/breeds.dart';
 import '../logic/cards.dart';
 import '../widgets/breed_picker.dart';
+import '../widgets/logo.dart';
 
 /// 온보딩 4단계.
 /// 필수는 종 하나뿐이고 품종과 나이는 건너뛸 수 있다.
@@ -33,7 +34,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       backgroundColor: T.appBg,
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(18, 8, 18, 32),
+          padding: const EdgeInsets.fromLTRB(20, 8, 18, 32),
           child: switch (step) {
             0 => _intro(),
             1 => _speciesStep(),
@@ -51,7 +52,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         child: IconButton(
           padding: EdgeInsets.zero,
           alignment: Alignment.centerLeft,
-          icon: const Icon(Icons.arrow_back, color: T.soft, size: 20),
+          icon: const Icon(Icons.arrow_back, color: T.ink, size: 24),
           onPressed: () => setState(() => step = to),
         ),
       );
@@ -65,39 +66,48 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   Widget _intro() => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const SizedBox(height: 60),
-          Center(
+          const SizedBox(height: 28),
+          const NoevWordmark(height: 34),
+          const SizedBox(height: 44),
+          const Text('“언제부터\n그랬어요?”',
+              style: TextStyle(
+                  fontFamily: T.disp,
+                  fontSize: 42,
+                  height: 1.2,
+                  letterSpacing: -1.6,
+                  color: T.ink)),
+          const SizedBox(height: 16),
+          const Text('수의사의 첫 질문에, 기억 대신 기록으로 답하세요. 매일 한 줄이면 병원에 보여줄 한 장이 됩니다.',
+              style: T.bodyM),
+          const SizedBox(height: 40),
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.fromLTRB(24, 30, 24, 0),
+            decoration: BoxDecoration(
+                color: T.wash,
+                borderRadius: BorderRadius.circular(T.radiusCard)),
             child: Column(children: [
-              const ProgressRing(value: 1, size: 76),
-              const SizedBox(height: 18),
-              const Text('NOEV',
-                  style: TextStyle(
-                      fontFamily: T.mono,
-                      fontSize: 26,
-                      letterSpacing: 4,
-                      color: T.deep)),
-              const SizedBox(height: 8),
-              Text('반려동물의 모든 순간을 위한 하나의 서비스', style: T.sub),
+              const Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    PetMark(height: 84),
+                    SizedBox(width: 22),
+                    PetMark(height: 84, dog: true),
+                    SizedBox(width: 20),
+                    PetMark(height: 52),
+                  ]),
+              Container(height: 4, color: T.ink),
+              const SizedBox(height: 24),
             ]),
           ),
-          const SizedBox(height: 44),
-          const Text('진료실에서 말문이\n막히는 일, 이제 없도록.', style: T.h1),
-          const SizedBox(height: 14),
-          Text('품종에 맞는 케어를 미리 알려드리고, 매일의 기록을 병원에 보여줄 한 장으로 정리해 드려요.',
-              style: T.sub),
-          const SizedBox(height: 26),
-          const NCard(
-            dashed: true,
-            child: Text('NOEV는 질병을 진단하거나 치료하지 않아요. 기록을 정리하고, 수의사에게 무엇을 물어볼지 함께 준비해요.',
-                style: T.sub),
-          ),
-          const SizedBox(height: 24),
+          const SizedBox(height: 28),
           NButton('시작하기', onTap: () => setState(() => step = 1)),
-          const SizedBox(height: 12),
-          const Center(
-            child: Text('계속하면 이용약관과 개인정보처리방침에 동의하는 것으로 봅니다.',
-                style: T.fine, textAlign: TextAlign.center),
-          ),
+          const SizedBox(height: 14),
+          const Text('NOEV는 병을 진단하지 않아요. 기록을 정리하고 수의사에게 물어볼 것을 함께 준비해요.',
+              style: T.fine),
+          const SizedBox(height: 6),
+          const Text('계속하면 이용 안내와 개인정보 안내에 동의하는 것으로 봅니다.', style: T.fine),
         ],
       );
 
@@ -115,14 +125,16 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             breedName = null;
           }),
           child: Row(children: [
-            _tick(on),
-            const SizedBox(width: 10),
+            PetMark(height: 40, dog: sp == Species.dog),
+            const SizedBox(width: 16),
             Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(label,
                   style: const TextStyle(
-                      fontFamily: T.body, fontSize: 15.5, color: T.ink)),
-              Text('$count종 지원', style: T.sub),
+                      fontFamily: T.body, fontSize: 17, color: T.ink)),
+              Text('품종 $count가지', style: T.sub),
             ]),
+            const Spacer(),
+            _tick(on),
           ]),
         ),
       );
@@ -182,7 +194,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 children: [
                   Text(label,
                       style: const TextStyle(
-                          fontFamily: T.body, fontSize: 14, color: T.ink)),
+                          fontFamily: T.body, fontSize: 16, color: T.ink)),
                   const Icon(Icons.chevron_right, size: 18, color: T.faint),
                 ]),
           ),
@@ -271,7 +283,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               children: [
                 Text(label,
                     style: const TextStyle(
-                        fontFamily: T.body, fontSize: 14, color: T.ink)),
+                        fontFamily: T.body, fontSize: 16, color: T.ink)),
                 Text(tag,
                     style: T.label.copyWith(color: on ? T.teal : T.faint)),
               ]),
@@ -325,8 +337,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 '추정 나이로 저장돼요. 화면에 "약 O세"로 표시되고, 병원에서 말할 때 헷갈리지 않도록 추정 표시가 유지돼요.',
                 style: TextStyle(
                     fontFamily: T.body,
-                    fontWeight: FontWeight.w300,
-                    fontSize: 12.5,
+                    fontWeight: FontWeight.w400,
+                    fontSize: 15,
                     height: 1.65,
                     color: T.deep)),
           ),
@@ -338,8 +350,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             child: Text('나이를 몰라도 괜찮아요. 접종 시기 계산만 빠지고 나머지 기능은 그대로 쓸 수 있어요.',
                 style: TextStyle(
                     fontFamily: T.body,
-                    fontWeight: FontWeight.w300,
-                    fontSize: 12.5,
+                    fontWeight: FontWeight.w400,
+                    fontSize: 15,
                     height: 1.65,
                     color: T.deep)),
           ),
@@ -353,11 +365,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         onTap: tap,
         borderRadius: BorderRadius.circular(21),
         child: Container(
-          width: 42,
-          height: 42,
+          width: 52,
+          height: 52,
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: T.card,
+            color: T.appBg,
             shape: BoxShape.circle,
             border: Border.all(color: T.rule2),
           ),
@@ -401,8 +413,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 }
 
 Widget _tick(bool on) => Container(
-      width: 20,
-      height: 20,
+      width: 26,
+      height: 26,
       decoration: BoxDecoration(
         color: on ? T.teal : Colors.transparent,
         shape: BoxShape.circle,
@@ -417,7 +429,7 @@ InputDecoration _fieldDeco(String hint) => InputDecoration(
       hintText: hint,
       hintStyle: T.sub,
       filled: true,
-      fillColor: T.card,
+      fillColor: T.appBg,
       contentPadding: const EdgeInsets.symmetric(horizontal: 13, vertical: 14),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(T.radiusBtn),

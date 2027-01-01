@@ -19,6 +19,7 @@ class _LogEntryScreenState extends State<LogEntryScreen> {
   double weight = 4.0;
   String text = '';
   bool addQuestion = false;
+  DateTime day = DateTime.now();
   final List<String> photos = [];
   final ctrl = TextEditingController();
 
@@ -34,7 +35,15 @@ class _LogEntryScreenState extends State<LogEntryScreen> {
   static const quick = {
     LogType.food: ['잘 먹음', '반만 먹음', '거부'],
     LogType.litter: ['평소와 같음', '횟수 늘어남', '소변 안 봄'],
-    LogType.symptom: ['구토', '설사', '기침', '절뚝임', '기력 없음'],
+    LogType.symptom: [
+      '목을 긁음',
+      '배를 핥음',
+      '구토',
+      '설사',
+      '기침',
+      '절뚝임',
+      '기력 없음'
+    ],
     LogType.med: ['처방약 투여'],
     LogType.note: <String>[],
   };
@@ -64,9 +73,9 @@ class _LogEntryScreenState extends State<LogEntryScreen> {
       backgroundColor: T.appBg,
       appBar: _bar(context, '오늘 기록'),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(18, 4, 18, 28),
+        padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
         children: [
-          Text('무엇을 남길까요', style: T.label),
+          Text('무엇을 남길까요?', style: T.h2),
           const SizedBox(height: 10),
           Wrap(
             children: labels.entries
@@ -82,10 +91,12 @@ class _LogEntryScreenState extends State<LogEntryScreen> {
           const SizedBox(height: 14),
           if (type == LogType.weight) _weightInput(lw) else _textInput(),
           if (type == LogType.weight && lw != null) _warnBox(lw),
-          const SizedBox(height: 14),
+          const SizedBox(height: 20),
+          _daySection(),
+          const SizedBox(height: 20),
           _photoSection(),
           const SizedBox(height: 14),
-          NButton('저장', onTap: canSave ? _save : null),
+          NButton('한 줄 남기기', onTap: canSave ? _save : null),
         ],
       ),
     );
@@ -101,7 +112,7 @@ class _LogEntryScreenState extends State<LogEntryScreen> {
         Row(mainAxisAlignment: MainAxisAlignment.center, children: [
           _stepBtn('−', () => setState(() => weight = (weight - 0.1).clamp(0.1, 120))),
           SizedBox(
-            width: 130,
+            width: 150,
             child: Text('${weight.toStringAsFixed(1)} kg',
                 textAlign: TextAlign.center, style: T.numStyle),
           ),
@@ -163,8 +174,8 @@ class _LogEntryScreenState extends State<LogEntryScreen> {
             '다음 진료 때 물어볼 질문에 담아둘까요?',
             style: const TextStyle(
                 fontFamily: T.body,
-                fontWeight: FontWeight.w300,
-                fontSize: 12.5,
+                fontWeight: FontWeight.w400,
+                fontSize: 15,
                 height: 1.65,
                 color: T.stampInk),
           ),
@@ -188,6 +199,37 @@ class _LogEntryScreenState extends State<LogEntryScreen> {
         ]),
       ),
     );
+  }
+
+  bool _same(DateTime a, DateTime b) =>
+      a.year == b.year && a.month == b.month && a.day == b.day;
+
+  /// 언제 있었던 일인지. 깜빡한 날의 기록도 제 날짜에 남아야 이어서 볼 수 있다.
+  Widget _daySection() {
+    final now = DateTime.now();
+    final yday = now.subtract(const Duration(days: 1));
+    final other = !_same(day, now) && !_same(day, yday);
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      const Text('언제였나요', style: T.label),
+      const SizedBox(height: 8),
+      Wrap(children: [
+        NPill('오늘', on: _same(day, now), onTap: () => setState(() => day = now)),
+        NPill('어제',
+            on: _same(day, yday), onTap: () => setState(() => day = yday)),
+        NPill(other ? '${day.month}월 ${day.day}일' : '다른 날',
+            on: other, onTap: () async {
+          final d = await showDatePicker(
+            context: context,
+            initialDate: day,
+            firstDate: DateTime(now.year - 5),
+            lastDate: now,
+          );
+          if (d != null && mounted) {
+            setState(() => day = DateTime(d.year, d.month, d.day, 12));
+          }
+        }),
+      ]),
+    ]);
   }
 
   /// 사진 첨부. 갤러리에서 고른 원본 경로를 그대로 쓰지 않고
@@ -228,7 +270,7 @@ class _LogEntryScreenState extends State<LogEntryScreen> {
                         child: Container(
                           padding: const EdgeInsets.all(3),
                           decoration: const BoxDecoration(
-                              color: Color(0xCC1B2A2C), shape: BoxShape.circle),
+                              color: Color(0xCC1B2559), shape: BoxShape.circle),
                           child: const Icon(Icons.close,
                               size: 12, color: Colors.white),
                         ),
@@ -253,20 +295,20 @@ class _LogEntryScreenState extends State<LogEntryScreen> {
             const SizedBox(width: 7),
             Text(label,
                 style: const TextStyle(
-                    fontFamily: T.body, fontSize: 13, color: T.teal)),
+                    fontFamily: T.body, fontSize: 15, color: T.teal)),
           ]),
         ),
       );
 
   Widget _stepBtn(String s, VoidCallback tap) => InkWell(
         onTap: tap,
-        borderRadius: BorderRadius.circular(21),
+        borderRadius: BorderRadius.circular(26),
         child: Container(
-          width: 42,
-          height: 42,
+          width: 52,
+          height: 52,
           alignment: Alignment.center,
           decoration: BoxDecoration(
-              color: T.card,
+              color: T.appBg,
               shape: BoxShape.circle,
               border: Border.all(color: T.rule2)),
           child: Text(s, style: const TextStyle(fontSize: 19, color: T.teal)),
@@ -278,14 +320,14 @@ class _LogEntryScreenState extends State<LogEntryScreen> {
     if (type == LogType.weight) {
       final lw = PetLogic.lastWeight(p);
       store.addLog(LogType.weight,
-          num: weight, unit: 'kg', photos: photos);
+          num: weight, unit: 'kg', photos: photos, at: day);
       if (addQuestion && lw != null) {
         final pct = ((weight - lw.num!) / lw.num!) * 100;
         store.addQuestion(
             '최근 체중이 ${pct.abs().toStringAsFixed(1)}% 줄었는데 검사가 필요한가요?');
       }
     } else {
-      store.addLog(type, text: text.trim(), photos: photos);
+      store.addLog(type, text: text.trim(), photos: photos, at: day);
     }
     Navigator.pop(context);
     ScaffoldMessenger.of(context)
@@ -299,14 +341,14 @@ PreferredSizeWidget _bar(BuildContext context, String title) => AppBar(
       elevation: 0,
       scrolledUnderElevation: 0,
       leading: IconButton(
-        icon: const Icon(Icons.arrow_back, color: T.soft, size: 20),
+        icon: const Icon(Icons.arrow_back, color: T.ink, size: 24),
         onPressed: () => Navigator.pop(context),
       ),
       title: Text(title,
           style: const TextStyle(
               fontFamily: T.body,
-              fontSize: 14.5,
-              fontWeight: FontWeight.w500,
+              fontSize: 18,
+              fontWeight: FontWeight.w700,
               color: T.ink)),
       centerTitle: false,
       titleSpacing: 0,

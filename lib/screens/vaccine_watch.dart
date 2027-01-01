@@ -56,20 +56,20 @@ class _VaccineWatchScreenState extends State<VaccineWatchScreen> {
         title: const Text('접종 후 관찰',
             style: TextStyle(
                 fontFamily: T.body,
-                fontSize: 14.5,
-                fontWeight: FontWeight.w500,
+                fontSize: 18,
+                fontWeight: FontWeight.w700,
                 color: T.ink)),
         titleSpacing: 0,
       ),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(18, 4, 18, 28),
+        padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
         children: [
           NCard(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(v.name,
                   style: const TextStyle(
                       fontFamily: T.body,
-                      fontSize: 15,
+                      fontSize: 17,
                       fontWeight: FontWeight.w500,
                       color: T.ink)),
               const SizedBox(height: 4),
@@ -90,7 +90,7 @@ class _VaccineWatchScreenState extends State<VaccineWatchScreen> {
               const Text('아래 신호가 보이면 바로 병원에 연락하세요',
                   style: TextStyle(
                       fontFamily: T.body,
-                      fontSize: 13.5,
+                      fontSize: 16,
                       fontWeight: FontWeight.w500,
                       color: T.stampInk)),
               const SizedBox(height: 8),
@@ -99,8 +99,8 @@ class _VaccineWatchScreenState extends State<VaccineWatchScreen> {
                     child: Text('· $s',
                         style: const TextStyle(
                             fontFamily: T.body,
-                            fontWeight: FontWeight.w300,
-                            fontSize: 12.5,
+                            fontWeight: FontWeight.w400,
+                            fontSize: 15,
                             height: 1.6,
                             color: T.stampInk)),
                   )),
@@ -109,8 +109,8 @@ class _VaccineWatchScreenState extends State<VaccineWatchScreen> {
                   '급성 반응은 가볍게 시작해도 빠르게 나빠질 수 있어서, 지켜보지 말고 바로 연락하는 편이 안전합니다.',
                   style: TextStyle(
                       fontFamily: T.body,
-                      fontWeight: FontWeight.w300,
-                      fontSize: 12,
+                      fontWeight: FontWeight.w400,
+                      fontSize: 15,
                       height: 1.6,
                       color: T.stampInk)),
             ]),
@@ -129,7 +129,7 @@ class _VaccineWatchScreenState extends State<VaccineWatchScreen> {
                         Text(w[0],
                             style: const TextStyle(
                                 fontFamily: T.body,
-                                fontSize: 14,
+                                fontSize: 16,
                                 fontWeight: FontWeight.w500,
                                 color: T.ink)),
                         const SizedBox(height: 4),
@@ -166,7 +166,7 @@ class _VaccineWatchScreenState extends State<VaccineWatchScreen> {
               hintText: '그 밖에 눈에 띄는 점',
               hintStyle: T.sub,
               filled: true,
-              fillColor: T.card,
+              fillColor: T.appBg,
               contentPadding:
                   const EdgeInsets.symmetric(horizontal: 13, vertical: 13),
               border: OutlineInputBorder(

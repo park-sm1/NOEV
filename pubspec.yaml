@@ -1,7 +1,7 @@
 name: noev
-description: NOEV — 반려동물의 모든 순간을 위한 하나의 서비스
+description: NOEV 강아지·고양이 건강 기록
 publish_to: 'none'
-version: 0.4.0+4
+version: 0.5.0+5
 
 environment:
   sdk: '>=3.5.0 <4.0.0'
@@ -45,24 +45,22 @@ flutter_launcher_icons:
   android: true
   ios: true
   image_path: "assets/icon/icon.png"
-  adaptive_icon_background: "#0E6157"
+  adaptive_icon_background: "#1B2559"
   adaptive_icon_foreground: "assets/icon/icon_fg.png"
   remove_alpha_ios: true
 
 flutter:
   uses-material-design: true
   fonts:
-    - family: SongMyung
+    # Wanted Sans (SIL Open Font License 1.1, assets/fonts/OFL.txt)
+    - family: Noev
       fonts:
-        - asset: assets/fonts/SongMyung-Regular.ttf
-    - family: PlexKR
-      fonts:
-        - asset: assets/fonts/IBMPlexSansKR-Light.ttf
-          weight: 300
-        - asset: assets/fonts/IBMPlexSansKR-Regular.ttf
+        - asset: assets/fonts/WantedSans-Regular.ttf
           weight: 400
-        - asset: assets/fonts/IBMPlexSansKR-Medium.ttf
+        - asset: assets/fonts/WantedSans-SemiBold.ttf
           weight: 500
-    - family: PlexMono
+        - asset: assets/fonts/WantedSans-Bold.ttf
+          weight: 700
+    - family: NoevDisp
       fonts:
-        - asset: assets/fonts/IBMPlexMono-Regular.ttf
+        - asset: assets/fonts/WantedSans-ExtraBold.ttf

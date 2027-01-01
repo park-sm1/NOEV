@@ -1,50 +1,60 @@
 import 'package:flutter/material.dart';
 
 /// NOEV 디자인 토큰
-/// 색은 장식이 아니라 의미다. stamp 가 보이면 언제나 건강 위험 표시이므로
-/// 강조나 삭제 버튼에 쓰지 않는다.
+/// 바탕은 흰색, 글자와 버튼은 남색, 강조는 노랑 하나다.
+/// 강아지와 고양이가 잘 구분하는 두 색(파랑·노랑)에서 가져왔다.
+/// stamp(붉은색)는 언제나 건강 신호이므로 강조나 장식에 쓰지 않는다.
 class T {
-  static const appBg = Color(0xFFF7F9F4);
-  static const card = Color(0xFFFFFFFF);
-  static const ink = Color(0xFF1B2A2C);
-  static const soft = Color(0xFF3D4E4F);
-  static const faint = Color(0xFF74837F);
-  static const teal = Color(0xFF0E6157);
-  static const deep = Color(0xFF083F39);
-  static const wash = Color(0xFFDDE8E2);
-  static const stamp = Color(0xFFC6402B);
-  static const stampWash = Color(0xFFF6E4DF);
-  static const stampInk = Color(0xFF8B2C1C);
-  static const gold = Color(0xFFA8791F);
-  static const rule = Color(0x1F1B2A2C);
-  static const rule2 = Color(0x401B2A2C);
+  static const appBg = Color(0xFFFFFFFF);
+  static const card = Color(0xFFF0F6FE);
+  static const ink = Color(0xFF1B2559);
+  static const soft = Color(0xFF465079);
+  static const faint = Color(0xFF5F6890);
+  static const teal = ink; // 예전 이름. 화면 코드가 함께 쓴다.
+  static const deep = ink;
+  static const wash = Color(0xFFCFE6FF);
+  static const yellow = Color(0xFFFFC93C);
+  static const yellowWash = Color(0xFFFFEDB8);
+  static const stamp = Color(0xFFB93A1C);
+  static const stampWash = Color(0xFFFDEBE4);
+  static const stampInk = Color(0xFF8A2A13);
+  static const gold = Color(0xFF7A5A00);
+  static const rule = Color(0xFFDCE4F1);
+  static const rule2 = Color(0xFFBECADF);
+  static const onInk = Color(0xFFFFFFFF);
+  static const onInkSoft = Color(0xFFD5DEF7);
 
-  static const disp = 'SongMyung';
-  static const body = 'PlexKR';
-  static const mono = 'PlexMono';
+  /// 제목 글꼴은 굵은 파일을 따로 등록해 둔 것이라 fontWeight 를 주지 않는다.
+  static const disp = 'NoevDisp';
+  static const body = 'Noev';
+  static const mono = 'Noev';
 
-  // 타이포 스케일
+  // 타이포 스케일. 본문 16, 보조 15, 가장 작은 글자 14.
   static const h1 = TextStyle(
-      fontFamily: disp, fontSize: 22, height: 1.4, color: ink);
-  static const h2 = TextStyle(fontFamily: disp, fontSize: 19, color: ink);
+      fontFamily: disp, fontSize: 28, height: 1.32, letterSpacing: -0.8, color: ink);
+  static const h2 = TextStyle(
+      fontFamily: disp, fontSize: 24, height: 1.35, letterSpacing: -0.6, color: ink);
+  static const h3 = TextStyle(
+      fontFamily: disp, fontSize: 18, height: 1.4, letterSpacing: -0.3, color: ink);
   static const bodyM = TextStyle(
-      fontFamily: body, fontWeight: FontWeight.w400, fontSize: 15, height: 1.75, color: ink);
+      fontFamily: body, fontSize: 16.5, height: 1.6, color: ink);
   static const bodyS = TextStyle(
-      fontFamily: body, fontWeight: FontWeight.w400, fontSize: 14, height: 1.75, color: soft);
+      fontFamily: body, fontSize: 16, height: 1.6, color: soft);
   static const sub = TextStyle(
-      fontFamily: body, fontWeight: FontWeight.w400, fontSize: 13, height: 1.65, color: soft);
+      fontFamily: body, fontSize: 15, height: 1.55, color: soft);
   static const label = TextStyle(
-      fontFamily: mono, fontSize: 11, letterSpacing: 1.1, color: soft);
-  static const numStyle = TextStyle(fontFamily: mono, fontSize: 30, color: ink);
+      fontFamily: body, fontWeight: FontWeight.w700, fontSize: 15, color: soft);
+  static const numStyle = TextStyle(
+      fontFamily: disp, fontSize: 32, letterSpacing: -0.8, color: ink);
   static const fine = TextStyle(
-      fontFamily: body, fontWeight: FontWeight.w400, fontSize: 12, height: 1.7, color: faint);
+      fontFamily: body, fontSize: 14, height: 1.55, color: faint);
 
   // 레이아웃 토큰
-  static const screenPad = EdgeInsets.symmetric(horizontal: 18);
-  static const cardPad = EdgeInsets.all(14);
-  static const cardGap = 9.0;
-  static const radiusCard = 10.0;
-  static const radiusBtn = 8.0;
+  static const screenPad = EdgeInsets.symmetric(horizontal: 20);
+  static const cardPad = EdgeInsets.all(18);
+  static const cardGap = 10.0;
+  static const radiusCard = 20.0;
+  static const radiusBtn = 14.0;
 
   static ThemeData theme() => ThemeData(
         useMaterial3: true,
@@ -53,9 +63,19 @@ class T {
         colorScheme: ColorScheme.fromSeed(
           seedColor: teal,
           primary: teal,
+          onPrimary: onInk,
           surface: appBg,
         ),
         splashFactory: InkRipple.splashFactory,
+        snackBarTheme: const SnackBarThemeData(
+          backgroundColor: ink,
+          behavior: SnackBarBehavior.floating,
+          contentTextStyle: TextStyle(
+              fontFamily: body,
+              fontSize: 16,
+              fontWeight: FontWeight.w500,
+              color: onInk),
+        ),
       );
 }
 
@@ -87,10 +107,11 @@ class NCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: bg ?? (dashed ? Colors.transparent : T.card),
         borderRadius: BorderRadius.circular(T.radiusCard),
-        border: Border.all(
-          color: border ?? (selected ? T.teal : T.rule),
-          width: selected ? 1.5 : 1,
-        ),
+        border: selected || border != null || dashed
+            ? Border.all(
+                color: border ?? (selected ? T.ink : T.rule),
+                width: selected ? 2 : 1.5)
+            : null,
       ),
       child: child,
     );
@@ -124,18 +145,19 @@ class NButton extends StatelessWidget {
           backgroundColor: secondary
               ? Colors.transparent
               : (enabled ? (color ?? T.teal) : T.rule2),
-          foregroundColor: secondary ? T.deep : (fg ?? const Color(0xFFF4F8F4)),
-          padding: const EdgeInsets.symmetric(vertical: 14),
+          foregroundColor: secondary ? T.ink : (fg ?? T.onInk),
+          disabledForegroundColor: T.onInk,
+          padding: const EdgeInsets.symmetric(vertical: 15),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(T.radiusBtn),
             side: secondary
-                ? const BorderSide(color: T.rule2)
+                ? const BorderSide(color: T.rule2, width: 1.5)
                 : BorderSide.none,
           ),
         ),
         child: Text(label,
             style: const TextStyle(
-                fontFamily: T.body, fontSize: 14.5, fontWeight: FontWeight.w500)),
+                fontFamily: T.body, fontSize: 16.5, fontWeight: FontWeight.w700)),
       ),
     );
   }
@@ -154,19 +176,19 @@ class NPill extends StatelessWidget {
       onTap: onTap,
       borderRadius: BorderRadius.circular(16),
       child: Container(
-        margin: const EdgeInsets.only(right: 5, bottom: 6),
-        padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 7),
+        margin: const EdgeInsets.only(right: 7, bottom: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
         decoration: BoxDecoration(
-          color: on ? T.deep : Colors.transparent,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: on ? T.deep : T.rule2),
+          color: on ? T.ink : T.appBg,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: on ? T.ink : T.rule2, width: 1.5),
         ),
         child: Text(label,
             style: TextStyle(
                 fontFamily: T.body,
-                fontSize: 12.5,
-                fontWeight: FontWeight.w300,
-                color: on ? const Color(0xFFF4F8F4) : T.soft)),
+                fontSize: 15.5,
+                fontWeight: FontWeight.w500,
+                color: on ? T.onInk : T.ink)),
       ),
     );
   }
@@ -179,16 +201,16 @@ class NTag extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
         margin: const EdgeInsets.only(right: 4, bottom: 4),
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
         decoration: BoxDecoration(
-            color: T.wash, borderRadius: BorderRadius.circular(2)),
+            color: T.wash, borderRadius: BorderRadius.circular(8)),
         child: Text(label,
             style: const TextStyle(
-                fontFamily: T.body, fontSize: 11, color: T.deep)),
+                fontFamily: T.body, fontSize: 14.5, fontWeight: FontWeight.w500, color: T.ink)),
       );
 }
 
-/// 진행률 링. 로고와 같은 도형이다.
+/// 진행률 링.
 ///
 /// 세로 공간을 링과 인식표가 나눠 쓰기 때문에, 지름을 높이 기준으로 계산해야
 /// 둘이 겹치지 않는다. 이전에 가로 기준으로 계산해 점과 링이 붙어 보이는 문제가 있었다.
@@ -249,8 +271,6 @@ class _RingPainter extends CustomPainter {
     final stroke = d * 0.10;
     final r = d * 0.30;
     final ctr = Offset(s.width / 2, r + stroke / 2 + d * 0.02);
-    final dotR = d * 0.075;
-    final dotY = s.height - dotR - d * 0.02;
 
     // 값이 0이면 배경 링만 보이므로, 그때는 조금 더 진하게 그려
     // 고장 난 것처럼 보이지 않게 한다.
@@ -281,8 +301,6 @@ class _RingPainter extends CustomPainter {
             ..strokeCap = StrokeCap.round);
     }
 
-    c.drawCircle(Offset(s.width / 2, dotY), dotR,
-        Paint()..color = quiet ? T.faint : T.stamp);
   }
 
   @override
@@ -296,10 +314,9 @@ class NoticeBox extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
         width: double.infinity,
-        padding: const EdgeInsets.all(13),
+        padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           color: T.stampWash,
-          border: Border.all(color: T.stamp),
           borderRadius: BorderRadius.circular(T.radiusCard),
         ),
         child: child,
@@ -312,10 +329,10 @@ class InfoBox extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
         width: double.infinity,
-        padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
-        decoration: const BoxDecoration(
-          color: T.wash,
-          border: Border(left: BorderSide(color: T.teal, width: 2)),
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: T.yellowWash,
+          borderRadius: BorderRadius.circular(T.radiusCard),
         ),
         child: child,
       );
@@ -347,14 +364,14 @@ class SubPage extends StatelessWidget {
         elevation: 0,
         scrolledUnderElevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: T.soft, size: 20),
+          icon: const Icon(Icons.arrow_back, color: T.ink, size: 24),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(title,
             style: const TextStyle(
                 fontFamily: T.body,
-                fontSize: 14.5,
-                fontWeight: FontWeight.w500,
+                fontSize: 18,
+                fontWeight: FontWeight.w700,
                 color: T.ink)),
         titleSpacing: 0,
         actions: actions,
@@ -371,15 +388,15 @@ class SectionLabel extends StatelessWidget {
   final VoidCallback? onAction;
   final double top;
   const SectionLabel(this.text,
-      {super.key, this.action, this.onAction, this.top = 22});
+      {super.key, this.action, this.onAction, this.top = 30});
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: EdgeInsets.only(top: top, bottom: 8),
+        padding: EdgeInsets.only(top: top, bottom: 10),
         child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(text, style: T.label),
+              Text(text, style: T.h3),
               if (action != null)
                 InkWell(
                   onTap: onAction,
@@ -415,21 +432,15 @@ class MenuTile extends StatelessWidget {
         child: NCard(
           onTap: onTap,
           child: Row(children: [
-            Container(
-              width: 34,
-              height: 34,
-              decoration:
-                  const BoxDecoration(color: T.wash, shape: BoxShape.circle),
-              child: Icon(icon, size: 17, color: T.teal),
-            ),
-            const SizedBox(width: 12),
+            Icon(icon, size: 24, color: T.ink),
+            const SizedBox(width: 14),
             Expanded(
               child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(title,
                         style: const TextStyle(
-                            fontFamily: T.body, fontSize: 15, color: T.ink)),
+                            fontFamily: T.body, fontSize: 17, fontWeight: FontWeight.w700, color: T.ink)),
                     if (sub != null) ...[
                       const SizedBox(height: 2),
                       Text(sub!, style: T.sub),
@@ -489,18 +500,18 @@ InputDecoration nInput(String hint) => InputDecoration(
       hintText: hint,
       hintStyle: T.sub,
       filled: true,
-      fillColor: T.card,
+      fillColor: T.appBg,
       isDense: true,
-      contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 13),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
       enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(T.radiusBtn),
-          borderSide: const BorderSide(color: T.rule2)),
+          borderSide: const BorderSide(color: T.rule2, width: 1.5)),
       focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(T.radiusBtn),
-          borderSide: const BorderSide(color: T.teal, width: 1.4)),
+          borderSide: const BorderSide(color: T.teal, width: 2)),
       border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(T.radiusBtn),
-          borderSide: const BorderSide(color: T.rule2)),
+          borderSide: const BorderSide(color: T.rule2, width: 1.5)),
     );
 
 /// 금액을 1,000원 형태로

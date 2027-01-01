@@ -60,9 +60,9 @@ class _GuideScreenState extends State<GuideScreen> {
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 12, 18, 0),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(PetLogic.breedLabel(p), style: T.h2),
+              KoText(PetLogic.breedLabel(p), style: T.h2),
               const SizedBox(height: 4),
-              Text(
+              KoText(
                   breed != null
                       ? '${breed.traits} · 기대 수명 ${breed.lifespan}'
                       : '종 공통 정보',
@@ -106,7 +106,7 @@ class _GuideScreenState extends State<GuideScreen> {
           borderRadius: BorderRadius.circular(T.radiusBtn),
           border: Border.all(color: on ? T.teal : T.rule2),
         ),
-        child: Text(label,
+        child: KoText(label,
             style: TextStyle(
                 fontFamily: T.body,
                 fontSize: 16,
@@ -124,7 +124,7 @@ class _GuideScreenState extends State<GuideScreen> {
         NCard(
           dashed: true,
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('품종을 알려주시면 그 품종이 주의할 것을 보여드릴 수 있어요',
+            KoText('품종을 알려주시면 그 품종이 주의할 것을 보여드릴 수 있어요',
                 style: T.bodyS),
             const SizedBox(height: 11),
             NButton('품종 알려주기',
@@ -137,7 +137,7 @@ class _GuideScreenState extends State<GuideScreen> {
     }
     return [
       const NoticeBox(
-        child: Text('아래 정보는 아직 수의사 검토를 받지 않았어요.',
+        child: KoText('아래 정보는 아직 수의사 검토를 받지 않았어요.',
             style: TextStyle(
                 fontFamily: T.body,
                 fontWeight: FontWeight.w400,
@@ -146,18 +146,18 @@ class _GuideScreenState extends State<GuideScreen> {
                 color: T.stampInk)),
       ),
       const SizedBox(height: 14),
-      Text('자주 보고되는 건강 이슈', style: T.label),
+      KoText('자주 보고되는 건강 이슈', style: T.label),
       const SizedBox(height: 4),
-      Text('눌러보면 진단 과정과 치료 방법을 볼 수 있어요', style: T.sub),
+      KoText('눌러보면 진단 과정과 치료 방법을 볼 수 있어요', style: T.sub),
       const SizedBox(height: 9),
       ...risks.asMap().entries.map((e) => _riskCard(e.key, e.value)),
       if (breed != null) ...[
         const SizedBox(height: 14),
         InfoBox(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('병원에서 물어볼 것', style: T.label.copyWith(color: T.teal)),
+            KoText('병원에서 물어볼 것', style: T.label.copyWith(color: T.teal)),
             const SizedBox(height: 5),
-            Text(breed.ask,
+            KoText(breed.ask,
                 style: const TextStyle(
                     fontFamily: T.body,
                     fontWeight: FontWeight.w400,
@@ -170,11 +170,11 @@ class _GuideScreenState extends State<GuideScreen> {
         NButton('질문에 담기', secondary: true, onTap: () {
           store.addQuestion(breed.ask);
           ScaffoldMessenger.of(context)
-              .showSnackBar(const SnackBar(content: Text('질문에 담았어요')));
+              .showSnackBar(const SnackBar(content: KoText('질문에 담았어요')));
         }),
       ],
       const SizedBox(height: 14),
-      const Text('품종별로 보고되는 일반적인 경향이며 개별 진단을 대신하지 않습니다.',
+      const KoText('품종별로 보고되는 일반적인 경향이며 개별 진단을 대신하지 않습니다.',
           style: T.fine),
     ];
   }
@@ -183,7 +183,7 @@ class _GuideScreenState extends State<GuideScreen> {
   List<Widget> _vaccine(Pet p) => [
         NCard(
           dashed: true,
-          child: Text('접종은 품종이 아니라 종과 나이가 정해요. 말티즈와 포메라니안이 다른 백신을 맞지는 않아요.',
+          child: KoText('접종은 품종이 아니라 종과 나이가 정해요. 말티즈와 포메라니안이 다른 백신을 맞지는 않아요.',
               style: T.bodyS),
         ),
         const SizedBox(height: 14),
@@ -197,7 +197,7 @@ class _GuideScreenState extends State<GuideScreen> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Expanded(
-                                child: Text(v[0],
+                                child: KoText(v[0],
                                     style: const TextStyle(
                                         fontFamily: T.body,
                                         fontSize: 17,
@@ -209,21 +209,21 @@ class _GuideScreenState extends State<GuideScreen> {
                               decoration: BoxDecoration(
                                   color: v[1] == '1' ? T.stampWash : T.appBg,
                                   borderRadius: BorderRadius.circular(3)),
-                              child: Text(v[1] == '1' ? '필수' : '선택',
+                              child: KoText(v[1] == '1' ? '필수' : '선택',
                                   style: T.label.copyWith(
                                       color:
                                           v[1] == '1' ? T.stamp : T.faint)),
                             ),
                           ]),
                       const SizedBox(height: 8),
-                      Text(v[2], style: T.bodyS),
+                      KoText(v[2], style: T.bodyS),
                       const SizedBox(height: 4),
-                      Text(v[3], style: T.sub),
+                      KoText(v[3], style: T.sub),
                     ]),
               ),
             )),
         const SizedBox(height: 6),
-        const Text('실제 일정은 아이의 건강 상태에 따라 달라질 수 있어요. 수의사와 정해 주세요.',
+        const KoText('실제 일정은 아이의 건강 상태에 따라 달라질 수 있어요. 수의사와 정해 주세요.',
             style: T.fine),
       ];
 
@@ -232,13 +232,13 @@ class _GuideScreenState extends State<GuideScreen> {
         if (bp != null && bp.documented) ...[
           NCard(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text('이 품종이 잘 겪는 피부 문제', style: T.label),
+              KoText('이 품종이 잘 겪는 피부 문제', style: T.label),
               const SizedBox(height: 8),
               Wrap(children: (bp.conditions as List<String>)
                   .map((c) => NTag(c))
                   .toList()),
               const SizedBox(height: 8),
-              Text(bp.watch as String, style: T.bodyS),
+              KoText(bp.watch as String, style: T.bodyS),
             ]),
           ),
           const SizedBox(height: T.cardGap),
@@ -250,9 +250,9 @@ class _GuideScreenState extends State<GuideScreen> {
               border: Border(left: BorderSide(color: T.teal, width: 2)),
             ),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text('관리 포인트', style: T.label.copyWith(color: T.teal)),
+              KoText('관리 포인트', style: T.label.copyWith(color: T.teal)),
               const SizedBox(height: 4),
-              Text(bp.care as String,
+              KoText(bp.care as String,
                   style: const TextStyle(
                       fontFamily: T.body,
                       fontWeight: FontWeight.w400,
@@ -264,7 +264,7 @@ class _GuideScreenState extends State<GuideScreen> {
         ] else
           NCard(
             dashed: true,
-            child: Text('이 품종에 특별히 보고된 피부 문제는 확인되지 않았어요. '
+            child: KoText('이 품종에 특별히 보고된 피부 문제는 확인되지 않았어요. '
                 '그렇다고 안 생기는 것은 아니니, 가려움이 반복되면 기록해 두세요.',
                 style: T.bodyS),
           ),
@@ -285,11 +285,11 @@ class _GuideScreenState extends State<GuideScreen> {
               child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text('알레르기와 음식',
+                    const KoText('알레르기와 음식',
                         style: TextStyle(
                             fontFamily: T.body, fontSize: 17, color: T.ink)),
                     const SizedBox(height: 2),
-                    Text('조심할 재료와 주면 안 되는 음식', style: T.sub),
+                    KoText('조심할 재료와 주면 안 되는 음식', style: T.sub),
                   ]),
             ),
             const Icon(Icons.chevron_right, size: 18, color: T.faint),
@@ -306,33 +306,22 @@ class _GuideScreenState extends State<GuideScreen> {
         onTap: c == null ? null : () => setState(() => open = isOpen ? null : i),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Container(
-              width: 19,
-              height: 19,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                  shape: BoxShape.circle, border: Border.all(color: T.stamp)),
-              child: Text('${i + 1}',
-                  style: const TextStyle(
-                      fontFamily: T.mono, fontSize: 14, color: T.stamp)),
-            ),
-            const SizedBox(width: 11),
             Expanded(
               child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(r.name,
+                    KoText(r.name,
                         style: const TextStyle(
                             fontFamily: T.body,
                             fontWeight: FontWeight.w500,
                             fontSize: 16,
                             color: T.ink)),
                     const SizedBox(height: 2),
-                    Text(r.why, style: T.sub.copyWith(color: T.soft)),
+                    KoText(r.why, style: T.sub.copyWith(color: T.soft)),
                   ]),
             ),
             if (c != null)
-              Text(isOpen ? '−' : '＋',
+              KoText(isOpen ? '−' : '+',
                   style: TextStyle(
                       fontFamily: T.mono,
                       fontSize: 15,
@@ -350,13 +339,13 @@ class _GuideScreenState extends State<GuideScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     _dt('진단 과정'),
-                    Text(c.dx, style: T.bodyS),
+                    KoText(c.dx, style: T.bodyS),
                     const SizedBox(height: 9),
                     _dt('치료 경로'),
-                    Text(c.tx, style: T.bodyS),
+                    KoText(c.tx, style: T.bodyS),
                     const SizedBox(height: 9),
                     _dt('비용'),
-                    Text(c.fee, style: T.bodyS.copyWith(color: T.stamp)),
+                    KoText(c.fee, style: T.bodyS.copyWith(color: T.stamp)),
                   ]),
             ),
         ]),
@@ -366,6 +355,6 @@ class _GuideScreenState extends State<GuideScreen> {
 
   Widget _dt(String s) => Padding(
         padding: const EdgeInsets.only(bottom: 3),
-        child: Text(s, style: T.label.copyWith(color: T.teal)),
+        child: KoText(s, style: T.label.copyWith(color: T.teal)),
       );
 }

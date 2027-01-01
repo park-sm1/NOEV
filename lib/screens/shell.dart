@@ -21,7 +21,7 @@ class AppShell extends StatelessWidget {
     ('오늘', Icons.today_outlined),
     ('기록', Icons.timeline),
     ('진료 준비', Icons.assignment_outlined),
-    ('내 아이', Icons.pets_outlined),
+    ('내 아이', Icons.account_circle_outlined),
   ];
 
   @override

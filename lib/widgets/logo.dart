@@ -159,3 +159,111 @@ class _LogoPainter extends CustomPainter {
   bool shouldRepaint(covariant _LogoPainter o) =>
       o.color != color || o.dog != dog || o.eye != eye;
 }
+
+/// 로고와 같은 선으로 그린 다른 자세. 빈 화면과 오늘 카드에서 쓴다.
+enum Pose { sit, sleep }
+
+class PetPose extends StatelessWidget {
+  final Pose pose;
+  final bool dog;
+  final double height;
+  final Color color;
+  const PetPose(this.pose,
+      {super.key, this.dog = false, this.height = 48, this.color = T.ink});
+
+  @override
+  Widget build(BuildContext context) {
+    final sleep = pose == Pose.sleep;
+    return ExcludeSemantics(
+      child: CustomPaint(
+          size: Size(height * (sleep ? 144 / 54 : 122 / 118), height),
+          painter: _PosePainter(pose, dog, color)),
+    );
+  }
+}
+
+class _PosePainter extends CustomPainter {
+  final Pose pose;
+  final bool dog;
+  final Color color;
+  _PosePainter(this.pose, this.dog, this.color);
+
+  static final _catSit = Path()
+    ..moveTo(0, 34)
+    ..lineTo(1, 13)
+    ..cubicTo(1.3, 7, 7, 6, 10, 10)
+    ..lineTo(17, 21)
+    ..lineTo(24, 21)
+    ..lineTo(31, 10)
+    ..cubicTo(34, 6, 40, 7, 40, 13)
+    ..lineTo(40, 40)
+    ..cubicTo(64, 50, 86, 78, 86, 106)
+    ..cubicTo(86, 118, 80, 124, 68, 124)
+    ..lineTo(14, 124)
+    ..cubicTo(6, 124, 2, 119, 3, 111)
+    ..lineTo(7, 72)
+    ..cubicTo(2, 62, 0, 50, 0, 34)
+    ..close();
+  static final _dogSit = Path()
+    ..moveTo(0, 30)
+    ..cubicTo(-1, 12, 10, 4, 23, 8)
+    ..cubicTo(36, 3, 47, 13, 45, 27)
+    ..lineTo(43, 40)
+    ..cubicTo(64, 50, 86, 78, 86, 106)
+    ..cubicTo(86, 118, 80, 124, 68, 124)
+    ..lineTo(14, 124)
+    ..cubicTo(6, 124, 2, 119, 3, 111)
+    ..lineTo(7, 72)
+    ..cubicTo(2, 62, 0, 50, 0, 34)
+    ..close();
+  static final _catSitTail = Path()
+    ..moveTo(74, 115)
+    ..cubicTo(98, 121, 116, 112, 112, 92);
+  static final _dogSitTail = Path()
+    ..moveTo(74, 113)
+    ..cubicTo(92, 116, 104, 108, 106, 96);
+  static final _sleep = Path()
+    ..moveTo(2, 106)
+    ..lineTo(3, 84)
+    ..cubicTo(3, 78, 9, 77, 12, 81)
+    ..lineTo(19, 92)
+    ..lineTo(27, 92)
+    ..lineTo(34, 81)
+    ..cubicTo(37, 77, 43, 78, 43, 84)
+    ..lineTo(44, 90)
+    ..cubicTo(60, 74, 86, 69, 108, 76)
+    ..cubicTo(134, 84, 148, 104, 141, 118)
+    ..cubicTo(139, 123, 134, 124, 128, 124)
+    ..lineTo(14, 124)
+    ..cubicTo(6, 124, 2, 118, 2, 106)
+    ..close();
+  static final _sleepEye = Path()
+    ..moveTo(9, 108)
+    ..quadraticBezierTo(14, 113, 19, 108);
+
+  @override
+  void paint(Canvas c, Size s) {
+    final sleep = pose == Pose.sleep;
+    final k = s.height / (sleep ? 54 : 118);
+    c.scale(k);
+    c.translate(2, sleep ? -70 : -6);
+    final f = Paint()..color = color;
+    Paint line(Color col, double w) => Paint()
+      ..color = col
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round
+      ..strokeWidth = w;
+    if (sleep) {
+      c.drawPath(_sleep, f);
+      c.drawPath(_sleepEye, line(T.yellow, 4));
+    } else {
+      c.drawPath(dog ? _dogSit : _catSit, f);
+      c.drawPath(dog ? _dogSitTail : _catSitTail, line(color, 14.5));
+      c.drawCircle(Offset(14, dog ? 36 : 39), 6, Paint()..color = T.yellow);
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _PosePainter o) =>
+      o.pose != pose || o.dog != dog || o.color != color;
+}

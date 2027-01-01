@@ -75,7 +75,7 @@ class _LogEntryScreenState extends State<LogEntryScreen> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
         children: [
-          Text('무엇을 남길까요?', style: T.h2),
+          KoText('무엇을 남길까요?', style: T.h2),
           const SizedBox(height: 10),
           Wrap(
             children: labels.entries
@@ -107,19 +107,19 @@ class _LogEntryScreenState extends State<LogEntryScreen> {
     return NCard(
       padding: const EdgeInsets.symmetric(vertical: 20),
       child: Column(children: [
-        Text('체중', style: T.label),
+        KoText('체중', style: T.label),
         const SizedBox(height: 12),
         Row(mainAxisAlignment: MainAxisAlignment.center, children: [
           _stepBtn('−', () => setState(() => weight = (weight - 0.1).clamp(0.1, 120))),
           SizedBox(
             width: 150,
-            child: Text('${weight.toStringAsFixed(1)} kg',
+            child: KoText('${weight.toStringAsFixed(1)} kg',
                 textAlign: TextAlign.center, style: T.numStyle),
           ),
-          _stepBtn('＋', () => setState(() => weight = (weight + 0.1).clamp(0.1, 120))),
+          _stepBtn('+', () => setState(() => weight = (weight + 0.1).clamp(0.1, 120))),
         ]),
         const SizedBox(height: 8),
-        Text(
+        KoText(
           lw == null
               ? '첫 기록이에요'
               : '지난 기록 ${lw.num!.toStringAsFixed(1)}kg 대비 '
@@ -147,12 +147,8 @@ class _LogEntryScreenState extends State<LogEntryScreen> {
           ),
         TextField(
           controller: ctrl,
-          decoration: InputDecoration(
-            hintText: '내용을 적어주세요',
-            hintStyle: T.sub,
-            border: InputBorder.none,
-            contentPadding: EdgeInsets.zero,
-          ),
+          maxLines: null,
+          decoration: nInput('자세히 적어도 좋아요'),
           style: T.bodyM,
           onChanged: (v) => setState(() => text = v),
         ),
@@ -169,7 +165,7 @@ class _LogEntryScreenState extends State<LogEntryScreen> {
       padding: const EdgeInsets.only(top: 12),
       child: NoticeBox(
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(
+          KoText(
             '지난 기록보다 ${pct.abs().toStringAsFixed(1)}% 줄었어요. '
             '다음 진료 때 물어볼 질문에 담아둘까요?',
             style: const TextStyle(
@@ -194,7 +190,7 @@ class _LogEntryScreenState extends State<LogEntryScreen> {
           if (addQuestion)
             Padding(
               padding: const EdgeInsets.only(top: 8),
-              child: Text('저장하면 함께 담을게요', style: T.fine),
+              child: KoText('저장하면 함께 담을게요', style: T.fine),
             ),
         ]),
       ),
@@ -210,7 +206,7 @@ class _LogEntryScreenState extends State<LogEntryScreen> {
     final yday = now.subtract(const Duration(days: 1));
     final other = !_same(day, now) && !_same(day, yday);
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      const Text('언제였나요', style: T.label),
+      const KoText('언제였나요', style: T.label),
       const SizedBox(height: 8),
       Wrap(children: [
         NPill('오늘', on: _same(day, now), onTap: () => setState(() => day = now)),
@@ -237,7 +233,7 @@ class _LogEntryScreenState extends State<LogEntryScreen> {
   Widget _photoSection() => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('사진 (선택)', style: T.label),
+          KoText('사진 (선택)', style: T.label),
           const SizedBox(height: 8),
           Row(children: [
             _photoBtn(Icons.camera_alt_outlined, '촬영', true),
@@ -293,7 +289,7 @@ class _LogEntryScreenState extends State<LogEntryScreen> {
           child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
             Icon(icon, size: 16, color: T.teal),
             const SizedBox(width: 7),
-            Text(label,
+            KoText(label,
                 style: const TextStyle(
                     fontFamily: T.body, fontSize: 15, color: T.teal)),
           ]),
@@ -311,7 +307,7 @@ class _LogEntryScreenState extends State<LogEntryScreen> {
               color: T.appBg,
               shape: BoxShape.circle,
               border: Border.all(color: T.rule2)),
-          child: Text(s, style: const TextStyle(fontSize: 19, color: T.teal)),
+          child: KoText(s, style: const TextStyle(fontSize: 19, color: T.teal)),
         ),
       );
 
@@ -331,7 +327,7 @@ class _LogEntryScreenState extends State<LogEntryScreen> {
     }
     Navigator.pop(context);
     ScaffoldMessenger.of(context)
-        .showSnackBar(const SnackBar(content: Text('기록했어요')));
+        .showSnackBar(const SnackBar(content: KoText('기록했어요')));
   }
 }
 
@@ -344,7 +340,7 @@ PreferredSizeWidget _bar(BuildContext context, String title) => AppBar(
         icon: const Icon(Icons.arrow_back, color: T.ink, size: 24),
         onPressed: () => Navigator.pop(context),
       ),
-      title: Text(title,
+      title: KoText(title,
           style: const TextStyle(
               fontFamily: T.body,
               fontSize: 18,

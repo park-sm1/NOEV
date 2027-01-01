@@ -53,7 +53,7 @@ class _VaccineWatchScreenState extends State<VaccineWatchScreen> {
           icon: const Icon(Icons.close, color: T.soft, size: 20),
           onPressed: () => Navigator.pop(context),
         ),
-        title: const Text('접종 후 관찰',
+        title: const KoText('접종 후 관찰',
             style: TextStyle(
                 fontFamily: T.body,
                 fontSize: 18,
@@ -66,16 +66,16 @@ class _VaccineWatchScreenState extends State<VaccineWatchScreen> {
         children: [
           NCard(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(v.name,
+              KoText(v.name,
                   style: const TextStyle(
                       fontFamily: T.body,
                       fontSize: 17,
                       fontWeight: FontWeight.w500,
                       color: T.ink)),
               const SizedBox(height: 4),
-              Text('${v.clinic} · ${v.at.month}월 ${v.at.day}일', style: T.sub),
+              KoText('${v.clinic} · ${v.at.month}월 ${v.at.day}일', style: T.sub),
               const SizedBox(height: 8),
-              Text(
+              KoText(
                   mins < 60
                       ? '접종 후 $mins분 지났어요'
                       : '접종 후 $hours시간 지났어요',
@@ -87,7 +87,7 @@ class _VaccineWatchScreenState extends State<VaccineWatchScreen> {
           const SizedBox(height: T.cardGap),
           NoticeBox(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              const Text('아래 신호가 보이면 바로 병원에 연락하세요',
+              const KoText('아래 신호가 보이면 바로 병원에 연락하세요',
                   style: TextStyle(
                       fontFamily: T.body,
                       fontSize: 16,
@@ -96,7 +96,7 @@ class _VaccineWatchScreenState extends State<VaccineWatchScreen> {
               const SizedBox(height: 8),
               ...AllergyData.vaccineEmergency.map((s) => Padding(
                     padding: const EdgeInsets.only(bottom: 4),
-                    child: Text('· $s',
+                    child: KoText('· $s',
                         style: const TextStyle(
                             fontFamily: T.body,
                             fontWeight: FontWeight.w400,
@@ -105,7 +105,7 @@ class _VaccineWatchScreenState extends State<VaccineWatchScreen> {
                             color: T.stampInk)),
                   )),
               const SizedBox(height: 6),
-              const Text(
+              const KoText(
                   '급성 반응은 가볍게 시작해도 빠르게 나빠질 수 있어서, 지켜보지 말고 바로 연락하는 편이 안전합니다.',
                   style: TextStyle(
                       fontFamily: T.body,
@@ -118,7 +118,7 @@ class _VaccineWatchScreenState extends State<VaccineWatchScreen> {
 
           // ── 관찰 구간 ──
           const SizedBox(height: 20),
-          Text('언제까지 지켜보나요', style: T.label),
+          KoText('언제까지 지켜보나요', style: T.label),
           const SizedBox(height: 8),
           ...AllergyData.vaccineWatch.map((w) => Padding(
                 padding: const EdgeInsets.only(bottom: T.cardGap),
@@ -126,23 +126,23 @@ class _VaccineWatchScreenState extends State<VaccineWatchScreen> {
                   child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(w[0],
+                        KoText(w[0],
                             style: const TextStyle(
                                 fontFamily: T.body,
                                 fontSize: 16,
                                 fontWeight: FontWeight.w500,
                                 color: T.ink)),
                         const SizedBox(height: 4),
-                        Text(w[1], style: T.bodyS),
+                        KoText(w[1], style: T.bodyS),
                       ]),
                 ),
               )),
 
           // ── 기록 ──
           const SizedBox(height: 20),
-          Text('지금 보이는 변화가 있나요', style: T.label),
+          KoText('지금 보이는 변화가 있나요', style: T.label),
           const SizedBox(height: 4),
-          Text('없으면 아래 "이상 없음"을 눌러주세요', style: T.sub),
+          KoText('없으면 아래 "이상 없음"을 눌러주세요', style: T.sub),
           const SizedBox(height: 10),
           Wrap(
             children: [
@@ -187,12 +187,12 @@ class _VaccineWatchScreenState extends State<VaccineWatchScreen> {
             store.updateVaccine(v.id, watchDone: true);
             Navigator.pop(context);
             ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('관찰을 마쳤어요')));
+                const SnackBar(content: KoText('관찰을 마쳤어요')));
           }),
           const SizedBox(height: 14),
           const NCard(
             dashed: true,
-            child: Text(
+            child: KoText(
                 '접종 후 며칠이 지나 가려움이나 피부 변화가 나타나는 경우도 있어요. '
                 '지금 이상이 없어도, 나중에 변화가 보이면 기록 화면에서 남겨주세요. '
                 '접종 날짜와 함께 남아 있으면 수의사가 시기를 되짚기 쉬워집니다.',
@@ -228,6 +228,6 @@ class _VaccineWatchScreenState extends State<VaccineWatchScreen> {
 
     Navigator.pop(context);
     ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-        content: Text('기록했어요. 진료 준비 카드에 질문으로 담았어요')));
+        content: KoText('기록했어요. 진료 준비 카드에 질문으로 담았어요')));
   }
 }

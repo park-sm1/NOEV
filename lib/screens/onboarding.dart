@@ -59,7 +59,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   Widget _stepLabel(String s) => Padding(
         padding: const EdgeInsets.only(bottom: 16),
-        child: Text(s, style: T.label),
+        child: KoText(s, style: T.label),
       );
 
   // ---------- 0. 시작 ----------
@@ -69,7 +69,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           const SizedBox(height: 28),
           const NoevWordmark(height: 34),
           const SizedBox(height: 44),
-          const Text('“언제부터\n그랬어요?”',
+          const KoText('“언제부터\n그랬어요?”',
               style: TextStyle(
                   fontFamily: T.disp,
                   fontSize: 42,
@@ -77,7 +77,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   letterSpacing: -1.6,
                   color: T.ink)),
           const SizedBox(height: 16),
-          const Text('수의사의 첫 질문에, 기억 대신 기록으로 답하세요. 매일 한 줄이면 병원에 보여줄 한 장이 됩니다.',
+          const KoText('수의사의 첫 질문에, 기억 대신 기록으로 답하세요. 매일 한 줄이면 병원에 보여줄 한 장이 됩니다.',
               style: T.bodyM),
           const SizedBox(height: 40),
           Container(
@@ -104,10 +104,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           const SizedBox(height: 28),
           NButton('시작하기', onTap: () => setState(() => step = 1)),
           const SizedBox(height: 14),
-          const Text('NOEV는 병을 진단하지 않아요. 기록을 정리하고 수의사에게 물어볼 것을 함께 준비해요.',
+          const KoText('NOEV는 병을 진단하지 않아요. 기록을 정리하고 수의사에게 물어볼 것을 함께 준비해요.',
               style: T.fine),
           const SizedBox(height: 6),
-          const Text('계속하면 이용 안내와 개인정보 안내에 동의하는 것으로 봅니다.', style: T.fine),
+          const KoText('계속하면 이용 안내와 개인정보 안내에 동의하는 것으로 봅니다.', style: T.fine),
         ],
       );
 
@@ -128,10 +128,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             PetMark(height: 40, dog: sp == Species.dog),
             const SizedBox(width: 16),
             Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(label,
+              KoText(label,
                   style: const TextStyle(
                       fontFamily: T.body, fontSize: 17, color: T.ink)),
-              Text('품종 $count가지', style: T.sub),
+              KoText('품종 $count가지', style: T.sub),
             ]),
             const Spacer(),
             _tick(on),
@@ -143,16 +143,16 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       const SizedBox(height: 14),
       _stepLabel('1 / 4'),
-      const Text('어떤 아이와\n함께 지내세요?', style: T.h1),
+      const KoText('어떤 아이와\n함께 지내세요?', style: T.h1),
       const SizedBox(height: 9),
-      Text('나중에 여러 마리를 추가할 수 있어요', style: T.sub),
+      KoText('나중에 여러 마리를 추가할 수 있어요', style: T.sub),
       const SizedBox(height: 22),
       opt(Species.cat, '고양이'),
       opt(Species.dog, '강아지'),
       const SizedBox(height: 9),
       const NCard(
         dashed: true,
-        child: Text('두 종을 함께 키우세요? 먼저 한 아이만 등록하고 끝나면 바로 추가할 수 있어요.',
+        child: KoText('두 종을 함께 키우세요? 먼저 한 아이만 등록하고 끝나면 바로 추가할 수 있어요.',
             style: T.sub),
       ),
       const SizedBox(height: 22),
@@ -167,9 +167,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         children: [
           _back(1),
           _stepLabel('2 / 4'),
-          const Text('이름을 알려주세요', style: T.h1),
+          const KoText('이름을 알려주세요', style: T.h1),
           const SizedBox(height: 9),
-          Text('앱에서 부를 이름이에요', style: T.sub),
+          KoText('앱에서 부를 이름이에요', style: T.sub),
           const SizedBox(height: 20),
           TextField(
             autofocus: true,
@@ -192,7 +192,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(label,
+                  KoText(label,
                       style: const TextStyle(
                           fontFamily: T.body, fontSize: 16, color: T.ink)),
                   const Icon(Icons.chevron_right, size: 18, color: T.faint),
@@ -203,9 +203,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       _back(2),
       _stepLabel('3 / 4'),
-      const Text('품종을 알고 계세요?', style: T.h1),
+      const KoText('품종을 알고 계세요?', style: T.h1),
       const SizedBox(height: 9),
-      Text('알려주시면 그 품종이 주의할 것을 미리 챙겨드려요', style: T.sub),
+      KoText('알려주시면 그 품종이 주의할 것을 미리 챙겨드려요', style: T.sub),
       const SizedBox(height: 18),
       SizedBox(
         height: 300,
@@ -227,7 +227,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           })),
       escape('목록에 없어요', _freeTextSheet),
       const SizedBox(height: 4),
-      const Text('몰라도 괜찮아요. 나중에 언제든 채울 수 있고, 그동안도 앱은 그대로 쓸 수 있어요.',
+      const KoText('몰라도 괜찮아요. 나중에 언제든 채울 수 있고, 그동안도 앱은 그대로 쓸 수 있어요.',
           style: T.fine),
     ]);
   }
@@ -244,9 +244,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         padding: EdgeInsets.fromLTRB(
             18, 20, 18, MediaQuery.of(ctx).viewInsets.bottom + 20),
         child: Column(mainAxisSize: MainAxisSize.min, children: [
-          const Text('품종 이름을 알려주세요', style: T.h2),
+          const KoText('품종 이름을 알려주세요', style: T.h2),
           const SizedBox(height: 8),
-          Text('목록에 없는 품종도 저장해 둘게요. 안내는 종 공통 정보로 제공해요.', style: T.sub),
+          KoText('목록에 없는 품종도 저장해 둘게요. 안내는 종 공통 정보로 제공해요.', style: T.sub),
           const SizedBox(height: 16),
           TextField(
               controller: c,
@@ -281,10 +281,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(label,
+                KoText(label,
                     style: const TextStyle(
                         fontFamily: T.body, fontSize: 16, color: T.ink)),
-                Text(tag,
+                KoText(tag,
                     style: T.label.copyWith(color: on ? T.teal : T.faint)),
               ]),
         ),
@@ -298,9 +298,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       _back(3),
       _stepLabel('4 / 4'),
-      const Text('나이는 어떻게\n알고 계세요?', style: T.h1),
+      const KoText('나이는 어떻게\n알고 계세요?', style: T.h1),
       const SizedBox(height: 9),
-      Text('접종과 검진 시기를 계산하는 데 써요', style: T.sub),
+      KoText('접종과 검진 시기를 계산하는 데 써요', style: T.sub),
       const SizedBox(height: 20),
       opt(BirthPrecision.day, '생년월일을 알아요', '정확'),
       opt(BirthPrecision.month, '연도와 월만 알아요', '대략'),
@@ -324,16 +324,16 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             _stepBtn('−', () => setState(() => estAge = (estAge - 1).clamp(0, 25))),
             SizedBox(
                 width: 120,
-                child: Text('약 $estAge세',
+                child: KoText('약 $estAge세',
                     textAlign: TextAlign.center, style: T.numStyle)),
-            _stepBtn('＋', () => setState(() => estAge = (estAge + 1).clamp(0, 25))),
+            _stepBtn('+', () => setState(() => estAge = (estAge + 1).clamp(0, 25))),
           ]),
         ),
       if (prec == BirthPrecision.estimate || prec == BirthPrecision.month)
         const Padding(
           padding: EdgeInsets.only(top: 16),
           child: InfoBox(
-            child: Text(
+            child: KoText(
                 '추정 나이로 저장돼요. 화면에 "약 O세"로 표시되고, 병원에서 말할 때 헷갈리지 않도록 추정 표시가 유지돼요.',
                 style: TextStyle(
                     fontFamily: T.body,
@@ -347,7 +347,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         const Padding(
           padding: EdgeInsets.only(top: 16),
           child: InfoBox(
-            child: Text('나이를 몰라도 괜찮아요. 접종 시기 계산만 빠지고 나머지 기능은 그대로 쓸 수 있어요.',
+            child: KoText('나이를 몰라도 괜찮아요. 접종 시기 계산만 빠지고 나머지 기능은 그대로 쓸 수 있어요.',
                 style: TextStyle(
                     fontFamily: T.body,
                     fontWeight: FontWeight.w400,
@@ -373,7 +373,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             shape: BoxShape.circle,
             border: Border.all(color: T.rule2),
           ),
-          child: Text(s, style: const TextStyle(fontSize: 19, color: T.teal)),
+          child: KoText(s, style: const TextStyle(fontSize: 19, color: T.teal)),
         ),
       );
 

@@ -79,6 +79,31 @@ class T {
       );
 }
 
+/// 한글은 낱말 중간에서 줄이 바뀌면 읽기 어렵다.
+/// 글자 사이에 보이지 않는 이음표를 넣어 띄어쓰기에서만 줄이 바뀌게 한다.
+/// 아주 긴 낱말은 화면을 넘지 않도록 그대로 둔다.
+String keepWords(String s) => s.splitMapJoin(RegExp(r'\S+'),
+    onMatch: (m) => m[0]!.length > 12
+        ? m[0]!
+        : m[0]!.characters.join('\u2060'));
+
+class KoText extends StatelessWidget {
+  final String data;
+  final TextStyle? style;
+  final TextAlign? textAlign;
+  final int? maxLines;
+  final TextOverflow? overflow;
+  const KoText(this.data,
+      {super.key, this.style, this.textAlign, this.maxLines, this.overflow});
+  @override
+  Widget build(BuildContext context) => Text(keepWords(data),
+      semanticsLabel: data,
+      style: style,
+      textAlign: textAlign,
+      maxLines: maxLines,
+      overflow: overflow);
+}
+
 /// 기본 카드
 class NCard extends StatelessWidget {
   final Widget child;
@@ -427,10 +452,12 @@ class MenuTile extends StatelessWidget {
       this.badge});
 
   @override
-  Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(bottom: T.cardGap),
-        child: NCard(
-          onTap: onTap,
+  Widget build(BuildContext context) => InkWell(
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: 16),
+          decoration: const BoxDecoration(
+              border: Border(bottom: BorderSide(color: T.rule))),
           child: Row(children: [
             Icon(icon, size: 24, color: T.ink),
             const SizedBox(width: 14),
@@ -443,7 +470,7 @@ class MenuTile extends StatelessWidget {
                             fontFamily: T.body, fontSize: 17, fontWeight: FontWeight.w700, color: T.ink)),
                     if (sub != null) ...[
                       const SizedBox(height: 2),
-                      Text(sub!, style: T.sub),
+                      KoText(sub!, style: T.sub),
                     ],
                   ]),
             ),
@@ -451,7 +478,7 @@ class MenuTile extends StatelessWidget {
               Text(badge!, style: T.label.copyWith(color: T.teal)),
               const SizedBox(width: 6),
             ],
-            const Icon(Icons.chevron_right, size: 18, color: T.faint),
+            const Icon(Icons.chevron_right, size: 22, color: T.faint),
           ]),
         ),
       );

@@ -41,10 +41,10 @@ List<_Row> _rows(Pet p) {
                   ? '${lw.num!.toStringAsFixed(1)}kg (${d(lw.at)})'
                   : '${wc.from.toStringAsFixed(1)} → ${wc.to.toStringAsFixed(1)}kg, '
                       '${wc.days}일 동안 ${wc.pct.abs().toStringAsFixed(1)}% '
-                      '${wc.pct < 0 ? '줄어듦' : '늘어남'}'
+                      '${wc.pct < 0 ? '감소' : '증가'}'
         ],
         warn: (wc?.pct ?? 0) <= -5),
-    _Row('최근 3주 증상', [
+    _Row('최근 증상', [
       if (sym.isEmpty) '기록 없음',
       for (final l in sym) '${d(l.at)}  ${l.text}',
       if (lp != null) '${lp.vaccineName} ${lp.since} 이어짐',
@@ -107,7 +107,7 @@ class ReportScreen extends StatelessWidget {
             NCard(
               bg: T.yellowWash,
               child: qs.isEmpty
-                  ? const Text('아직 없어요. 떠오를 때 하나씩 담아 두면 진료실에서 잊지 않아요.',
+                  ? const KoText('아직 없어요. 떠오를 때 하나씩 담아 두면 진료실에서 잊지 않아요.',
                       style: T.bodyS)
                   : Column(children: [
                       for (final q in qs)
@@ -118,7 +118,7 @@ class ReportScreen extends StatelessWidget {
                                 child: Padding(
                                   padding:
                                       const EdgeInsets.symmetric(vertical: 9),
-                                  child: Text(q.text,
+                                  child: KoText(q.text,
                                       style: T.bodyM.copyWith(
                                           fontWeight: FontWeight.w500,
                                           height: 1.5)),
@@ -149,9 +149,9 @@ class ReportScreen extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           SizedBox(
-                              width: 84, child: Text(r.title, style: T.sub)),
+                              width: 88, child: KoText(r.title, style: T.sub)),
                           Expanded(
-                            child: Text(r.lines.join('\n'),
+                            child: KoText(r.lines.join('\n'),
                                 style: T.bodyM.copyWith(
                                     fontWeight: FontWeight.w500,
                                     color: r.warn ? T.stamp : T.ink)),
@@ -171,7 +171,7 @@ class ReportScreen extends StatelessWidget {
                 secondary: true,
                 onTap: () => openPage(context, const MedicalHistoryScreen())),
             const SizedBox(height: 14),
-            const Text('기록한 내용을 모은 것이며 진단이 아니에요.', style: T.fine),
+            const KoText('기록한 내용을 모은 것이며 진단이 아니에요.', style: T.fine),
           ],
         );
       },
@@ -212,7 +212,7 @@ class ReportScreen extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text('무엇을 물어볼까요?', style: T.h2),
+              const KoText('무엇을 물어볼까요?', style: T.h2),
               const SizedBox(height: 16),
               TextField(
                   controller: c,
@@ -252,27 +252,27 @@ class _BigView extends StatelessWidget {
                 onPressed: () => Navigator.pop(context),
                 style: TextButton.styleFrom(
                     foregroundColor: T.ink, minimumSize: const Size(64, 48)),
-                child: const Text('닫기',
+                child: const KoText('닫기',
                     style: TextStyle(
                         fontFamily: T.body,
                         fontSize: 17,
                         fontWeight: FontWeight.w700)),
               ),
             ),
-            Text(p.name,
+            KoText(p.name,
                 style: const TextStyle(
                     fontFamily: T.disp,
                     fontSize: 44,
                     height: 1.2,
                     letterSpacing: -1.4,
                     color: T.ink)),
-            Text(_who(p), style: T.bodyM.copyWith(fontSize: 20)),
+            KoText(_who(p), style: T.bodyM.copyWith(fontSize: 20)),
             const SizedBox(height: 12),
             for (final r in _rows(p)) ...[
               const SizedBox(height: 22),
-              Text(r.title, style: T.label.copyWith(fontSize: 17)),
+              KoText(r.title, style: T.label.copyWith(fontSize: 17)),
               const SizedBox(height: 4),
-              Text(r.lines.join('\n'),
+              KoText(r.lines.join('\n'),
                   style: TextStyle(
                       fontFamily: T.body,
                       fontSize: 22,
@@ -289,12 +289,12 @@ class _BigView extends StatelessWidget {
                 child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('물어볼 것',
+                      KoText('물어볼 것',
                           style: T.label.copyWith(fontSize: 17, color: T.ink)),
                       for (final q in qs)
                         Padding(
                           padding: const EdgeInsets.only(top: 12),
-                          child: Text(q.text,
+                          child: KoText(q.text,
                               style: const TextStyle(
                                   fontFamily: T.body,
                                   fontSize: 22,

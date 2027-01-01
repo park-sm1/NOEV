@@ -53,12 +53,12 @@ class MoreScreen extends StatelessWidget {
                     Row(children: [
                       const Icon(Icons.text_fields, size: 17, color: T.teal),
                       const SizedBox(width: 10),
-                      const Text('글자 크기',
+                      const KoText('글자 크기',
                           style: TextStyle(
                               fontFamily: T.body, fontSize: 17, color: T.ink)),
                     ]),
                     const SizedBox(height: 4),
-                    Text('눈이 편한 크기로 맞춰보세요', style: T.sub),
+                    KoText('눈이 편한 크기로 맞춰보세요', style: T.sub),
                     const SizedBox(height: 12),
                     Row(children: [
                       _scaleBtn('보통', 1.0),
@@ -100,7 +100,7 @@ class MoreScreen extends StatelessWidget {
                             const LegalScreen(doc: LegalDoc.privacy)))),
 
             const SizedBox(height: 22),
-            const Center(child: Text('NOEV 0.5 시험판', style: T.fine)),
+            const Center(child: KoText('NOEV 0.5 시험판', style: T.fine)),
           ],
         );
       },
@@ -110,26 +110,29 @@ class MoreScreen extends StatelessWidget {
   /// 섹션 제목
   Widget _group(String t) => Padding(
         padding: const EdgeInsets.only(top: 22, bottom: 8),
-        child: Text(t, style: T.h3),
+        child: KoText(t, style: T.h3),
       );
 
   /// 아이콘 없는 단순 항목
   Widget _row(BuildContext context, String label, VoidCallback tap,
           {Color? color}) =>
-      Padding(
-        padding: const EdgeInsets.only(bottom: T.cardGap),
-        child: NCard(
-          onTap: tap,
-          child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(label,
-                    style: TextStyle(
-                        fontFamily: T.body,
-                        fontSize: 17,
-                        color: color ?? T.ink)),
-                const Icon(Icons.chevron_right, size: 18, color: T.faint),
-              ]),
+      InkWell(
+        onTap: tap,
+        child: Container(
+          constraints: const BoxConstraints(minHeight: 56),
+          decoration: const BoxDecoration(
+              border: Border(bottom: BorderSide(color: T.rule))),
+          child: Row(children: [
+            Expanded(
+              child: KoText(label,
+                  style: TextStyle(
+                      fontFamily: T.body,
+                      fontSize: 17,
+                      fontWeight: FontWeight.w500,
+                      color: color ?? T.ink)),
+            ),
+            const Icon(Icons.chevron_right, size: 22, color: T.faint),
+          ]),
         ),
       );
 
@@ -147,7 +150,7 @@ class MoreScreen extends StatelessWidget {
             borderRadius: BorderRadius.circular(T.radiusBtn),
             border: Border.all(color: on ? T.teal : T.rule2),
           ),
-          child: Text(label,
+          child: KoText(label,
               style: TextStyle(
                   fontFamily: T.body,
                   fontSize: 15,
@@ -177,11 +180,11 @@ class MoreScreen extends StatelessWidget {
             ),
             const SizedBox(width: 12),
             Expanded(
-              child: Text(label,
+              child: KoText(label,
                   style: const TextStyle(
                       fontFamily: T.body, fontSize: 17, color: T.ink)),
             ),
-            Text(on ? '켜짐' : '꺼짐',
+            KoText(on ? '켜짐' : '꺼짐',
                 style: T.label.copyWith(color: on ? T.teal : T.faint)),
           ]),
         ),
@@ -196,7 +199,7 @@ class MoreScreen extends StatelessWidget {
       builder: (ctx) => Padding(
         padding: const EdgeInsets.all(18),
         child: Column(mainAxisSize: MainAxisSize.min, children: [
-          const Text('내보내기', style: T.h2),
+          const KoText('내보내기', style: T.h2),
           const SizedBox(height: 12),
           Container(
             constraints: const BoxConstraints(maxHeight: 300),
@@ -206,7 +209,7 @@ class MoreScreen extends StatelessWidget {
                 borderRadius: BorderRadius.circular(T.radiusCard),
                 border: Border.all(color: T.rule)),
             child: SingleChildScrollView(
-              child: Text(store.exportText(),
+              child: KoText(store.exportText(),
                   style: const TextStyle(
                       fontFamily: T.mono, fontSize: 14, color: T.soft)),
             ),
@@ -219,7 +222,7 @@ class MoreScreen extends StatelessWidget {
             Navigator.pop(ctx);
             if (msg.isNotEmpty) {
               ScaffoldMessenger.of(context)
-                  .showSnackBar(SnackBar(content: Text(msg)));
+                  .showSnackBar(SnackBar(content: KoText(msg)));
             }
           }),
           const SizedBox(height: 9),
@@ -241,9 +244,9 @@ class MoreScreen extends StatelessWidget {
       builder: (ctx) => Padding(
         padding: const EdgeInsets.all(18),
         child: Column(mainAxisSize: MainAxisSize.min, children: [
-          Text('${p.name}을 떠나보내셨군요', style: T.h2),
+          KoText('${p.name}을 떠나보내셨군요', style: T.h2),
           const SizedBox(height: 10),
-          Text('기록은 지우지 않고 그대로 보관할게요. 알림은 모두 끄고, 케어 일정도 멈춥니다. 언제든 되돌릴 수 있어요.',
+          KoText('기록은 지우지 않고 그대로 보관할게요. 알림은 모두 끄고, 케어 일정도 멈춥니다. 언제든 되돌릴 수 있어요.',
               style: T.bodyS, textAlign: TextAlign.center),
           const SizedBox(height: 18),
           NButton('추모 모드로 전환', color: T.soft, onTap: () async {
@@ -273,9 +276,9 @@ class MoreScreen extends StatelessWidget {
       builder: (ctx) => Padding(
         padding: const EdgeInsets.all(18),
         child: Column(mainAxisSize: MainAxisSize.min, children: [
-          const Text('모든 기록을 지울까요?', style: T.h2),
+          const KoText('모든 기록을 지울까요?', style: T.h2),
           const SizedBox(height: 10),
-          Text('기록과 사진이 모두 삭제되고 되돌릴 수 없어요. 필요하시면 먼저 데이터를 내보내 두세요.',
+          KoText('기록과 사진이 모두 삭제되고 되돌릴 수 없어요. 필요하시면 먼저 데이터를 내보내 두세요.',
               style: T.bodyS, textAlign: TextAlign.center),
           const SizedBox(height: 16),
           NButton('먼저 내보내기', secondary: true, onTap: () {
@@ -290,7 +293,7 @@ class MoreScreen extends StatelessWidget {
             // 사진이 남아 있으면 조용히 넘기지 않고 알린다.
             if (left > 0) {
               ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text('사진 $left개가 삭제되지 않았어요')));
+                  SnackBar(content: KoText('사진 $left개가 삭제되지 않았어요')));
             }
           }),
         ]),

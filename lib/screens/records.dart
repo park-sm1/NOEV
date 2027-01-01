@@ -5,6 +5,7 @@ import '../main.dart';
 import '../models.dart';
 import '../theme.dart';
 import '../logic/cards.dart';
+import '../widgets/logo.dart';
 import '../widgets/pet_head.dart';
 import 'log_entry.dart';
 import 'medical_history.dart';
@@ -80,9 +81,16 @@ class RecordsScreen extends StatelessWidget {
               _chart(weights)
             ],
             if (items.isEmpty)
+              Padding(
+                padding: const EdgeInsets.only(top: 56, bottom: 18),
+                child: Center(
+                    child: PetPose(Pose.sleep,
+                        height: 48, dog: p.species == Species.dog)),
+              ),
+            if (items.isEmpty)
               const Padding(
-                padding: EdgeInsets.only(top: 56),
-                child: Text('아직 기록이 없어요.\n오늘 체중 한 번이면 시작이에요.',
+                padding: EdgeInsets.zero,
+                child: KoText('아직 기록이 없어요.\n오늘 체중 한 번이면 시작이에요.',
                     textAlign: TextAlign.center, style: T.bodyS),
               ),
             ...rows,
@@ -97,10 +105,10 @@ class RecordsScreen extends StatelessWidget {
         store.pet!.questions.any((q) => q.open && q.text == lp.question);
     return InfoBox(
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text('${lp.since} ${lp.kind} 기록이 ${lp.logs.length}번 이어졌어요',
+        KoText('${lp.since} ${lp.kind} 기록이 ${lp.logs.length}번 이어졌어요',
             style: T.h3),
         const SizedBox(height: 6),
-        const Text('접종이 원인이라는 뜻은 아니에요. 관련이 있는지는 수의사에게 물어보세요.',
+        const KoText('접종이 원인이라는 뜻은 아니에요. 관련이 있는지는 수의사에게 물어보세요.',
             style: T.sub),
         const SizedBox(height: 14),
         NButton(asked ? '질문에 담았어요' : '질문에 담기',
@@ -110,7 +118,7 @@ class RecordsScreen extends StatelessWidget {
                 : () {
                     store.addQuestion(lp.question);
                     ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('진료 준비에 담았어요')));
+                        const SnackBar(content: KoText('진료 준비에 담았어요')));
                   }),
       ]),
     );
@@ -143,7 +151,7 @@ class RecordsScreen extends StatelessWidget {
             width: 44,
             child: Padding(
               padding: const EdgeInsets.only(top: 12),
-              child: Text('${it.$1.day}일',
+              child: KoText('${it.$1.day}일',
                   style: T.label.copyWith(fontWeight: FontWeight.w500)),
             ),
           ),
@@ -163,7 +171,7 @@ class RecordsScreen extends StatelessWidget {
               child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(text,
+                    KoText(text,
                         style: TextStyle(
                             fontFamily: T.body,
                             fontSize: 16.5,
@@ -171,7 +179,7 @@ class RecordsScreen extends StatelessWidget {
                             fontWeight:
                                 v != null ? FontWeight.w700 : FontWeight.w500,
                             color: T.ink)),
-                    if (sub.isNotEmpty) Text(sub, style: T.fine),
+                    if (sub.isNotEmpty) KoText(sub, style: T.fine),
                     if (l != null && l.photos.isNotEmpty && !kIsWeb)
                       Padding(
                         padding: const EdgeInsets.only(top: 8),
@@ -215,9 +223,9 @@ class RecordsScreen extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('이 기록을 지울까요?', style: T.h2),
+                  const KoText('이 기록을 지울까요?', style: T.h2),
                   const SizedBox(height: 8),
-                  Text('${l.at.month}월 ${l.at.day}일, $text', style: T.bodyS),
+                  KoText('${l.at.month}월 ${l.at.day}일, $text', style: T.bodyS),
                   const SizedBox(height: 20),
                   NButton('기록 지우기', onTap: () {
                     store.removeLog(l.id);
@@ -250,22 +258,14 @@ class RecordsScreen extends StatelessWidget {
     final warn = diff / pts.first.num! <= -0.05;
     return NCard(
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Row(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                const Text('체중', style: T.label),
-                Text('${pts.last.num!.toStringAsFixed(1)}kg',
-                    style: T.numStyle),
-              ]),
-              Text(
-                  diff.abs() < 0.05
-                      ? '그대로예요'
-                      : '${pts.first.at.month}월 ${pts.first.at.day}일보다 '
-                          '${diff.abs().toStringAsFixed(1)}kg ${diff < 0 ? '줄었어요' : '늘었어요'}',
-                  style: T.label.copyWith(color: warn ? T.stamp : T.soft)),
-            ]),
+        const KoText('체중', style: T.label),
+        KoText('${pts.last.num!.toStringAsFixed(1)}kg', style: T.numStyle),
+        KoText(
+            diff.abs() < 0.05
+                ? '${pts.first.at.month}월 ${pts.first.at.day}일과 같아요'
+                : '${pts.first.at.month}월 ${pts.first.at.day}일보다 '
+                    '${diff.abs().toStringAsFixed(1)}kg ${diff < 0 ? '줄었어요' : '늘었어요'}',
+            style: T.label.copyWith(color: warn ? T.stamp : T.soft)),
         const SizedBox(height: 14),
         SizedBox(
           height: 76,

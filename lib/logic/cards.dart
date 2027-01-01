@@ -207,7 +207,7 @@ class PetLogic {
       push(HomeCard(
         type: 'linked:${lp.vaccine.id}',
         score: 1100,
-        title: '접종 뒤로 ${lp.kind} 기록이\n이어지고 있어요',
+        title: '접종 뒤로 ${lp.kind} 기록이 이어지고 있어요',
         body: '${lp.vaccine.at.month}월 ${lp.vaccine.at.day}일 ${lp.vaccineName} 접종 뒤 '
             '${lp.logs.length}번 기록됐어요. 관련이 있는지 수의사에게 물어볼까요?',
         actionLabel: '질문에 담기',

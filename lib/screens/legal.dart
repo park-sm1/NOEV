@@ -56,9 +56,9 @@ class LegalScreen extends StatelessWidget {
         children: [
           for (final s in t ? _terms : _privacy) ...[
             const SizedBox(height: 24),
-            Text(s.$1, style: T.h3),
+            KoText(s.$1, style: T.h3),
             const SizedBox(height: 6),
-            Text(s.$2, style: T.bodyM),
+            KoText(s.$2, style: T.bodyM),
           ],
         ],
       ),

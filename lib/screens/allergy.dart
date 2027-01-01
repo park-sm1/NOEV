@@ -44,7 +44,7 @@ class _AllergyScreenState extends State<AllergyScreen> {
               icon: const Icon(Icons.arrow_back, color: T.ink, size: 24),
               onPressed: () => Navigator.pop(context),
             ),
-            title: const Text('알레르기와 음식',
+            title: const KoText('알레르기와 음식',
                 style: TextStyle(
                     fontFamily: T.body,
                     fontSize: 18,
@@ -86,7 +86,7 @@ class _AllergyScreenState extends State<AllergyScreen> {
           borderRadius: BorderRadius.circular(T.radiusBtn),
           border: Border.all(color: on ? T.teal : T.rule2),
         ),
-        child: Text(label,
+        child: KoText(label,
             style: TextStyle(
                 fontFamily: T.body,
                 fontSize: 15,
@@ -109,22 +109,22 @@ class _AllergyScreenState extends State<AllergyScreen> {
         decoration: BoxDecoration(
             color: T.deep, borderRadius: BorderRadius.circular(T.radiusCard)),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text('${PetLogic.breedLabel(p)}가 잘 겪는 피부 문제',
+          KoText('${PetLogic.breedLabel(p)}가 잘 겪는 피부 문제',
               style: T.label.copyWith(color: T.onInkSoft)),
           const SizedBox(height: 8),
           if (bp == null)
-            const Text('품종을 알려주시면 그 품종이 잘 겪는 문제를 보여드릴 수 있어요',
+            const KoText('품종을 알려주시면 그 품종이 잘 겪는 문제를 보여드릴 수 있어요',
                 style: TextStyle(
                     fontFamily: T.disp, fontSize: 17, color: T.onInk))
           else if (!bp.documented)
             Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              const Text('알려진 게 확인되지 않았어요',
+              const KoText('알려진 게 확인되지 않았어요',
                   style: TextStyle(
                       fontFamily: T.disp,
                       fontSize: 17,
                       color: T.onInk)),
               const SizedBox(height: 8),
-              Text(bp.care,
+              KoText(bp.care,
                   style: const TextStyle(
                       fontFamily: T.body,
                       fontWeight: FontWeight.w400,
@@ -143,7 +143,7 @@ class _AllergyScreenState extends State<AllergyScreen> {
                           decoration: BoxDecoration(
                               color: const Color(0x33FFFFFF),
                               borderRadius: BorderRadius.circular(3)),
-                          child: Text(c,
+                          child: KoText(c,
                               style: const TextStyle(
                                   fontFamily: T.body,
                                   fontSize: 15,
@@ -152,10 +152,10 @@ class _AllergyScreenState extends State<AllergyScreen> {
                     .toList(),
               ),
               const SizedBox(height: 10),
-              Text('이런 모습이 보이면',
+              KoText('이런 모습이 보이면',
                   style: T.label.copyWith(color: T.onInkSoft)),
               const SizedBox(height: 4),
-              Text(bp.watch,
+              KoText(bp.watch,
                   style: const TextStyle(
                       fontFamily: T.body,
                       fontWeight: FontWeight.w400,
@@ -163,10 +163,10 @@ class _AllergyScreenState extends State<AllergyScreen> {
                       height: 1.65,
                       color: T.onInk)),
               const SizedBox(height: 10),
-              Text('관리 포인트',
+              KoText('관리 포인트',
                   style: T.label.copyWith(color: T.onInkSoft)),
               const SizedBox(height: 4),
-              Text(bp.care,
+              KoText(bp.care,
                   style: const TextStyle(
                       fontFamily: T.body,
                       fontWeight: FontWeight.w400,
@@ -181,7 +181,7 @@ class _AllergyScreenState extends State<AllergyScreen> {
       const SizedBox(height: T.cardGap),
       NCard(
         dashed: true,
-        child: Text(
+        child: KoText(
             '품종별로 잘 겪는 문제를 $documentedBreedCount / $totalBreedCount 종에 정리해 뒀어요. '
             '해당된다고 반드시 생기는 것도 아니고, 아니라고 안 생기는 것도 아니에요. '
             '가려움이 반복될 때 "체질일 수 있겠다"고 빨리 떠올리는 데 쓰는 정보입니다. '
@@ -192,17 +192,17 @@ class _AllergyScreenState extends State<AllergyScreen> {
       // 등록된 알레르기
       const SizedBox(height: 20),
       Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-        Text('등록된 알레르기 ${active.length}', style: T.label),
+        KoText('등록된 알레르기 ${active.length}', style: T.label),
         InkWell(
           onTap: _addSheet,
-          child: Text('＋ 추가', style: T.label.copyWith(color: T.teal)),
+          child: KoText('추가', style: T.label.copyWith(color: T.teal)),
         ),
       ]),
       const SizedBox(height: 8),
       if (active.isEmpty)
         NCard(
           dashed: true,
-          child: Text(
+          child: KoText(
               '아직 등록된 알레르기가 없어요. 의심되는 게 생기면 바로 남겨두세요. '
               '진료 준비 카드에 함께 담겨서 어느 병원에서든 보여드릴 수 있어요.',
               style: T.sub),
@@ -212,7 +212,7 @@ class _AllergyScreenState extends State<AllergyScreen> {
 
       // 의심 신호
       const SizedBox(height: 20),
-      Text('이런 신호가 보이면', style: T.label),
+      KoText('이런 신호가 보이면', style: T.label),
       const SizedBox(height: 8),
       ...AllergyData.suspectSigns.map((s) => Padding(
             padding: const EdgeInsets.only(bottom: T.cardGap),
@@ -220,21 +220,21 @@ class _AllergyScreenState extends State<AllergyScreen> {
               child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(s[0],
+                    KoText(s[0],
                         style: const TextStyle(
                             fontFamily: T.body,
                             fontSize: 16,
                             fontWeight: FontWeight.w500,
                             color: T.ink)),
                     const SizedBox(height: 4),
-                    Text(s[1], style: T.bodyS),
+                    KoText(s[1], style: T.bodyS),
                   ]),
             ),
           )),
 
       // 무엇을 해야 하나
       const SizedBox(height: 20),
-      Text('증상이 보이면 이 순서로', style: T.label),
+      KoText('증상이 보이면 이 순서로', style: T.label),
       const SizedBox(height: 8),
       _step(1, '지금 먹는 것을 전부 적어두세요',
           '사료 이름이 아니라 성분표에 적힌 고기 종류를 적으세요. 간식, 영양제, 치약에 들어간 맛까지 포함해요. 원인은 대부분 고기 단백질이라 재료 단위로 봐야 합니다.'),
@@ -251,23 +251,23 @@ class _AllergyScreenState extends State<AllergyScreen> {
           store.addQuestion('[알레르기] $q');
         }
         ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('질문 ${AllergyData.vetQuestions.length}개를 담았어요')));
+            SnackBar(content: KoText('질문 ${AllergyData.vetQuestions.length}개를 담았어요')));
       }),
 
       // 진단 과정
       const SizedBox(height: 20),
-      Text('병원에서는 어떻게 확인하나요', style: T.label),
+      KoText('병원에서는 어떻게 확인하나요', style: T.label),
       const SizedBox(height: 8),
       NCard(
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text('먹는 걸 하나씩 빼보는 방법',
+          KoText('먹는 걸 하나씩 빼보는 방법',
               style: const TextStyle(
                   fontFamily: T.body,
                   fontSize: 16,
                   fontWeight: FontWeight.w500,
                   color: T.ink)),
           const SizedBox(height: 6),
-          Text(
+          KoText(
               '원인을 찾는 가장 확실한 방법이에요. 알레르기가 잘 안 생기는 사료로 바꿔서 '
               '가려움이 없어지는지 지켜본 다음, 의심되는 음식을 하나씩 다시 먹여보며 반응을 봅니다.\n\n'
               '몇 달이 걸리고, 중간에 다른 걸 하나라도 먹으면 처음부터 다시 해야 해요. '
@@ -279,7 +279,7 @@ class _AllergyScreenState extends State<AllergyScreen> {
       const SizedBox(height: 14),
       const NCard(
         dashed: true,
-        child: Text(
+        child: KoText(
             'NOEV는 알레르기 검사를 하지 않고 진단하지도 않아요. '
             '기록을 정리해 수의사가 판단하기 쉽게 돕는 역할만 합니다. '
             '증상이 있다면 반드시 진료를 받으세요.',
@@ -298,7 +298,7 @@ class _AllergyScreenState extends State<AllergyScreen> {
               alignment: Alignment.center,
               decoration: const BoxDecoration(
                   color: T.teal, shape: BoxShape.circle),
-              child: Text('$n',
+              child: KoText('$n',
                   style: const TextStyle(
                       fontFamily: T.mono, fontSize: 14, color: Colors.white)),
             ),
@@ -307,14 +307,14 @@ class _AllergyScreenState extends State<AllergyScreen> {
               child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(title,
+                    KoText(title,
                         style: const TextStyle(
                             fontFamily: T.body,
                             fontSize: 16,
                             fontWeight: FontWeight.w500,
                             color: T.ink)),
                     const SizedBox(height: 4),
-                    Text(body, style: T.bodyS),
+                    KoText(body, style: T.bodyS),
                   ]),
             ),
           ]),
@@ -331,7 +331,7 @@ class _AllergyScreenState extends State<AllergyScreen> {
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children: [
             Expanded(
-              child: Text('${a.trigger}  ',
+              child: KoText('${a.trigger}  ',
                   style: TextStyle(
                       fontFamily: T.body,
                       fontSize: 16,
@@ -343,11 +343,11 @@ class _AllergyScreenState extends State<AllergyScreen> {
           ]),
           if (a.symptom != null) ...[
             const SizedBox(height: 5),
-            Text(a.symptom!, style: T.bodyS),
+            KoText(a.symptom!, style: T.bodyS),
           ],
           if (a.note != null) ...[
             const SizedBox(height: 3),
-            Text(a.note!, style: T.sub),
+            KoText(a.note!, style: T.sub),
           ],
           const SizedBox(height: 8),
           Row(children: [
@@ -355,13 +355,13 @@ class _AllergyScreenState extends State<AllergyScreen> {
               InkWell(
                 onTap: () =>
                     store.updateAllergyStatus(a.id, AllergyStatus.confirmed),
-                child: Text('수의사 확인으로 변경',
+                child: KoText('수의사 확인으로 변경',
                     style: T.label.copyWith(color: T.teal)),
               ),
             const Spacer(),
             InkWell(
               onTap: () => store.removeAllergy(a.id),
-              child: Text('삭제', style: T.fine),
+              child: KoText('삭제', style: T.fine),
             ),
           ]),
         ]),
@@ -376,9 +376,9 @@ class _AllergyScreenState extends State<AllergyScreen> {
     return [
       NCard(
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text('$species에서 자주 보고되는 원인', style: T.label),
+          KoText('$species에서 자주 보고되는 원인', style: T.label),
           const SizedBox(height: 7),
-          Text(
+          KoText(
               '알레르기를 일으키는 건 대부분 고기 속 단백질이에요. 그래서 브랜드가 아니라 '
               '성분표에 적힌 재료 이름을 봐야 합니다. 몇 년째 잘 먹던 사료라도 어느 날 갑자기 원인이 될 수 있어요.',
               style: T.bodyS),
@@ -397,28 +397,28 @@ class _AllergyScreenState extends State<AllergyScreen> {
                 children: [
                   Row(children: [
                     Expanded(
-                      child: Text(a.name,
+                      child: KoText(a.name,
                           style: const TextStyle(
                               fontFamily: T.body,
                               fontSize: 16,
                               fontWeight: FontWeight.w500,
                               color: T.ink)),
                     ),
-                    Text(open ? '−' : '＋',
+                    KoText(open ? '−' : '+',
                         style: TextStyle(
                             fontFamily: T.mono,
                             fontSize: 15,
                             color: open ? T.teal : T.faint)),
                   ]),
                   const SizedBox(height: 4),
-                  Text(a.note, style: T.bodyS),
+                  KoText(a.note, style: T.bodyS),
                   if (open) ...[
                     const SizedBox(height: 10),
-                    Text('이런 곳에 숨어 있어요', style: T.label),
+                    KoText('이런 곳에 숨어 있어요', style: T.label),
                     const SizedBox(height: 6),
                     Wrap(children: a.alsoIn.map((x) => NTag(x)).toList()),
                     const SizedBox(height: 10),
-                    Text('대신 찾아볼 단백질', style: T.label.copyWith(color: T.teal)),
+                    KoText('대신 찾아볼 단백질', style: T.label.copyWith(color: T.teal)),
                     const SizedBox(height: 5),
                     Wrap(
                       children: FoodData.substituteFor(a.name)
@@ -434,7 +434,7 @@ class _AllergyScreenState extends State<AllergyScreen> {
                                   decoration: BoxDecoration(
                                       color: T.wash,
                                       borderRadius: BorderRadius.circular(14)),
-                                  child: Text(sub,
+                                  child: KoText(sub,
                                       style: const TextStyle(
                                           fontFamily: T.body,
                                           fontSize: 15,
@@ -454,7 +454,7 @@ class _AllergyScreenState extends State<AllergyScreen> {
                         note: '보호자가 의심 항목으로 등록',
                       ));
                       ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(content: Text('${a.name}을 의심 목록에 담았어요')));
+                          SnackBar(content: KoText('${a.name}을 의심 목록에 담았어요')));
                     }),
                   ],
                 ]),
@@ -464,9 +464,9 @@ class _AllergyScreenState extends State<AllergyScreen> {
 
       // 대체 방향
       const SizedBox(height: 20),
-      Text('바꾼다면 어떤 방향으로', style: T.label),
+      KoText('바꾼다면 어떤 방향으로', style: T.label),
       const SizedBox(height: 4),
-      Text('사료 변경은 수의사와 상의한 뒤에 하세요. 임의로 바꾸면 원인 파악이 어려워집니다.',
+      KoText('사료 변경은 수의사와 상의한 뒤에 하세요. 임의로 바꾸면 원인 파악이 어려워집니다.',
           style: T.sub),
       const SizedBox(height: 10),
       ...AllergyData.switches.map((s) => Padding(
@@ -478,7 +478,7 @@ class _AllergyScreenState extends State<AllergyScreen> {
                   children: [
                     Row(children: [
                       Expanded(
-                        child: Text(s.label,
+                        child: KoText(s.label,
                             style: const TextStyle(
                                 fontFamily: T.body,
                                 fontSize: 16,
@@ -490,14 +490,14 @@ class _AllergyScreenState extends State<AllergyScreen> {
                             size: 20, color: T.ink),
                     ]),
                     const SizedBox(height: 5),
-                    Text(s.why, style: T.bodyS),
+                    KoText(s.why, style: T.bodyS),
                   ]),
             ),
           )),
 
       const SizedBox(height: 14),
       NoticeBox(
-        child: Text(
+        child: KoText(
             '사료를 바꿀 때는 기존 사료와 섞어 열흘 이상 천천히 바꾸는 것이 권장돼요. '
             '다만 알레르기 원인을 찾는 중이라면 수의사가 정한 방식을 그대로 따라야 합니다.',
             style: const TextStyle(
@@ -515,7 +515,7 @@ class _AllergyScreenState extends State<AllergyScreen> {
     final list = AllergyData.toxicFor(p.species);
     return [
       NoticeBox(
-        child: Text(
+        child: KoText(
             '아래는 알레르기와 별개로, ${p.species == Species.cat ? '고양이' : '강아지'}에게 '
             '주면 안 되는 것들이에요. 소량으로도 위험할 수 있어 사람 음식은 기본적으로 주지 않는 편이 안전합니다.',
             style: const TextStyle(
@@ -532,18 +532,18 @@ class _AllergyScreenState extends State<AllergyScreen> {
               child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(t.name,
+                    KoText(t.name,
                         style: const TextStyle(
                             fontFamily: T.body,
                             fontSize: 16,
                             fontWeight: FontWeight.w500,
                             color: T.stamp)),
                     const SizedBox(height: 5),
-                    Text(t.reason, style: T.bodyS),
+                    KoText(t.reason, style: T.bodyS),
                     const SizedBox(height: 6),
                     Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Text('신호  ', style: T.label),
-                      Expanded(child: Text(t.sign, style: T.sub)),
+                      KoText('신호  ', style: T.label),
+                      Expanded(child: KoText(t.sign, style: T.sub)),
                     ]),
                   ]),
             ),
@@ -551,9 +551,9 @@ class _AllergyScreenState extends State<AllergyScreen> {
       const SizedBox(height: 14),
       NCard(
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text('먹었다면', style: T.label),
+          KoText('먹었다면', style: T.label),
           const SizedBox(height: 7),
-          Text(
+          KoText(
               '증상이 없어도 바로 병원에 연락하세요. 무엇을, 언제, 얼마나 먹었는지 '
               '가능하면 포장지를 챙겨 가면 판단이 빨라집니다. '
               '토하게 만드는 처치는 위험할 수 있어 임의로 하지 말고 수의사 지시를 따르세요.',
@@ -579,9 +579,9 @@ class _AllergyScreenState extends State<AllergyScreen> {
           padding: EdgeInsets.fromLTRB(
               18, 20, 18, MediaQuery.of(ctx).viewInsets.bottom + 20),
           child: Column(mainAxisSize: MainAxisSize.min, children: [
-            const Text('알레르기 추가', style: T.h2),
+            const KoText('알레르기 추가', style: T.h2),
             const SizedBox(height: 6),
-            Text('확실하지 않아도 괜찮아요. 의심 상태로 남겨두면 나중에 확인할 수 있어요.',
+            KoText('확실하지 않아도 괜찮아요. 의심 상태로 남겨두면 나중에 확인할 수 있어요.',
                 style: T.sub, textAlign: TextAlign.center),
             const SizedBox(height: 14),
             Wrap(
@@ -649,9 +649,9 @@ class _AllergyScreenState extends State<AllergyScreen> {
       builder: (ctx) => Padding(
         padding: const EdgeInsets.all(18),
         child: Column(mainAxisSize: MainAxisSize.min, children: [
-          Text(query, style: T.h2),
+          KoText(query, style: T.h2),
           const SizedBox(height: 8),
-          Text('판매처에서 성분표를 꼭 확인하세요. 같은 이름이라도 재료가 다를 수 있어요.',
+          KoText('판매처에서 성분표를 꼭 확인하세요. 같은 이름이라도 재료가 다를 수 있어요.',
               style: T.sub, textAlign: TextAlign.center),
           const SizedBox(height: 14),
           ...LinkService.partners.keys.map((s) => Padding(
@@ -664,10 +664,10 @@ class _AllergyScreenState extends State<AllergyScreen> {
                   child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text(s,
+                        KoText(s,
                             style: const TextStyle(
                                 fontFamily: T.body, fontSize: 16, color: T.ink)),
-                        Text('제휴', style: T.label),
+                        KoText('제휴', style: T.label),
                       ]),
                 ),
               )),

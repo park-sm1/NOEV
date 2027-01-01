@@ -55,7 +55,8 @@ class HomeScreen extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
           children: [
             const PetHead('오늘'),
-            if (top != null) _FocusCard(card: top),
+            if (top != null)
+              _FocusCard(card: top, dog: p.species == Species.dog),
 
             SectionLabel(done.isEmpty ? '오늘 한 줄' : '오늘 ${done.length}가지 남겼어요'),
             GridView.count(
@@ -114,7 +115,7 @@ class HomeScreen extends StatelessWidget {
               border: Border(bottom: BorderSide(color: T.rule))),
           child: Row(children: [
             Expanded(
-              child: Text(title,
+              child: KoText(title,
                   style: const TextStyle(
                       fontFamily: T.body,
                       fontSize: 16.5,
@@ -122,7 +123,7 @@ class HomeScreen extends StatelessWidget {
                       color: T.ink)),
             ),
             if (right != null)
-              Text(right,
+              KoText(right,
                   style: T.label.copyWith(
                       color: right.contains('지남') ? T.stamp : T.soft))
             else
@@ -136,7 +137,7 @@ class HomeScreen extends StatelessWidget {
       case 'addQuestion':
         store.addQuestion(c.payload!);
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-            content: const Text('진료 준비에 담았어요'),
+            content: const KoText('진료 준비에 담았어요'),
             action: SnackBarAction(
                 label: '보기',
                 textColor: T.yellow,
@@ -186,7 +187,7 @@ class _LogButton extends StatelessWidget {
           child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
             Icon(done ? Icons.check : icon, size: 26, color: T.ink),
             const SizedBox(height: 7),
-            Text(label,
+            KoText(label,
                 style: const TextStyle(
                     fontFamily: T.body,
                     fontSize: 16,
@@ -200,16 +201,34 @@ class _LogButton extends StatelessWidget {
 /// 홈에 하나만 존재한다. 두 개 이상이면 우선순위가 사라진다.
 class _FocusCard extends StatelessWidget {
   final HomeCard card;
-  const _FocusCard({required this.card});
+  final bool dog;
+  const _FocusCard({required this.card, required this.dog});
 
   @override
-  Widget build(BuildContext context) => Container(
+  Widget build(BuildContext context) => Column(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            // 카드 위에 앉아 있는 아이. 급한 일이 없으면 잔다.
+            Padding(
+              padding: const EdgeInsets.only(right: 30),
+              child: Transform.translate(
+                offset: const Offset(0, 1),
+                child: PetPose(
+                    card.score >= 600 || dog ? Pose.sit : Pose.sleep,
+                    dog: dog,
+                    height: card.score >= 600 || dog ? 52 : 34),
+              ),
+            ),
+            _card(context),
+          ]);
+
+  Widget _card(BuildContext context) => Container(
         width: double.infinity,
         padding: const EdgeInsets.fromLTRB(22, 24, 22, 18),
         decoration: BoxDecoration(
             color: T.ink, borderRadius: BorderRadius.circular(26)),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(card.title,
+          KoText(card.title,
               style: const TextStyle(
                   fontFamily: T.disp,
                   fontSize: 25,
@@ -217,7 +236,7 @@ class _FocusCard extends StatelessWidget {
                   letterSpacing: -0.7,
                   color: T.onInk)),
           const SizedBox(height: 10),
-          Text(card.body, style: T.bodyS.copyWith(color: T.onInkSoft)),
+          KoText(card.body, style: T.bodyS.copyWith(color: T.onInkSoft)),
           const SizedBox(height: 20),
           NButton(card.actionLabel,
               color: T.yellow,
@@ -231,7 +250,7 @@ class _FocusCard extends StatelessWidget {
                 style: TextButton.styleFrom(
                     minimumSize: const Size(120, 44),
                     foregroundColor: T.onInkSoft),
-                child: const Text('그만 보기',
+                child: const KoText('그만 보기',
                     style: TextStyle(
                         fontFamily: T.body,
                         fontSize: 15,
@@ -268,9 +287,9 @@ class _Memorial extends StatelessWidget {
                 color: T.faint,
                 eye: T.card),
             const SizedBox(height: 22),
-            Text('${pet.name}와 함께한 시간', style: T.h2),
+            KoText('${pet.name}와 함께한 시간', style: T.h2),
             const SizedBox(height: 6),
-            Text(
+            KoText(
                 [f(pet.birth), f(pet.memorialAt)]
                     .where((s) => s.isNotEmpty)
                     .join(' ~ '),
@@ -278,7 +297,7 @@ class _Memorial extends StatelessWidget {
           ]),
         ),
         const SizedBox(height: 18),
-        const Text('기록은 지우지 않고 그대로 보관했어요. 알림은 모두 껐습니다.', style: T.bodyS),
+        const KoText('기록은 지우지 않고 그대로 보관했어요. 알림은 모두 껐습니다.', style: T.bodyS),
         const SizedBox(height: 18),
         MenuTile(
             icon: Icons.spa_outlined,
@@ -290,7 +309,7 @@ class _Memorial extends StatelessWidget {
         NButton('다시 활성 상태로 되돌리기',
             secondary: true, onTap: () => store.setMemorial(false)),
         const SizedBox(height: 16),
-        const Text('삭제는 따로 요청하실 때만 진행해요. 먼저 묻지 않습니다.', style: T.fine),
+        const KoText('삭제는 따로 요청하실 때만 진행해요. 먼저 묻지 않습니다.', style: T.fine),
       ],
     );
   }

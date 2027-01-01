@@ -121,13 +121,13 @@ class MyPetScreen extends StatelessWidget {
             child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(p.name, style: T.h1.copyWith(fontSize: 32)),
+                  KoText(p.name, style: T.h1.copyWith(fontSize: 32)),
                   const SizedBox(height: 4),
-                  Text('${PetLogic.breedLabel(p)}, ${PetLogic.ageLabel(p)}',
+                  KoText('${PetLogic.breedLabel(p)}, ${PetLogic.ageLabel(p)}',
                       style: T.bodyM),
-                  if (sexLine.isNotEmpty) Text(sexLine, style: T.sub),
+                  if (sexLine.isNotEmpty) KoText(sexLine, style: T.sub),
                   if ((p.regNo ?? '').isNotEmpty)
-                    Text('등록번호 ${p.regNo}', style: T.sub),
+                    KoText('등록번호 ${p.regNo}', style: T.sub),
                 ]),
           ),
           PetMark(
@@ -141,7 +141,7 @@ class MyPetScreen extends StatelessWidget {
             onTap: () => openPage(context, const EditPetScreen())),
         if (fill.missing.isNotEmpty && !quiet) ...[
           const SizedBox(height: 12),
-          Text('아직 비어 있어요: ${fill.missing.join(', ')}', style: T.sub),
+          KoText('아직 비어 있어요: ${fill.missing.join(', ')}', style: T.sub),
         ],
       ]),
     );
@@ -162,13 +162,13 @@ class MyPetScreen extends StatelessWidget {
         onTap: () => openPage(context, const PetInfoScreen()),
         child: Row(children: [
           const Expanded(
-            child: Text(
+            child: KoText(
                 '다니는 병원, 먹는 사료, 먹는 약, 보험, 성격을 적어 두세요. '
                 '병원에 가거나 아이를 맡길 때 그대로 보여줄 수 있어요.',
                 style: T.sub),
           ),
           const SizedBox(width: 8),
-          Text('적기', style: T.label.copyWith(color: T.teal)),
+          KoText('적기', style: T.label.copyWith(color: T.teal)),
         ]),
       );
     }
@@ -180,8 +180,8 @@ class MyPetScreen extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
             child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              SizedBox(width: 96, child: Text(r[0], style: T.sub)),
-              Expanded(child: Text(r[1], style: T.bodyS)),
+              SizedBox(width: 96, child: KoText(r[0], style: T.sub)),
+              Expanded(child: KoText(r[1], style: T.bodyS)),
             ]),
           ),
         if (phone.isNotEmpty)

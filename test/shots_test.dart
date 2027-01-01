@@ -109,6 +109,18 @@ void main() {
     store.textScale = 1.0;
   }
 
+  testWidgets('처음 등록한 강아지', (t) async {
+    store.pets = [
+      Pet(id: 'd', name: '콩이', species: Species.dog, breedName: '말티즈', breedConfidence: BreedConfidence.sure)
+    ];
+    store.currentPetId = 'd';
+    store.loaded = true;
+    shellTab.value = 0;
+    await shot(t, '05_dog_today', const NoevApp());
+    shellTab.value = 1;
+    await shot(t, '06_dog_empty', const NoevApp());
+  });
+
   testWidgets('첫 화면', (t) async {
     store.pets = [];
     store.loaded = true;
@@ -142,7 +154,7 @@ void main() {
     await t.pump();
     await t.tap(find.text('진료실에서 크게 보기'));
     await t.pumpAndSettle();
-    final ctx = t.element(find.text('닫기'));
+    final ctx = t.element(find.bySemanticsLabel('닫기').first);
     final page = ctx.findAncestorWidgetOfExactType<Scaffold>()!;
     await shot(t, '20_bigview', wrap(page), h: 1100);
   });

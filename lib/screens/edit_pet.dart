@@ -40,7 +40,7 @@ class _EditPetScreenState extends State<EditPetScreen> {
           icon: const Icon(Icons.arrow_back, color: T.ink, size: 24),
           onPressed: () => Navigator.pop(context),
         ),
-        title: const Text('프로필 수정',
+        title: const KoText('프로필 수정',
             style: TextStyle(
                 fontFamily: T.body,
                 fontSize: 18,
@@ -51,7 +51,7 @@ class _EditPetScreenState extends State<EditPetScreen> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
         children: [
-          Text('이름', style: T.label),
+          KoText('이름', style: T.label),
           const SizedBox(height: 8),
           TextField(
             controller: nameCtrl,
@@ -66,31 +66,31 @@ class _EditPetScreenState extends State<EditPetScreen> {
             onChanged: (v) => store.updatePet((x) => x.name = v),
           ),
           const SizedBox(height: 16),
-          Text('품종', style: T.label),
+          KoText('품종', style: T.label),
           const SizedBox(height: 8),
           NCard(
             onTap: _pickBreed,
             child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(PetLogic.breedLabel(p),
+                  KoText(PetLogic.breedLabel(p),
                       style: const TextStyle(
                           fontFamily: T.body, fontSize: 16, color: T.ink)),
                   const Icon(Icons.chevron_right, size: 18, color: T.faint),
                 ]),
           ),
           const SizedBox(height: 16),
-          Text('나이', style: T.label),
+          KoText('나이', style: T.label),
           const SizedBox(height: 8),
           NCard(
             child: Column(children: [
               Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(PetLogic.ageLabel(p),
+                    KoText(PetLogic.ageLabel(p),
                         style: const TextStyle(
                             fontFamily: T.body, fontSize: 16, color: T.ink)),
-                    Text(
+                    KoText(
                         {
                           BirthPrecision.day: '정확',
                           BirthPrecision.month: '대략',
@@ -120,7 +120,7 @@ class _EditPetScreenState extends State<EditPetScreen> {
             ]),
           ),
           const SizedBox(height: 16),
-          Text('상태', style: T.label),
+          KoText('상태', style: T.label),
           const SizedBox(height: 8),
           _tri('중성화', p.neutered, (v) => store.updatePet((x) => x.neutered = v)),
           _tri('실외 출입', p.outdoorAccess,
@@ -129,7 +129,7 @@ class _EditPetScreenState extends State<EditPetScreen> {
             child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text('접종 이력',
+                  const KoText('접종 이력',
                       style: TextStyle(
                           fontFamily: T.body, fontSize: 16, color: T.ink)),
                   Row(children: [
@@ -153,7 +153,7 @@ class _EditPetScreenState extends State<EditPetScreen> {
           child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(label,
+                KoText(label,
                     style: const TextStyle(
                         fontFamily: T.body, fontSize: 16, color: T.ink)),
                 Row(children: [
@@ -176,7 +176,7 @@ class _EditPetScreenState extends State<EditPetScreen> {
             borderRadius: BorderRadius.circular(4),
             border: Border.all(color: on ? T.teal : T.rule2),
           ),
-          child: Text(label,
+          child: KoText(label,
               style: TextStyle(
                   fontFamily: T.body,
                   fontSize: 15,
@@ -197,7 +197,7 @@ class _EditPetScreenState extends State<EditPetScreen> {
         child: Padding(
           padding: const EdgeInsets.fromLTRB(20, 20, 18, 20),
           child: Column(children: [
-            const Text('품종 선택', style: T.h2),
+            const KoText('품종 선택', style: T.h2),
             const SizedBox(height: 14),
             Expanded(
               child: BreedPicker(

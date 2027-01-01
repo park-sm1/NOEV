@@ -95,7 +95,7 @@ class _PetInfoScreenState extends State<PetInfoScreen> {
     p.sizeOverride = keep;
     return [
       const SectionLabel('산책'),
-      const Text('다른 개를 만났을 때', style: T.sub),
+      const KoText('다른 개를 만났을 때', style: T.sub),
       const SizedBox(height: 4),
       Wrap(
         children: Social.values
@@ -108,9 +108,9 @@ class _PetInfoScreenState extends State<PetInfoScreen> {
           controller: walkArea,
           style: T.bodyM,
           decoration: nInput('주로 산책하는 동네 (예: 수영구 광안동)')),
-      const Text('구·동 단위까지만 적어 주세요. 같은 동네 모임을 먼저 보여드려요.', style: T.fine),
+      const KoText('구·동 단위까지만 적어 주세요. 같은 동네 모임을 먼저 보여드려요.', style: T.fine),
       const SizedBox(height: 10),
-      const Text('크기', style: T.sub),
+      const KoText('크기', style: T.sub),
       const SizedBox(height: 4),
       Wrap(children: [
         NPill(
@@ -123,7 +123,7 @@ class _PetInfoScreenState extends State<PetInfoScreen> {
             on: sizeOverride == v,
             onTap: () => setState(() => sizeOverride = v))),
       ]),
-      Text(
+      KoText(
           auto.size == null
               ? '품종을 모르거나 믹스라면 체중을 기록하면 자동으로 정해져요 (10kg 미만 소형 · 25kg 미만 중형).'
               : '자동: ${auto.basis}. 실제 체격과 다르면 직접 골라 주세요.',
@@ -139,7 +139,7 @@ class _PetInfoScreenState extends State<PetInfoScreen> {
       child: ListView(
         padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
         children: [
-          const Text('모두 선택 입력이에요. 아는 것만 적어도 됩니다.', style: T.fine),
+          const KoText('모두 선택 입력이에요. 아는 것만 적어도 됩니다.', style: T.fine),
 
           const SectionLabel('성별', top: 14),
           Wrap(children: [
@@ -162,7 +162,7 @@ class _PetInfoScreenState extends State<PetInfoScreen> {
             style: T.bodyM,
             decoration: nInput('동물등록번호 15자리'),
           ),
-          Text(
+          KoText(
               p.species == Species.dog
                   ? '등록증이나 내장칩 확인서에 적혀 있어요. 번호를 모르면 아래에서 조회할 수 있어요.'
                   : '고양이를 등록했다면 등록증에 적힌 번호를 적어 주세요.',
@@ -183,7 +183,7 @@ class _PetInfoScreenState extends State<PetInfoScreen> {
               keyboardType: TextInputType.phone,
               style: T.bodyM,
               decoration: nInput('병원 전화번호')),
-          const Text('적어 두면 내 아이 화면에서 바로 전화를 걸 수 있어요.', style: T.fine),
+          const KoText('적어 두면 내 아이 화면에서 바로 전화를 걸 수 있어요.', style: T.fine),
 
           const SectionLabel('먹는 것'),
           TextField(
@@ -196,7 +196,7 @@ class _PetInfoScreenState extends State<PetInfoScreen> {
               maxLines: 2,
               style: T.bodyM,
               decoration: nInput('먹고 있는 약이나 영양제')),
-          const Text('병원에서 "지금 먹는 약 있나요?"라고 물을 때 그대로 보여주면 돼요.',
+          const KoText('병원에서 "지금 먹는 약 있나요?"라고 물을 때 그대로 보여주면 돼요.',
               style: T.fine),
 
           const SectionLabel('보험'),
@@ -217,7 +217,7 @@ class _PetInfoScreenState extends State<PetInfoScreen> {
 
           if (error != null) ...[
             const SizedBox(height: 6),
-            Text(error!,
+            KoText(error!,
                 style: const TextStyle(
                     fontFamily: T.body, fontSize: 15, color: T.stamp)),
           ],

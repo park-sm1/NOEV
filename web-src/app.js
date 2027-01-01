@@ -237,8 +237,9 @@ async function toImage(e) {
   c.width = W; c.height = Math.ceil(y); x.fillStyle = '#FFFCF8'; x.fillRect(0, 0, W, c.height); x.textBaseline = 'alphabetic'; ops.forEach(f => f());
   return new Promise(r => c.toBlob(r, 'image/png'));
 }
+let DL = null; try { DL = window.claude?.use?.('downloads'); } catch (e) { }
 async function saveFile(blob, name) {
-  try { const d = window.claude?.use && await Promise.race([window.claude.use('downloads'), new Promise(r => setTimeout(() => r(null), 1500))]); if (d) { await d.save({ filename: name, data: blob }); return true; } } catch (e) { return false; }
+  try { const d = window.claude?.use && await Promise.race([DL || window.claude.use('downloads'), new Promise(r => setTimeout(() => r(null), 1500))]); if (d) { await d.save({ filename: name, data: blob }); return true; } } catch (e) { return false; }
   const f = new File([blob], name, { type: blob.type });
   if (/iPhone|iPad|Android/i.test(navigator.userAgent) && navigator.canShare?.({ files: [f] })) { try { await navigator.share({ files: [f] }); return true; } catch (e) { if (e.name === 'AbortError') return true; } }
   if (window.claude) return false;

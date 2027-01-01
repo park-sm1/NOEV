@@ -5,3 +5,7 @@ build/
 *.iml
 .idea/
 local.properties
+web-src/pub.html
+web-src/chars.txt
+web-src/ws.woff2
+web-src/__pycache__/

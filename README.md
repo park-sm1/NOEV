@@ -4,6 +4,7 @@
 
 - `docs/` 배포용 웹앱. 저장소 Settings > Pages 에서 `main` 브랜치의 `/docs` 를 고르면 인터넷 주소가 생깁니다. 설치 없이 열리고, 휴대폰 홈 화면에 추가하면 앱처럼 쓸 수 있습니다.
 - `web-src/` 웹앱 원본. 증상별 질문은 `symptoms.js`, 화면과 저장은 `app.js`, 스크롤 장면은 `motion.js`.
+- 고친 뒤에는 `pip install fonttools brotli` 후 `python3 web-src/build.py` 를 실행하면 `docs/` 가 새로 만들어집니다. 로고 원본은 `web-src/logo/` 에 있습니다.
 - `lib/` 이전에 만든 안드로이드 앱(Flutter, v0.5).
 
 회원가입과 서버가 없고 기록은 사용하는 기기의 브라우저에만 남습니다. 질문과 안내는 아직 수의사 감수를 받지 않았습니다.

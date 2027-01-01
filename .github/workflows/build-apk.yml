@@ -60,7 +60,7 @@ jobs:
         run: flutter build apk --release --dart-define=KAKAO_KEY=${{ secrets.KAKAO_KEY }}
 
       - name: 이름 붙이기
-        run: cp build/app/outputs/flutter-apk/app-release.apk NOEV-${{ github.run_number }}.apk
+        run: cp build/app/outputs/flutter-apk/app-release.apk NOEV.apk
 
       - name: 다운로드용으로 올리기 (Releases)
         if: github.ref == 'refs/heads/main'
@@ -68,5 +68,5 @@ jobs:
         with:
           tag_name: build-${{ github.run_number }}
           name: NOEV 앱 (빌드 ${{ github.run_number }})
-          body: 휴대폰에서 아래 NOEV-${{ github.run_number }}.apk 를 눌러 내려받고 설치하세요.
-          files: NOEV-${{ github.run_number }}.apk
+          body: 휴대폰에서 아래 NOEV.apk 를 눌러 내려받고 설치하세요.
+          files: NOEV.apk

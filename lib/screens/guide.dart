@@ -324,8 +324,9 @@ class _GuideScreenState extends State<GuideScreen> {
               KoText(isOpen ? '−' : '+',
                   style: TextStyle(
                       fontFamily: T.mono,
-                      fontSize: 15,
-                      color: isOpen ? T.teal : T.faint)),
+                      fontSize: 22,
+                      height: 1.1,
+                      color: T.ink)),
           ]),
           if (c != null && isOpen)
             Container(

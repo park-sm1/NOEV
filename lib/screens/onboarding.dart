@@ -77,7 +77,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   letterSpacing: -1.6,
                   color: T.ink)),
           const SizedBox(height: 16),
-          const KoText('수의사의 첫 질문에, 기억 대신 기록으로 답하세요. 매일 한 줄이면 병원에 보여줄 한 장이 됩니다.',
+          const KoText('병원에서 꼭 듣는 질문에, 기억 대신 기록으로 답하세요. 매일 한 줄이면 병원에 보여줄 한 장이 됩니다.',
               style: T.bodyM),
           const SizedBox(height: 40),
           Container(

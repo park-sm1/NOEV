@@ -2,7 +2,7 @@ name: 안드로이드 APK 만들기
 
 on:
   push:
-    branches: [main, site-shots]
+    branches: [main]
   workflow_dispatch:
 
 permissions:

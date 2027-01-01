@@ -246,7 +246,7 @@ class RecordsScreen extends StatelessWidget {
         builder: (ctx) => GestureDetector(
           onTap: () => Navigator.pop(ctx),
           child: Container(
-            color: const Color(0xE61B2559),
+            color: const Color(0xE6402A1E),
             child:
                 Center(child: InteractiveViewer(child: Image.file(File(path)))),
           ),

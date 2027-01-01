@@ -1,28 +1,27 @@
 import 'package:flutter/material.dart';
 
 /// NOEV 디자인 토큰
-/// 바탕은 흰색, 글자와 버튼은 남색, 강조는 노랑 하나다.
-/// 강아지와 고양이가 잘 구분하는 두 색(파랑·노랑)에서 가져왔다.
-/// stamp(붉은색)는 언제나 건강 신호이므로 강조나 장식에 쓰지 않는다.
+/// 바탕부터 글자까지 밀크티·비스킷 갈색 한 계열이고, 강조는 망고색 하나다.
+/// stamp(짙은 망고색)는 건강 신호를 적는 글자에만 쓴다.
 class T {
-  static const appBg = Color(0xFFFFFFFF);
-  static const card = Color(0xFFF0F6FE);
-  static const ink = Color(0xFF1B2559);
-  static const soft = Color(0xFF465079);
-  static const faint = Color(0xFF5F6890);
+  static const appBg = Color(0xFFFFFCF8);
+  static const card = Color(0xFFF9F0E5);
+  static const ink = Color(0xFF402A1E);
+  static const soft = Color(0xFF6B5143);
+  static const faint = Color(0xFF7E6455);
   static const teal = ink; // 예전 이름. 화면 코드가 함께 쓴다.
   static const deep = ink;
-  static const wash = Color(0xFFCFE6FF);
-  static const yellow = Color(0xFFFFC93C);
-  static const yellowWash = Color(0xFFFFEDB8);
-  static const stamp = Color(0xFFB93A1C);
-  static const stampWash = Color(0xFFFDEBE4);
-  static const stampInk = Color(0xFF8A2A13);
-  static const gold = Color(0xFF7A5A00);
-  static const rule = Color(0xFFDCE4F1);
-  static const rule2 = Color(0xFFBECADF);
-  static const onInk = Color(0xFFFFFFFF);
-  static const onInkSoft = Color(0xFFD5DEF7);
+  static const wash = Color(0xFFF0DEC8);
+  static const yellow = Color(0xFFFFB02E);
+  static const yellowWash = Color(0xFFFFE9C2);
+  static const stamp = Color(0xFFB04A08);
+  static const stampWash = Color(0xFFFFE9C2);
+  static const stampInk = Color(0xFF7A3406);
+  static const gold = Color(0xFF7A4A00);
+  static const rule = Color(0xFFEBDDCD);
+  static const rule2 = Color(0xFFD9C4AE);
+  static const onInk = Color(0xFFFFFCF8);
+  static const onInkSoft = Color(0xFFEAD9C8);
 
   /// 제목 글꼴은 굵은 파일을 따로 등록해 둔 것이라 fontWeight 를 주지 않는다.
   static const disp = 'NoevDisp';
@@ -301,7 +300,7 @@ class _RingPainter extends CustomPainter {
     // 고장 난 것처럼 보이지 않게 한다.
     final ringBg = quiet
         ? const Color(0x33000000)
-        : (v <= 0 ? const Color(0xFFCBDCD3) : T.wash);
+        : (v <= 0 ? const Color(0xFFD9C4AE) : T.wash);
     final ringFg = quiet ? T.faint : T.teal;
 
     c.drawCircle(

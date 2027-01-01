@@ -266,7 +266,7 @@ class _LogEntryScreenState extends State<LogEntryScreen> {
                         child: Container(
                           padding: const EdgeInsets.all(3),
                           decoration: const BoxDecoration(
-                              color: Color(0xCC1B2559), shape: BoxShape.circle),
+                              color: Color(0xCC402A1E), shape: BoxShape.circle),
                           child: const Icon(Icons.close,
                               size: 12, color: Colors.white),
                         ),
